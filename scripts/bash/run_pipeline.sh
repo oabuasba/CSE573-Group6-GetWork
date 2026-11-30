@@ -11,6 +11,10 @@
 #   TOP_N           optional positive integer: how many top skills `taxonomy counts` keeps (passed as --top-n);
 #                   unset = the command's own default (1000). Use a fresh ARTIFACTS_DIR when you change it, for example
 #                   ARTIFACTS_DIR=artifacts_trial/v8 TOP_N=3000 bash scripts/bash/run_pipeline.sh kmeans-04
+#   B2_ORDER        optional: grouped (default, the v7 behaviour) or record; passed to `doc-embed build --b2-order`.
+#                   record keeps each record's own skill order in B2, so B2 no longer depends on the taxonomy.
+#   STOP_AFTER_DOCS optional: 1 stops after `doc-embed build` (no document embeddings, no retrieval), so the
+#                   embeddings can be made another way (eval_plus batch_more.sh embed fills the same cache).
 #   NAME_METHOD     how `taxonomy name` writes cluster names: llm (default, real LLM calls) or heuristic
 #                   (offline runs only; member-list names then need --allow-member-names at build)
 #   NAME_OVERLAP_ROUNDS  overlap review rounds after naming (default 2; 0 disables it; each round can make real LLM calls when NAME_METHOD is llm)
@@ -36,11 +40,16 @@ if [[ -n "$TOP_N" && ! "$TOP_N" =~ ^[1-9][0-9]*$ ]]; then
   echo "error: TOP_N must be a positive integer, got '$TOP_N'" >&2
   exit 2
 fi
+B2_ORDER="${B2_ORDER:-grouped}"
+if [[ "$B2_ORDER" != "grouped" && "$B2_ORDER" != "record" ]]; then
+  echo "error: B2_ORDER must be grouped or record, got '$B2_ORDER'" >&2
+  exit 2
+fi
 COUNTS_ARGS=()
 if [[ -n "$TOP_N" ]]; then
   COUNTS_ARGS=(--top-n "$TOP_N")
 fi
-echo "run_pipeline: ARTIFACTS_DIR=$ARTIFACTS_DIR TOP_N=${TOP_N:-default} CLUSTER_CONFIG_ID=$CLUSTER_CONFIG_ID"
+echo "run_pipeline: ARTIFACTS_DIR=$ARTIFACTS_DIR TOP_N=${TOP_N:-default} CLUSTER_CONFIG_ID=$CLUSTER_CONFIG_ID B2_ORDER=$B2_ORDER"
 
 step() { echo "==> $*"; "$@"; }
 
@@ -69,9 +78,13 @@ step uv run taxonomy grid "${ART[@]}"
 step uv run taxonomy select "${ART[@]}" --config-id "$CLUSTER_CONFIG_ID"
 archive "$TAXONOMY_DIR/cluster_names.csv"
 step uv run taxonomy name "${ART[@]}" --method "$NAME_METHOD" --workers "$NAME_WORKERS" --overlap-rounds "$NAME_OVERLAP_ROUNDS" --fit-rounds "$NAME_FIT_ROUNDS" --force
-step uv run taxonomy build "${ART[@]}" "${BUILD_ARGS[@]}"
+step uv run taxonomy build "${ART[@]}" ${BUILD_ARGS[@]+"${BUILD_ARGS[@]}"}
 step uv run taxonomy plot "${ART[@]}"
 step uv run relabel "${ART[@]}" --processed-dir "$PROCESSED_DIR"
-step uv run doc-embed build "${ART[@]}" --processed-dir "$PROCESSED_DIR"
+step uv run doc-embed build "${ART[@]}" --processed-dir "$PROCESSED_DIR" --b2-order "$B2_ORDER"
+if [[ "${STOP_AFTER_DOCS:-}" == "1" ]]; then
+  echo "run_pipeline: STOP_AFTER_DOCS=1, stopping before doc-embed embed"
+  exit 0
+fi
 step uv run doc-embed embed "${ART[@]}" "${EMBED[@]}"
 step uv run retrieve run "${ART[@]}"

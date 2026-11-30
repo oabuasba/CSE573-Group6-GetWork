@@ -1,0 +1,12 @@
+{
+  "name": "confirm_test",
+  "description": "ONE confirmation on the untouched test queries, after choosing on the selection set. Edit 'Chosen' to point at the winning tree/system (or fusion) before running, and do not iterate on this file: every extra look at the test set weakens the result.",
+  "queries": "test",
+  "reference": "B2",
+  "systems": {
+    "B1+":    {"tree": "data/pipeline_run_v7", "system": "B1+"},
+    "B2":     {"tree": "data/pipeline_run_v7", "system": "B2"},
+    "Full":   {"tree": "data/pipeline_run_v7", "system": "Full"},
+    "Chosen": {"tree": "artifacts_trial/v7_ser_summary", "system": "Full"}
+  }
+}

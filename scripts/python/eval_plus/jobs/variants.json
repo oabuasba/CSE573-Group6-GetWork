@@ -1,0 +1,90 @@
+{
+  "name": "variants",
+  "description": "Every rebuilt tree against one fixed baseline: B2 in record order. Systems whose tree is not built yet are skipped, so rerun this job after each build. Full rows test top-N, k, LLM relabeling and the Full text format.",
+  "queries": "select",
+  "reference": "B2 record",
+  "systems": {
+    "B2 record": {
+      "tree": "artifacts_trial/v7_b2record",
+      "system": "B2"
+    },
+    "B2 grouped (v7)": {
+      "tree": "data/pipeline_run_v7",
+      "system": "B2"
+    },
+    "Full v7": {
+      "tree": "data/pipeline_run_v7",
+      "system": "Full"
+    },
+    "Full top2000": {
+      "tree": "artifacts_trial/v7_top2000_kmeans-01",
+      "system": "Full"
+    },
+    "Full top3000": {
+      "tree": "artifacts_trial/v7_top3000_kmeans-01",
+      "system": "Full"
+    },
+    "Full k15": {
+      "tree": "artifacts_trial/v7_k_kmeans-02",
+      "system": "Full"
+    },
+    "Full k30": {
+      "tree": "artifacts_trial/v7_k_kmeans-04",
+      "system": "Full"
+    },
+    "Full k40": {
+      "tree": "artifacts_trial/v7_k_kmeans-05",
+      "system": "Full"
+    },
+    "Full relabel-llm": {
+      "tree": "artifacts_trial/v7_relabel_llm",
+      "system": "Full"
+    },
+    "B2 relabel-llm": {
+      "tree": "artifacts_trial/v7_relabel_llm",
+      "system": "B2"
+    },
+    "Full ser no_other": {
+      "tree": "artifacts_trial/v7_ser_no_other",
+      "system": "Full"
+    },
+    "Full ser summary": {
+      "tree": "artifacts_trial/v7_ser_summary",
+      "system": "Full"
+    },
+    "Full ser areas_first": {
+      "tree": "artifacts_trial/v7_ser_areas_first",
+      "system": "Full"
+    },
+    "Full ser expand": {
+      "tree": "artifacts_trial/v7_ser_expand",
+      "system": "Full"
+    },
+    "Full top2000 summary": {
+      "tree": "artifacts_trial/v7_top2000_kmeans-01_ser_summary",
+      "system": "Full"
+    },
+    "Full top3000 summary": {
+      "tree": "artifacts_trial/v7_top3000_kmeans-01_ser_summary",
+      "system": "Full"
+    },
+    "Full k30 summary": {
+      "tree": "artifacts_trial/v7_k_kmeans-04_ser_summary",
+      "system": "Full"
+    },
+    "B2 record + Full ser summary": {
+      "fuse": {
+        "B2 record": 0.5,
+        "Full ser summary": 0.5
+      },
+      "method": "z"
+    },
+    "B2 record + Full top3000": {
+      "fuse": {
+        "B2 record": 0.5,
+        "Full top3000": 0.5
+      },
+      "method": "z"
+    }
+  }
+}

@@ -254,3 +254,10 @@ src/web/dist/
 
 # Slide decks are built locally, never committed
 *.pptx
+
+# eval_plus: embedding caches of the probes are reproducible; judge rows and reports are kept
+eval/plus/**/_embed_cache/
+eval/plus/batches/*/judge-*_*.jsonl
+eval/plus/batches/*/requests.jsonl
+eval/plus/batches/*/embed_*.jsonl
+eval/plus/batches/*/probes-*_*.jsonl

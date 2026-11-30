@@ -1,0 +1,17 @@
+{
+  "name": "fusion",
+  "description": "Score fusion on v7 (no rebuild needed). Does combining the taxonomy system with B2 or with exact skill match beat B2 alone? z = per-query z-scored scores, weighted sum; rrf = reciprocal-rank fusion.",
+  "queries": "select",
+  "reference": "B2",
+  "systems": {
+    "B2":   {"tree": "data/pipeline_run_v7", "system": "B2"},
+    "Full": {"tree": "data/pipeline_run_v7", "system": "Full"},
+    "B1+":  {"tree": "data/pipeline_run_v7", "system": "B1+"},
+    "B2+Full (0.5/0.5)":        {"fuse": {"B2": 0.5, "Full": 0.5}, "method": "z"},
+    "B2+Full (0.7/0.3)":        {"fuse": {"B2": 0.7, "Full": 0.3}, "method": "z"},
+    "B2+B1+ (0.7/0.3)":         {"fuse": {"B2": 0.7, "B1+": 0.3}, "method": "z"},
+    "Full+B1+ (0.7/0.3)":       {"fuse": {"Full": 0.7, "B1+": 0.3}, "method": "z"},
+    "B2+Full+B1+ (0.4/0.4/0.2)": {"fuse": {"B2": 0.4, "Full": 0.4, "B1+": 0.2}, "method": "z"},
+    "RRF(B2,Full,B1+)":         {"fuse": {"B2": 1, "Full": 1, "B1+": 1}, "method": "rrf"}
+  }
+}
