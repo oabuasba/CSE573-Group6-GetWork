@@ -1,0 +1,108 @@
+{
+  "base": "eval/preliminary_results",
+  "modes": {
+    "ablate": {
+      "gemma4-31b-it": {
+        "dropped_to_0_rate": 0.0,
+        "labels": {
+          "0": 0,
+          "1": 10,
+          "2": 90
+        },
+        "mean_skills_removed": 7.22,
+        "n": 100,
+        "ok": 100,
+        "still_2_rate": 0.9
+      },
+      "llama4-maverick-17b": {
+        "dropped_to_0_rate": 0.0,
+        "labels": {
+          "0": 0,
+          "1": 14,
+          "2": 86
+        },
+        "mean_skills_removed": 7.22,
+        "n": 100,
+        "ok": 100,
+        "still_2_rate": 0.86
+      }
+    },
+    "negative": {
+      "gemma4-31b-it": {
+        "false_positive_rate_label2": 0.0,
+        "labels": {
+          "0": 95,
+          "1": 5,
+          "2": 0
+        },
+        "n": 100,
+        "ok": 100,
+        "rate_label_at_least_1": 0.05
+      },
+      "llama4-maverick-17b": {
+        "false_positive_rate_label2": 0.01,
+        "labels": {
+          "0": 94,
+          "1": 5,
+          "2": 1
+        },
+        "n": 100,
+        "ok": 100,
+        "rate_label_at_least_1": 0.06
+      }
+    },
+    "repeat": {
+      "gemma4-31b-it": {
+        "agree_with_original": 0.97,
+        "kappa_with_original": 0.94180407371484,
+        "labels": {
+          "0": 12,
+          "1": 65,
+          "2": 23
+        },
+        "mean_shift": 0.01,
+        "n": 100,
+        "ok": 100
+      },
+      "llama4-maverick-17b": {
+        "agree_with_original": 0.95,
+        "kappa_with_original": 0.912033779028853,
+        "labels": {
+          "0": 8,
+          "1": 54,
+          "2": 38
+        },
+        "mean_shift": 0.01,
+        "n": 100,
+        "ok": 100
+      }
+    },
+    "swap": {
+      "gemma4-31b-it": {
+        "agree_with_original": 0.89,
+        "kappa_with_original": 0.8159303882195448,
+        "labels": {
+          "0": 20,
+          "1": 51,
+          "2": 29
+        },
+        "mean_shift": -0.11,
+        "n": 100,
+        "ok": 100
+      },
+      "llama4-maverick-17b": {
+        "agree_with_original": 0.64,
+        "kappa_with_original": 0.3704092339979014,
+        "labels": {
+          "0": 7,
+          "1": 44,
+          "2": 49
+        },
+        "mean_shift": 0.08,
+        "n": 100,
+        "ok": 100
+      }
+    }
+  },
+  "rubric_hash": "sha256:87ecca1b14a7"
+}

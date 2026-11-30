@@ -1,0 +1,72 @@
+{
+  "auto_by_quality": {
+    "good": 1.0,
+    "weak": 1.0
+  },
+  "auto_hallucination_rate": 1.0,
+  "explanations": 40,
+  "rater_agreement": {
+    "exact": 0.85,
+    "kappa_quadratic": 0.6551724137931034,
+    "models": [
+      "gemma4-31b-it",
+      "llama4-maverick-17b"
+    ],
+    "n": 40,
+    "within_one": 0.925
+  },
+  "raters": {
+    "gemma4-31b-it": {
+      "by_quality": {
+        "good": {
+          "hallucination_rate": 0.1,
+          "mean_faithfulness": 4.7,
+          "mentions_gaps_rate": 0.65,
+          "n": 20
+        },
+        "weak": {
+          "hallucination_rate": 0.2,
+          "mean_faithfulness": 4.6,
+          "mentions_gaps_rate": 0.35,
+          "n": 20
+        }
+      },
+      "distribution": {
+        "1": 1,
+        "2": 0,
+        "3": 5,
+        "4": 0,
+        "5": 34
+      },
+      "hallucination_rate": 0.15,
+      "mean_faithfulness": 4.65,
+      "n": 40
+    },
+    "llama4-maverick-17b": {
+      "by_quality": {
+        "good": {
+          "hallucination_rate": 0.05,
+          "mean_faithfulness": 4.85,
+          "mentions_gaps_rate": 0.7,
+          "n": 20
+        },
+        "weak": {
+          "hallucination_rate": 0.1,
+          "mean_faithfulness": 4.9,
+          "mentions_gaps_rate": 0.4,
+          "n": 20
+        }
+      },
+      "distribution": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 2,
+        "5": 37
+      },
+      "hallucination_rate": 0.075,
+      "mean_faithfulness": 4.875,
+      "n": 40
+    }
+  }
+}

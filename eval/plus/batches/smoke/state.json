@@ -1,0 +1,11 @@
+{
+  "batch_id": "batch_2db30a643f724adbbce435fd736473dd",
+  "expected": {
+    "p-001c4be6c4c1": 1,
+    "p-005ec4d0e4fa": 2,
+    "p-007e2b0b2e1d": 1
+  },
+  "input_file_id": "file-2863983f90e448e291ecd7ded1cd2074",
+  "model": "llama4-maverick-17b",
+  "submitted_at": 1795495519.28893
+}

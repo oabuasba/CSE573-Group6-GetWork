@@ -1,0 +1,12 @@
+{
+  "batch_id": "batch_444422e01a074c7d802c03bfd208f297",
+  "expected": {
+    "p-001c4be6c4c1": 1,
+    "p-005ec4d0e4fa": 2,
+    "p-007e2b0b2e1d": 1
+  },
+  "finished": true,
+  "input_file_id": "file-75e8efb45ff24f49acd8e30e4cca5fa5",
+  "model": "kimi-k3-1-pro",
+  "submitted_at": 1796007684.6340978
+}
