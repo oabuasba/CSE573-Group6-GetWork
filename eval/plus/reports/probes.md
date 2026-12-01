@@ -204,6 +204,168 @@
 }
 ```
 
+## eval/plus/probes/model_granite41-30b/summary.json
+
+```json
+{
+  "base": "eval/preliminary_results",
+  "modes": {
+    "ablate": {
+      "granite41-30b": {
+        "control_2_rate": 0.35,
+        "dropped_to_0_rate": 0.13,
+        "labels": {
+          "0": 13,
+          "1": 63,
+          "2": 24
+        },
+        "lowered_rate": 0.22,
+        "mean_drop": 0.2,
+        "mean_skills_removed": 6.66,
+        "n": 100,
+        "ok": 100,
+        "paired_n": 100,
+        "still_2_given_control_2": 0.6285714285714286,
+        "still_2_rate": 0.24
+      }
+    },
+    "ablate_base": {
+      "granite41-30b": {
+        "labels": {
+          "0": 4,
+          "1": 61,
+          "2": 35
+        },
+        "n": 100,
+        "ok": 100
+      }
+    },
+    "negative": {
+      "granite41-30b": {
+        "false_positive_rate_label2": 0.0,
+        "labels": {
+          "0": 97,
+          "1": 3,
+          "2": 0
+        },
+        "n": 100,
+        "ok": 100,
+        "rate_label_at_least_1": 0.03
+      }
+    }
+  },
+  "rubric_hash": "sha256:87ecca1b14a7"
+}
+```
+
+## eval/plus/probes/model_kimi-k3-1-pro/summary.json
+
+```json
+{
+  "base": "eval/preliminary_results",
+  "modes": {
+    "ablate": {
+      "kimi-k3-1-pro": {
+        "control_2_rate": 0.8571428571428571,
+        "dropped_to_0_rate": 0.05555555555555555,
+        "labels": {
+          "0": 3,
+          "1": 36,
+          "2": 15
+        },
+        "lowered_rate": 0.14285714285714285,
+        "mean_drop": 0.14285714285714285,
+        "mean_skills_removed": 6.833333333333333,
+        "n": 100,
+        "ok": 54,
+        "paired_n": 14,
+        "still_2_given_control_2": 0.8333333333333334,
+        "still_2_rate": 0.2777777777777778
+      }
+    },
+    "ablate_base": {
+      "kimi-k3-1-pro": {
+        "labels": {
+          "0": 0,
+          "1": 2,
+          "2": 12
+        },
+        "n": 100,
+        "ok": 14
+      }
+    },
+    "negative": {
+      "kimi-k3-1-pro": {
+        "false_positive_rate_label2": 0.0,
+        "labels": {
+          "0": 96,
+          "1": 4,
+          "2": 0
+        },
+        "n": 100,
+        "ok": 100,
+        "rate_label_at_least_1": 0.04
+      }
+    }
+  },
+  "rubric_hash": "sha256:87ecca1b14a7"
+}
+```
+
+## eval/plus/probes/model_mimo-v2-6-pro/summary.json
+
+```json
+{
+  "base": "eval/preliminary_results",
+  "modes": {
+    "ablate": {
+      "mimo-v2-6-pro": {
+        "control_2_rate": 0.30612244897959184,
+        "dropped_to_0_rate": 0.05102040816326531,
+        "labels": {
+          "0": 5,
+          "1": 72,
+          "2": 21
+        },
+        "lowered_rate": 0.12244897959183673,
+        "mean_drop": 0.12244897959183673,
+        "mean_skills_removed": 6.714285714285714,
+        "n": 100,
+        "ok": 98,
+        "paired_n": 98,
+        "still_2_given_control_2": 0.7,
+        "still_2_rate": 0.21428571428571427
+      }
+    },
+    "ablate_base": {
+      "mimo-v2-6-pro": {
+        "labels": {
+          "0": 2,
+          "1": 67,
+          "2": 30
+        },
+        "n": 100,
+        "ok": 99
+      }
+    },
+    "negative": {
+      "mimo-v2-6-pro": {
+        "false_positive_rate_label2": 0.0,
+        "labels": {
+          "0": 96,
+          "1": 4,
+          "2": 0
+        },
+        "n": 100,
+        "ok": 100,
+        "rate_label_at_least_1": 0.04
+      }
+    }
+  },
+  "rubric_hash": "sha256:87ecca1b14a7"
+}
+```
+
 ## eval/plus/probes/substitution/pipeline_run_v7/summary.json
 
 ```json

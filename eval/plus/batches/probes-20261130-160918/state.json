@@ -3452,13 +3452,20 @@
     {
       "batch_id": "batch_512264f3b64b4ff39e0f99209afbddf3",
       "bytes": 3742080,
-      "collected": false,
+      "collected": true,
+      "counts": {
+        "completed": 300,
+        "failed": 0,
+        "total": 300
+      },
       "endpoint": "/v1/chat/completions",
+      "error_file_id": null,
       "file": "eval/plus/batches/probes-20261130-160918/probes-mimo-v2-6-pro_00.jsonl",
       "input_file_id": "file-fefca153a8704fad8322630d7fec8fc0",
       "label": "probes-mimo-v2-6-pro",
       "model": "mimo-v2-6-pro",
       "n": 300,
+      "output_file_id": "file-0abfa0462a73449a9578adb9506f21bd",
       "pairs": [
         "ablate|p-2ee7b51b59fa",
         "ablate|p-bacf0a089897",
@@ -3761,7 +3768,12 @@
         "negative|r-04507|j-3903487386",
         "negative|r-04173|j-3903816638"
       ],
-      "status": "in_progress"
+      "result": {
+        "failed": 2,
+        "no_reply": 0,
+        "ok": 298
+      },
+      "status": "completed"
     }
   ],
   "probe_dir": "eval/plus/probes/model_mimo-v2-6-pro",

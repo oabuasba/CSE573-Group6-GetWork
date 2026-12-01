@@ -6,8 +6,8 @@ are in `scripts/bash/eval_plus/` and `scripts/python/eval_plus/`; their README i
 No human labels were used. Every relevance label comes from LLM judges on ASU Voyager, so the
 judges themselves were tested (sections 4 and 5).
 
-Status as of 2026-11-30. Two results are still running: the deletion probe for the three new
-judges, and the top-N / k trees in the `summary` Full format (section 3).
+Status as of 2026-12-01. The second judge is chosen (granite41-30b, section 6). Still running: the
+top-N / k trees in the `summary` Full format (section 3, batch `b-20261201-000005`).
 
 ## What was built
 
@@ -110,8 +110,32 @@ lowered-label rate only from about 12% to 19%. The ranking is the same under all
 
 Fleiss κ over five: 0.57. llama agrees least with every other judge and gives the most 2s;
 gemma + kimi (κ 0.71) meet the project's κ ≥ 0.6 target, which gemma + llama (0.55) did not.
-The deletion probe for the three new judges is running. `mistral-large-4` was dropped: its
-reasoning could not be turned off and used the whole token budget without an answer.
+`mistral-large-4` was dropped: its reasoning could not be turned off and used the whole token
+budget without an answer.
+
+Deletion probe for every judge, on the same 100 pairs (all labeled 2 by gemma and llama; the
+posting's skills deleted from the resume). The new judges were also shown the full resume
+(`ablate_base`) so the drop is measured against their own label:
+
+| Judge | 2 with full resume | Of those, lowered after deletion | Still-2 rationales citing a deleted skill as present | Unrelated pairs labeled 0 |
+|---|---|---|---|---|
+| gemma | 100* | 10% | 78 / 90 | 95% |
+| llama | 100* | 14% | 68 / 86 | 94% |
+| kimi | 82 | 20% | 40 / 69 | 96% |
+| mimo | 58 | 33% | 32 / 40 | 96% |
+| **granite** | 78 | **45%** | 39 / 43 | 97% |
+
+\* the items were chosen as pairs both labeled 2.
+
+**Decision: the judge pair is gemma + granite** (min of two), replacing llama. Granite reacts most to
+missing skills (about 3 to 4 times as often as gemma and llama), had no failed calls and is the
+fastest; its agreement with gemma (κ 0.59) is at the target. Kimi agrees more with gemma (0.71) but
+reacts to missing skills little more than llama. No judge solves the problem fully: when a label
+stays 2, the rationale still usually names deleted skills. Selection-set experiments stay on
+gemma + llama so they remain comparable; the confirmation run (`jobs/confirm_test.json`) uses gemma +
+granite, and granite's 1,286 test labels are already in `judges/granite41-30b/`. Jobs can now set
+their judges with a `"judges"` list (`experiment.py`, `batch_judge.py`). Results:
+`probes/model_<judge>/`, `reports/probes.md`.
 
 ### 7. Other answers
 
@@ -128,11 +152,11 @@ reasoning could not be turned off and used the whole token budget without an ans
 
 ## Still to do
 
-1. Collect the new judges' deletion probes; adopt the most skill-aware judge (or gemma + kimi on
-   agreement) as the second judge.
-2. Score the `summary` versions of top-2000, top-3000 and k=30 (`jobs/variants.json`).
-3. One confirmation run on the test queries (`jobs/confirm_test.json`) with the chosen judges and
-   Full `summary` against B2 record.
+1. ~~Choose the second judge~~: done, gemma + granite (section 6).
+2. Collect batch `b-20261201-000005` and score the `summary` versions of top-2000, top-3000 and k=30 (`jobs/variants.json`).
+3. One confirmation run on the test queries (`jobs/confirm_test.json`): gemma + granite, Full
+   `summary` ("Chosen") against B2 record (the reference); 294 new pairs, 588 judge calls. Update
+   "Chosen" first if a top-N / k `summary` tree wins step 2.
 4. Decisions for the system itself: make `summary` the Full format; fix the grounding check; have
    explanations name gaps on weak matches.
 

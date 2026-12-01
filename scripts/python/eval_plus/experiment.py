@@ -153,19 +153,36 @@ def label_dirs(store: Path) -> list[Path]:
     return found
 
 
-def gather_labels(rubric_hash: str, store: Path) -> tuple[dict[str, int], dict[str, dict[str, int]]]:
+def job_judges(job: dict) -> list[tuple[str, str, str]]:
+    """The job's two judges as (id, model, family); default gemma (judge-a) + llama (judge-b).
+
+    A job may set "judges": [{"id": ..., "model": ..., "family": ...}, ...] (exactly two, different
+    families). Labels are looked up by model, so earlier rows of that model under the same rubric are
+    reused wherever they were stored; the id only names the file new rows are written to.
+    """
+    spec = job.get("judges")
+    if not spec:
+        return list(zip(defaults.DEFAULT_JUDGE_IDS, defaults.DEFAULT_JUDGE_MODELS, defaults.DEFAULT_JUDGE_FAMILIES))
+    out = [(j["id"], j["model"], j["family"]) for j in spec]
+    if len(out) != 2 or len({j[0] for j in out}) != 2 or len({j[2] for j in out}) != 2:
+        c.fail("job 'judges' must list two judges with different ids and different families")
+    return out
+
+
+def gather_labels(rubric_hash: str, store: Path, judges_: list[tuple[str, str, str]] | None = None
+                  ) -> tuple[dict[str, int], dict[str, dict[str, int]]]:
+    models = [m for _, m, _ in (judges_ or job_judges({}))]
     rows = c.read_rows(p for d in label_dirs(store) for p in c.judge_files(d))
-    per_model = {m: c.ok_labels(rows, model=m, rubric_hash=rubric_hash) for m in defaults.DEFAULT_JUDGE_MODELS}
-    a, b = (per_model[m] for m in defaults.DEFAULT_JUDGE_MODELS)
+    per_model = {m: c.ok_labels(rows, model=m, rubric_hash=rubric_hash) for m in models}
+    a, b = (per_model[m] for m in models)
     return c.min_labels(a, b), per_model
 
 
 def judge_missing(missing: dict[str, tuple[str, str]], rubric, args, per_model: dict[str, dict[str, int]],
-                  client_factory=None) -> None:
+                  client_factory=None, judges_: list[tuple[str, str, str]] | None = None) -> None:
     texts = {"resumes": c.read_texts(args.processed_dir, "resumes", {r for r, _ in missing.values()}),
              "postings": c.read_texts(args.processed_dir, "postings", {p for _, p in missing.values()})}
-    for judge_id, model, family in zip(defaults.DEFAULT_JUDGE_IDS, defaults.DEFAULT_JUDGE_MODELS,
-                                       defaults.DEFAULT_JUDGE_FAMILIES):
+    for judge_id, model, family in judges_ or job_judges({}):
         todo = sorted(p for p in missing if p not in per_model[model])
         if not todo:
             continue
@@ -198,7 +215,7 @@ def plan_job(job_path: Path, args: argparse.Namespace) -> dict:
     """Rank every available system of a job and find the pooled pairs without a min-of-two label.
 
     args needs base, select_file and label_store. Returns name, job, kind, ref, rubric, queries,
-    specs, top (direction -> system -> query -> pair ids), pair_docs, labels, per_model, missing.
+    specs, top (direction -> system -> query -> pair ids), pair_docs, labels, per_model, missing, judges.
     """
     job = json.loads(Path(job_path).read_text())
     name, kind, ref = job["name"], job.get("queries", "select"), job.get("reference")
@@ -255,9 +272,10 @@ def plan_job(job_path: Path, args: argparse.Namespace) -> dict:
                     top.setdefault("_docs", {})[pairs.make_pair_id(seed, *key)] = key
     pair_docs = top.pop("_docs")
 
-    labels, per_model = gather_labels(rubric.hash, args.label_store)
+    judges_ = job_judges(job)
+    labels, per_model = gather_labels(rubric.hash, args.label_store, judges_)
     missing = {p: k for p, k in pair_docs.items() if p not in labels}
-    return {"name": name, "job": job, "kind": kind, "ref": ref, "rubric": rubric, "queries": queries,
+    return {"judges": judges_, "name": name, "job": job, "kind": kind, "ref": ref, "rubric": rubric, "queries": queries,
             "specs": specs, "top": top, "pair_docs": pair_docs, "labels": labels, "per_model": per_model,
             "missing": missing}
 
@@ -280,11 +298,11 @@ def main(argv: list[str] | None = None, *, client_factory=None) -> int:
     plan = plan_job(args.job, args)
     name, job, kind, ref, rubric = (plan[k] for k in ("name", "job", "kind", "ref", "rubric"))
     queries, specs, top, pair_docs = (plan[k] for k in ("queries", "specs", "top", "pair_docs"))
-    labels, per_model, missing = plan["labels"], plan["per_model"], plan["missing"]
-    calls = sum(1 for p in missing for m in defaults.DEFAULT_JUDGE_MODELS if p not in per_model[m])
+    labels, per_model, missing, judges_ = plan["labels"], plan["per_model"], plan["missing"], plan["judges"]
+    calls = sum(1 for p in missing for _, m, _ in judges_ if p not in per_model[m])
     print(f"job {name}: {len(specs)} systems, {sum(len(v) for v in queries.values())} queries ({kind}), "
           f"{len(pair_docs)} pooled pairs, {len(pair_docs) - len(missing)} already labeled, "
-          f"{len(missing)} new pairs = {calls} judge calls")
+          f"{len(missing)} new pairs = {calls} judge calls; judges " + " + ".join(m for _, m, _ in judges_))
     if args.dry_run:
         return 0
     if missing:
@@ -292,12 +310,14 @@ def main(argv: list[str] | None = None, *, client_factory=None) -> int:
             c.fail(f"{len(missing)} new pairs exceed --max-new-pairs {args.max_new_pairs}")
         if client_factory is None:
             c.require_user_run("experiment.py")
-        judge_missing(missing, rubric, args, per_model, client_factory)
-        labels, per_model = gather_labels(rubric.hash, args.label_store)
+        judge_missing(missing, rubric, args, per_model, client_factory, judges_)
+        labels, per_model = gather_labels(rubric.hash, args.label_store, judges_)
 
     out_dir = args.out_root / name
-    results: dict = {"job": job, "queries": kind, "rubric_hash": rubric.hash, "directions": {}}
+    results: dict = {"job": job, "queries": kind, "rubric_hash": rubric.hash,
+                     "judges": [m for _, m, _ in judges_], "directions": {}}
     lines = [f"# Experiment: {name} ({kind} queries, reference {ref})", "",
+             "Judges (min of two): " + " + ".join(m for _, m, _ in judges_), "",
              job.get("description", ""), ""]
     combined: dict[str, dict[str, np.ndarray]] = {s: {} for s in specs}
     for direction in c.DIRECTIONS:

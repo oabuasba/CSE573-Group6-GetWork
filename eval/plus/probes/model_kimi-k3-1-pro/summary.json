@@ -1,0 +1,49 @@
+{
+  "base": "eval/preliminary_results",
+  "modes": {
+    "ablate": {
+      "kimi-k3-1-pro": {
+        "control_2_rate": 0.8571428571428571,
+        "dropped_to_0_rate": 0.05555555555555555,
+        "labels": {
+          "0": 3,
+          "1": 36,
+          "2": 15
+        },
+        "lowered_rate": 0.14285714285714285,
+        "mean_drop": 0.14285714285714285,
+        "mean_skills_removed": 6.833333333333333,
+        "n": 100,
+        "ok": 54,
+        "paired_n": 14,
+        "still_2_given_control_2": 0.8333333333333334,
+        "still_2_rate": 0.2777777777777778
+      }
+    },
+    "ablate_base": {
+      "kimi-k3-1-pro": {
+        "labels": {
+          "0": 0,
+          "1": 2,
+          "2": 12
+        },
+        "n": 100,
+        "ok": 14
+      }
+    },
+    "negative": {
+      "kimi-k3-1-pro": {
+        "false_positive_rate_label2": 0.0,
+        "labels": {
+          "0": 96,
+          "1": 4,
+          "2": 0
+        },
+        "n": 100,
+        "ok": 100,
+        "rate_label_at_least_1": 0.04
+      }
+    }
+  },
+  "rubric_hash": "sha256:87ecca1b14a7"
+}

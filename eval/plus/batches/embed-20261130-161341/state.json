@@ -1810,13 +1810,20 @@
         "chunk_000041_7839cb09649e3c5b.npy",
         "chunk_000041_f277f00a033c2b13.npy"
       ],
-      "collected": false,
+      "collected": true,
+      "counts": {
+        "completed": 1782,
+        "failed": 0,
+        "total": 1782
+      },
       "endpoint": "/v1/embeddings",
+      "error_file_id": null,
       "file": "eval/plus/batches/embed-20261130-161341/embed_00.jsonl",
       "input_file_id": "file-f0317ca9d8dd4501a737bc2540233e1d",
       "label": "embed",
       "model": "qwen3-embedding-8b",
       "n": 1782,
+      "output_file_id": "file-60f81657589f4389a868d00953504cfa",
       "pairs": [
         "chunk_000000_0ae427af3ae5e700.npy",
         "chunk_000000_1b84672202059f9e.npy",
@@ -2044,7 +2051,11 @@
         "chunk_000041_7839cb09649e3c5b.npy",
         "chunk_000041_f277f00a033c2b13.npy"
       ],
-      "status": "in_progress"
+      "result": {
+        "chunks_missing": 0,
+        "chunks_written": 225
+      },
+      "status": "completed"
     }
   ],
   "trees": [

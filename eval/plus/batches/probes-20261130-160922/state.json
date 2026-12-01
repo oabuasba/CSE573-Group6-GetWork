@@ -3452,13 +3452,20 @@
     {
       "batch_id": "batch_f8289885f5514aca870b55a6d4b7f429",
       "bytes": 3733680,
-      "collected": false,
+      "collected": true,
+      "counts": {
+        "completed": 300,
+        "failed": 0,
+        "total": 300
+      },
       "endpoint": "/v1/chat/completions",
+      "error_file_id": null,
       "file": "eval/plus/batches/probes-20261130-160922/probes-granite41-30b_00.jsonl",
       "input_file_id": "file-3df6f4179c5e45089c457136d2e07b04",
       "label": "probes-granite41-30b",
       "model": "granite41-30b",
       "n": 300,
+      "output_file_id": "file-a847e7e6f70b42c98ad0e2a811515d72",
       "pairs": [
         "ablate|p-2ee7b51b59fa",
         "ablate|p-bacf0a089897",
@@ -3761,7 +3768,12 @@
         "negative|r-04507|j-3903487386",
         "negative|r-04173|j-3903816638"
       ],
-      "status": "in_progress"
+      "result": {
+        "failed": 0,
+        "no_reply": 0,
+        "ok": 300
+      },
+      "status": "completed"
     }
   ],
   "probe_dir": "eval/plus/probes/model_granite41-30b",

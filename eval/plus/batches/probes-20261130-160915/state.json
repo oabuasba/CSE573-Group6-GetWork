@@ -3452,13 +3452,20 @@
     {
       "batch_id": "batch_a5996cb825bf49918178e7456ac8b67b",
       "bytes": 3742384,
-      "collected": false,
+      "collected": true,
+      "counts": {
+        "completed": 300,
+        "failed": 0,
+        "total": 300
+      },
       "endpoint": "/v1/chat/completions",
+      "error_file_id": null,
       "file": "eval/plus/batches/probes-20261130-160915/probes-kimi-k3-1-pro_00.jsonl",
       "input_file_id": "file-08be2da6c46e4bbbbd40114b69d7d4a3",
       "label": "probes-kimi-k3-1-pro",
       "model": "kimi-k3-1-pro",
       "n": 300,
+      "output_file_id": "file-f3679c2b7c0d4fa688435f74e2c95c2a",
       "pairs": [
         "ablate|p-2ee7b51b59fa",
         "ablate|p-bacf0a089897",
@@ -3761,7 +3768,12 @@
         "negative|r-04507|j-3903487386",
         "negative|r-04173|j-3903816638"
       ],
-      "status": "in_progress"
+      "result": {
+        "failed": 0,
+        "no_reply": 0,
+        "ok": 300
+      },
+      "status": "completed"
     }
   ],
   "probe_dir": "eval/plus/probes/model_kimi-k3-1-pro",

@@ -146,17 +146,19 @@ def submit(args: argparse.Namespace, client=None) -> int:
     plan_args = argparse.Namespace(base=args.base, select_file=args.select_file, label_store=args.label_store)
     missing: dict[str, tuple[str, str]] = {}
     per_model: dict[str, dict[str, int]] = {}
-    rubric = None
+    rubric = judges_ = None
     for job in args.jobs:
         plan = experiment.plan_job(job, plan_args)
         if rubric is not None and plan["rubric"].hash != rubric.hash:
             c.fail("the jobs use different rubrics; submit them separately")
-        rubric, per_model = plan["rubric"], plan["per_model"]
+        if judges_ is not None and plan["judges"] != judges_:
+            c.fail("the jobs use different judges; submit them separately")
+        rubric, per_model, judges_ = plan["rubric"], plan["per_model"], plan["judges"]
         missing.update(plan["missing"])
         print(f"job {plan['name']}: {len(plan['pair_docs'])} pooled pairs, {len(plan['missing'])} without a label")
     waiting = pending_elsewhere(args.root)
     todo = {m: sorted(p for p in missing if p not in per_model[m] and p not in waiting.get(m, set()))
-            for m in defaults.DEFAULT_JUDGE_MODELS}
+            for _, m, _ in judges_}
     skipped = {m: sum(1 for p in missing if p in waiting.get(m, set())) for m in todo}
     print(f"union: {len(missing)} pairs; requests: " + ", ".join(f"{m}={len(v)}" for m, v in todo.items())
           + (f" (already waiting in open batches: {skipped})" if any(skipped.values()) else ""))
@@ -173,8 +175,7 @@ def submit(args: argparse.Namespace, client=None) -> int:
           "select_file": str(args.select_file), "label_store": str(args.label_store), "base": str(args.base),
           "out_root": str(args.out_root),
           "rubric": {"version": rubric.version, "hash": rubric.hash}, "truncated": {}, "parts": []}
-    for judge_id, model, family in zip(defaults.DEFAULT_JUDGE_IDS, defaults.DEFAULT_JUDGE_MODELS,
-                                       defaults.DEFAULT_JUDGE_FAMILIES):
+    for judge_id, model, family in judges_:
         lines, size, part_pairs, index = [], 0, [], 0
 
         def flush() -> None:
