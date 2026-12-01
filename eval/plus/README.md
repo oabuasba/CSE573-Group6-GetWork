@@ -6,8 +6,8 @@ are in `scripts/bash/eval_plus/` and `scripts/python/eval_plus/`; their README i
 No human labels were used. Every relevance label comes from LLM judges on ASU Voyager, so the
 judges themselves were tested (sections 4 and 5).
 
-Status as of 2026-12-01. The second judge is chosen (granite41-30b, section 6). Still running: the
-top-N / k trees in the `summary` Full format (section 3, batch `b-20261201-000005`).
+Status as of 2026-12-01. The second judge is chosen (granite41-30b, section 6) and the top-N / k
+question is answered (section 3). Only the confirmation run on the test queries is left.
 
 ## What was built
 
@@ -51,7 +51,7 @@ With B2 in record order (the fair baseline) on the selection queries (nDCG@10; `
 The v7 Full format costs about 0.06 nDCG. Writing the same taxonomy as one separate line
 (`summary`) brings Full level with B2.
 
-### 3. Skills retained and clusters (in progress)
+### 3. Skills retained and clusters: neither helps; the format was the problem
 
 | Full, v7 header format | nDCG@10 vs B2 record | "Other" share (resumes / postings) |
 |---|---|---|
@@ -61,8 +61,20 @@ The v7 Full format costs about 0.06 nDCG. Writing the same taxonomy as one separ
 | top 1,000, k=30 | −0.073 | 34.7% / 46.2% |
 
 More skills shrink the "Other" bucket as intended, but in the header format the format penalty
-dominates: k=30 is worst, consistent with more headers per document hurting. The fair test, these
-three trees in the `summary` format, is being embedded.
+dominates. The fair test is the same trees in the `summary` format:
+
+| Full, `summary` format | nDCG@10 vs B2 record | Holm p |
+|---|---|---|
+| **top 1,000, k=10** | **−0.009** | 1.0 |
+| top 2,000, k=10 | −0.016 | 0.52 |
+| top 1,000, k=30 | −0.018 | 0.30 |
+| top 3,000, k=10 | −0.019 | 0.24 |
+
+The format recovers 0.04 to 0.05 nDCG for every tree, so the earlier top-N / k penalty came from
+the header format. With the format fixed, more skills or more clusters gain nothing: the v7 taxonomy
+(1,000 skills, k=10) stays best, though no difference is significant. The losses sit in the
+posting → resume direction (top-3000 `summary` −0.036, Holm p 0.007); resume → posting all four
+are within 0.004 of B2. "Chosen" in `jobs/confirm_test.json` stays `v7_ser_summary`.
 
 ### 4. Substitution test: the taxonomy gives related skills partial credit, B2 does not
 
@@ -153,10 +165,9 @@ their judges with a `"judges"` list (`experiment.py`, `batch_judge.py`). Results
 ## Still to do
 
 1. ~~Choose the second judge~~: done, gemma + granite (section 6).
-2. Collect batch `b-20261201-000005` and score the `summary` versions of top-2000, top-3000 and k=30 (`jobs/variants.json`).
+2. ~~Score the `summary` versions of top-2000, top-3000 and k=30~~: done, none beats plain `summary` (section 3).
 3. One confirmation run on the test queries (`jobs/confirm_test.json`): gemma + granite, Full
-   `summary` ("Chosen") against B2 record (the reference); 294 new pairs, 588 judge calls. Update
-   "Chosen" first if a top-N / k `summary` tree wins step 2.
+   `summary` ("Chosen") against B2 record (the reference); 294 new pairs, 588 judge calls.
 4. Decisions for the system itself: make `summary` the Full format; fix the grounding check; have
    explanations name gaps on weak matches.
 

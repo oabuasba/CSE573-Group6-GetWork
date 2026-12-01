@@ -11,13 +11,20 @@
     {
       "batch_id": "batch_67952a5142564453b7da9506c203cb7f",
       "bytes": 1688430,
-      "collected": false,
+      "collected": true,
+      "counts": {
+        "completed": 132,
+        "failed": 0,
+        "total": 132
+      },
+      "error_file_id": null,
       "family": "google",
       "file": "eval/plus/batches/b-20261201-000005/judge-a_00.jsonl",
       "input_file_id": "file-0b8e1e83ea5043ff9226aeb38b90dd9b",
       "judge_id": "judge-a",
       "model": "gemma4-31b-it",
       "n": 132,
+      "output_file_id": "file-d52da69459fd45808475004b941e8ecb",
       "pairs": [
         "p-0087c2ac7f03",
         "p-018726fab089",
@@ -152,18 +159,30 @@
         "p-fec1b9eeac25",
         "p-ff2f39bdbe25"
       ],
-      "status": "in_progress"
+      "result": {
+        "failed": 0,
+        "no_reply": 0,
+        "ok": 132
+      },
+      "status": "completed"
     },
     {
       "batch_id": "batch_34450e315aed443b8aa9061c943eeca9",
       "bytes": 1685526,
-      "collected": false,
+      "collected": true,
+      "counts": {
+        "completed": 132,
+        "failed": 0,
+        "total": 132
+      },
+      "error_file_id": null,
       "family": "meta",
       "file": "eval/plus/batches/b-20261201-000005/judge-b_00.jsonl",
       "input_file_id": "file-e40b4c8bf35442628e9920e3faf29fbf",
       "judge_id": "judge-b",
       "model": "llama4-maverick-17b",
       "n": 132,
+      "output_file_id": "file-109c6260fdf74f5ba707f024b5f9df64",
       "pairs": [
         "p-0087c2ac7f03",
         "p-018726fab089",
@@ -298,7 +317,12 @@
         "p-fec1b9eeac25",
         "p-ff2f39bdbe25"
       ],
-      "status": "in_progress"
+      "result": {
+        "failed": 0,
+        "no_reply": 0,
+        "ok": 132
+      },
+      "status": "completed"
     }
   ],
   "rubric": {
