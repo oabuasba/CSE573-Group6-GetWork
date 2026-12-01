@@ -11,13 +11,20 @@
     {
       "batch_id": "batch_2c9db2d312144032a8492db04a148d12",
       "bytes": 3409571,
-      "collected": false,
+      "collected": true,
+      "counts": {
+        "completed": 294,
+        "failed": 0,
+        "total": 294
+      },
+      "error_file_id": null,
       "family": "google",
       "file": "eval/plus/batches/b-20261201-075840/judge-a_00.jsonl",
       "input_file_id": "file-8f49a20481414e61a25f5cf10d68acb2",
       "judge_id": "judge-a",
       "model": "gemma4-31b-it",
       "n": 294,
+      "output_file_id": "file-269876339baf4f67835f43b1029f238c",
       "pairs": [
         "p-01ad5a07c12b",
         "p-03f6cbe27160",
@@ -314,18 +321,30 @@
         "p-ffdfd347a225",
         "p-ffe65f9b2a0e"
       ],
-      "status": "in_progress"
+      "result": {
+        "failed": 0,
+        "no_reply": 0,
+        "ok": 294
+      },
+      "status": "completed"
     },
     {
       "batch_id": "batch_c977c3b60b7342be84bdd18e6ead34e9",
       "bytes": 3401339,
-      "collected": false,
+      "collected": true,
+      "counts": {
+        "completed": 294,
+        "failed": 0,
+        "total": 294
+      },
+      "error_file_id": null,
       "family": "ibm",
       "file": "eval/plus/batches/b-20261201-075840/judge-c_00.jsonl",
       "input_file_id": "file-60bbaa61bd24487eb77bf6c3d7fa1ade",
       "judge_id": "judge-c",
       "model": "granite41-30b",
       "n": 294,
+      "output_file_id": "file-d959769884274fe684558f1b7253fb90",
       "pairs": [
         "p-01ad5a07c12b",
         "p-03f6cbe27160",
@@ -622,7 +641,12 @@
         "p-ffdfd347a225",
         "p-ffe65f9b2a0e"
       ],
-      "status": "in_progress"
+      "result": {
+        "failed": 0,
+        "no_reply": 0,
+        "ok": 294
+      },
+      "status": "completed"
     }
   ],
   "rubric": {

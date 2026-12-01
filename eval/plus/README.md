@@ -6,8 +6,36 @@ are in `scripts/bash/eval_plus/` and `scripts/python/eval_plus/`; their README i
 No human labels were used. Every relevance label comes from LLM judges on ASU Voyager, so the
 judges themselves were tested (sections 4 and 5).
 
-Status as of 2026-12-01. The second judge is chosen (granite41-30b, section 6) and the top-N / k
-question is answered (section 3). Only the confirmation run on the test queries is left.
+Status as of 2026-12-01: complete, apart from human evaluation (deferred). The confirmation run on
+the untouched test queries is in section 0.
+
+## 0. Confirmation on the test queries (final result)
+
+Chosen on the selection set, then run once on the 60 test queries (30 per direction) with the
+new judge pair gemma + granite (min of two). 294 new pairs, 588 judge calls, none failed.
+Job `jobs/confirm_test.json`, results `experiments/confirm_test/`.
+
+| System | nDCG@10 | MRR | vs B2 record (95% CI) | Holm p |
+|---|---|---|---|---|
+| **B2 record** (fair baseline) | **0.819** | 0.570 | reference | |
+| **Full `summary`** (chosen) | **0.809** | **0.586** | −0.010 [−0.025, +0.005] | 0.23 |
+| B2 grouped (v7) | 0.786 | 0.553 | −0.033 [−0.058, −0.007] | 0.029 |
+| Full v7 (header format) | 0.770 | 0.523 | −0.049 [−0.078, −0.023] | 0.002 |
+| B1+ | 0.638 | 0.420 | −0.181 [−0.235, −0.131] | <0.001 |
+
+Full `summary` against Full v7 on the same queries (paired): **+0.039 [+0.014, +0.066], p = 0.004**
+(resume → posting +0.033, posting → resume +0.046).
+
+1. **The format fix holds** on unseen queries and under a different judge pair: writing the taxonomy
+   as one "Skill areas" line instead of headers lifts Full by about 0.04 nDCG, as on the selection
+   set (+0.048).
+2. **Full is level with the fair B2**: −0.010, not significant, with a higher MRR. Judge-based nDCG
+   does not show a taxonomy gain; the judges reward the role more than the skills (section 5).
+3. **The taxonomy's measurable benefit is in the judge-free substitution test** (section 4): Full
+   treats a related skill swap as closer than an unrelated one; B2 in record order cannot.
+4. **The fair baseline matters**: v7's B2 scored 0.033 higher than it should have against B2 in
+   record order, because it borrowed the taxonomy's skill order.
+5. **The ranking holds**: both embedding systems beat B1+ by a wide margin under the new judges.
 
 ## What was built
 
@@ -166,8 +194,7 @@ their judges with a `"judges"` list (`experiment.py`, `batch_judge.py`). Results
 
 1. ~~Choose the second judge~~: done, gemma + granite (section 6).
 2. ~~Score the `summary` versions of top-2000, top-3000 and k=30~~: done, none beats plain `summary` (section 3).
-3. One confirmation run on the test queries (`jobs/confirm_test.json`): gemma + granite, Full
-   `summary` ("Chosen") against B2 record (the reference); 294 new pairs, 588 judge calls.
+3. ~~One confirmation run on the test queries~~: done (section 0).
 4. Decisions for the system itself: make `summary` the Full format; fix the grounding check; have
    explanations name gaps on weak matches.
 
