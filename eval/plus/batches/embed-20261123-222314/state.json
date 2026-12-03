@@ -1,0 +1,3718 @@
+{
+  "created": "2026-11-23 22:23:14",
+  "kind": "embed",
+  "meta": {
+    "chunk_000000_091d86b9b9522518.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000000_091d86b9b9522518.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000000_0a0943200a8ca340.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000000_0a0943200a8ca340.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000000_3ece1f39f54ef134.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000000_3ece1f39f54ef134.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000000_3ee67b1eb03f7fc4.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000000_3ee67b1eb03f7fc4.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000000_61d8617dddf9980f.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000000_61d8617dddf9980f.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000000_7f99abb25952213e.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000000_7f99abb25952213e.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000000_84faa3d1c043bd7a.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000000_84faa3d1c043bd7a.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000000_9a7bee4edd2368ea.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000000_9a7bee4edd2368ea.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000000_9a7bee4edd2368ea.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000000_9a7bee4edd2368ea.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000000_9a7bee4edd2368ea.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000000_9a7bee4edd2368ea.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000000_c0e0ee6fd0758dd7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000000_c0e0ee6fd0758dd7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000000_e56834069222f91e.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000000_e56834069222f91e.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000000_e56834069222f91e.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000000_e56834069222f91e.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000000_e56834069222f91e.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000000_e56834069222f91e.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000001_0fb62f264eaea2db.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000001_0fb62f264eaea2db.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000001_0fb62f264eaea2db.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000001_0fb62f264eaea2db.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000001_0fb62f264eaea2db.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000001_0fb62f264eaea2db.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000001_357d98653241de37.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000001_357d98653241de37.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000001_7b8dcfebe358f39f.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000001_7b8dcfebe358f39f.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000001_8f44439b9dae01de.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000001_8f44439b9dae01de.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000001_9906b2e1a5cd706e.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000001_9906b2e1a5cd706e.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000001_ac2fb90ab5889a71.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000001_ac2fb90ab5889a71.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000001_c1c09ace075634e2.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000001_c1c09ace075634e2.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000001_d4365510d5ceed1e.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000001_d4365510d5ceed1e.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000001_d4365510d5ceed1e.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000001_d4365510d5ceed1e.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000001_d4365510d5ceed1e.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000001_d4365510d5ceed1e.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000001_da124825b7427988.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000001_da124825b7427988.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000001_fe3641fed10720fb.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000001_fe3641fed10720fb.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000002_29624ff669172f66.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000002_29624ff669172f66.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000002_29624ff669172f66.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000002_29624ff669172f66.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000002_29624ff669172f66.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000002_29624ff669172f66.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000002_354108834fe99c24.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000002_354108834fe99c24.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000002_3c083c99b23270d7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000002_3c083c99b23270d7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000002_4ae57184a9093b80.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000002_4ae57184a9093b80.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000002_651f17e8c81795a5.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000002_651f17e8c81795a5.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000002_789049a76e03fd65.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000002_789049a76e03fd65.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000002_7b97229d7b20f380.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000002_7b97229d7b20f380.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000002_7b97229d7b20f380.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000002_7b97229d7b20f380.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000002_7b97229d7b20f380.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000002_7b97229d7b20f380.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000002_c856ab89248decce.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000002_c856ab89248decce.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000002_db2f9a6a0b3069f6.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000002_db2f9a6a0b3069f6.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000002_eff5686523ab78c1.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000002_eff5686523ab78c1.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000003_17ec57e9e4b56679.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000003_17ec57e9e4b56679.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000003_1823c0d3ed5d99f7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000003_1823c0d3ed5d99f7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000003_6b263490747411d6.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000003_6b263490747411d6.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000003_7980853a4393c4a7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000003_7980853a4393c4a7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000003_88ce6657f6065888.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000003_88ce6657f6065888.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000003_88ce6657f6065888.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000003_88ce6657f6065888.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000003_88ce6657f6065888.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000003_88ce6657f6065888.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000003_91e3d081a5c0ab2a.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000003_91e3d081a5c0ab2a.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000003_cb82d64e8776c713.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000003_cb82d64e8776c713.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000003_d4128f22daddb99f.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000003_d4128f22daddb99f.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000003_df8ea8638d904867.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000003_df8ea8638d904867.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000003_ec06cfbb4be3fcb4.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000003_ec06cfbb4be3fcb4.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000003_ec06cfbb4be3fcb4.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000003_ec06cfbb4be3fcb4.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000003_ec06cfbb4be3fcb4.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000003_ec06cfbb4be3fcb4.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000004_033d0478857a14d7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000004_033d0478857a14d7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000004_242e187ac2a8df05.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000004_242e187ac2a8df05.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000004_242e187ac2a8df05.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000004_242e187ac2a8df05.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000004_242e187ac2a8df05.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000004_242e187ac2a8df05.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000004_272d8ba47524e4ab.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000004_272d8ba47524e4ab.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000004_5a61dadcd930c35c.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000004_5a61dadcd930c35c.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000004_7682cec32be3f98a.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000004_7682cec32be3f98a.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000004_88d2bbd7029497c9.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000004_88d2bbd7029497c9.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000004_88d2bbd7029497c9.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000004_88d2bbd7029497c9.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000004_88d2bbd7029497c9.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000004_88d2bbd7029497c9.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000004_d5b1bf9c4ed54600.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000004_d5b1bf9c4ed54600.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000004_d772a0e3a2bf729c.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000004_d772a0e3a2bf729c.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000004_f33f06157d900cef.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000004_f33f06157d900cef.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000004_ffd5e1a3af794529.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000004_ffd5e1a3af794529.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000005_0c425f66f3c5dbd7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000005_0c425f66f3c5dbd7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000005_2bf6933640277dc0.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000005_2bf6933640277dc0.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000005_58a8e0a097e58738.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000005_58a8e0a097e58738.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000005_97b654840e36ef28.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000005_97b654840e36ef28.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000005_ac01580bc589efba.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000005_ac01580bc589efba.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000005_ac01580bc589efba.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000005_ac01580bc589efba.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000005_ac01580bc589efba.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000005_ac01580bc589efba.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000005_aede833c83d5aae0.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000005_aede833c83d5aae0.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000005_b1927007af7fd453.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000005_b1927007af7fd453.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000005_bf945fa697f6570b.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000005_bf945fa697f6570b.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000005_c80b47677d3ca8d5.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000005_c80b47677d3ca8d5.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000005_d25ace19657ad92a.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000005_d25ace19657ad92a.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000005_d25ace19657ad92a.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000005_d25ace19657ad92a.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000005_d25ace19657ad92a.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000005_d25ace19657ad92a.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000006_1da34fec84beae81.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000006_1da34fec84beae81.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000006_2c4d3bff650458d9.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000006_2c4d3bff650458d9.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000006_47fadeceb2d89801.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000006_47fadeceb2d89801.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000006_6531c90b8ad67a42.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000006_6531c90b8ad67a42.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000006_690c5a42ed4499b1.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000006_690c5a42ed4499b1.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000006_690c5a42ed4499b1.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000006_690c5a42ed4499b1.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000006_690c5a42ed4499b1.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000006_690c5a42ed4499b1.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000006_819e89d16370f41d.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000006_819e89d16370f41d.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000006_a3c7e39bae46e5ee.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000006_a3c7e39bae46e5ee.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000006_a3c7e39bae46e5ee.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000006_a3c7e39bae46e5ee.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000006_a3c7e39bae46e5ee.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000006_a3c7e39bae46e5ee.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000006_c23690af3d0ee3e0.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000006_c23690af3d0ee3e0.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000006_d352e29a3f154355.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000006_d352e29a3f154355.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000006_eeda67fb102ba62e.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000006_eeda67fb102ba62e.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000007_070599d880268995.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000007_070599d880268995.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000007_070599d880268995.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000007_070599d880268995.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000007_070599d880268995.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000007_070599d880268995.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000007_2368adb825713142.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000007_2368adb825713142.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000007_45b47c5e299352bd.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000007_45b47c5e299352bd.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000007_52d16472a7b9d5d7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000007_52d16472a7b9d5d7.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000007_52d16472a7b9d5d7.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000007_52d16472a7b9d5d7.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000007_52d16472a7b9d5d7.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000007_52d16472a7b9d5d7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000007_92e042a0579845e0.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000007_92e042a0579845e0.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000007_a34d999654ed536f.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000007_a34d999654ed536f.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000007_bf4d98bd6fe6cdd5.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000007_bf4d98bd6fe6cdd5.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000007_da3db7c40b96cef6.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000007_da3db7c40b96cef6.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000007_deb0d6a10be81be7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000007_deb0d6a10be81be7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000007_eb637cac65ebe250.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000007_eb637cac65ebe250.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000008_00ff0711135491b7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000008_00ff0711135491b7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000008_0d023e539adfe8ab.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000008_0d023e539adfe8ab.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000008_16d7bfae0adf2c6f.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000008_16d7bfae0adf2c6f.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000008_2f73241dfaf78067.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000008_2f73241dfaf78067.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000008_3b7b0f5aae3e0520.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000008_3b7b0f5aae3e0520.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000008_3f9c06af2e64f119.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000008_3f9c06af2e64f119.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000008_9412bab5e05f615a.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000008_9412bab5e05f615a.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000008_d13798e5483825aa.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000008_d13798e5483825aa.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000008_ecd13f9bfe31cdf1.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000008_ecd13f9bfe31cdf1.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000008_ecd13f9bfe31cdf1.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000008_ecd13f9bfe31cdf1.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000008_ecd13f9bfe31cdf1.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000008_ecd13f9bfe31cdf1.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000008_f55ad48f01979af8.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000008_f55ad48f01979af8.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000008_f55ad48f01979af8.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000008_f55ad48f01979af8.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000008_f55ad48f01979af8.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000008_f55ad48f01979af8.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000009_1d25ed1e737ad028.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000009_1d25ed1e737ad028.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000009_3febf4604391a3c5.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000009_3febf4604391a3c5.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000009_5b381c2cba594a92.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000009_5b381c2cba594a92.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000009_83cfbc1bd0956672.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000009_83cfbc1bd0956672.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000009_83cfbc1bd0956672.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000009_83cfbc1bd0956672.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000009_83cfbc1bd0956672.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000009_83cfbc1bd0956672.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000009_9ac1bb1aa951c317.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000009_9ac1bb1aa951c317.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000009_ba3d9e7b8b36629d.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000009_ba3d9e7b8b36629d.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000009_ba3d9e7b8b36629d.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000009_ba3d9e7b8b36629d.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000009_ba3d9e7b8b36629d.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000009_ba3d9e7b8b36629d.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000009_d15ffad3e0ada002.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000009_d15ffad3e0ada002.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000009_d9c5a6728286adf2.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000009_d9c5a6728286adf2.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000009_dbe5e572348a95db.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000009_dbe5e572348a95db.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000009_fd0386c8dca394d1.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000009_fd0386c8dca394d1.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000010_0a739d79d0768878.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000010_0a739d79d0768878.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000010_15eda1805605daca.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000010_15eda1805605daca.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000010_29ebba0fab9fd00b.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000010_29ebba0fab9fd00b.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000010_343c96ae93a6aa9f.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000010_343c96ae93a6aa9f.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000010_343c96ae93a6aa9f.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000010_343c96ae93a6aa9f.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000010_343c96ae93a6aa9f.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000010_343c96ae93a6aa9f.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000010_489faa6039c815a2.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000010_489faa6039c815a2.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000010_489faa6039c815a2.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000010_489faa6039c815a2.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000010_489faa6039c815a2.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000010_489faa6039c815a2.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000010_665e8f41fdbde81d.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000010_665e8f41fdbde81d.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000010_712ee0bf781f4e72.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000010_712ee0bf781f4e72.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000010_8647652ae62c0baf.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000010_8647652ae62c0baf.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000010_c8342050e93a9ee4.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000010_c8342050e93a9ee4.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000010_da50c0796e49f871.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000010_da50c0796e49f871.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000011_1618e6d8ac05fce6.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000011_1618e6d8ac05fce6.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000011_3164be723e1f244a.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000011_3164be723e1f244a.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000011_3164be723e1f244a.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000011_3164be723e1f244a.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000011_3164be723e1f244a.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000011_3164be723e1f244a.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000011_3506ce5f71e6dd86.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000011_3506ce5f71e6dd86.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000011_46b6fbd2a01c98b3.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000011_46b6fbd2a01c98b3.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000011_6c37dab9ae46d123.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000011_6c37dab9ae46d123.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000011_9cdc19bb0de19fa7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000011_9cdc19bb0de19fa7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000011_bb3433851c643238.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000011_bb3433851c643238.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000011_c4dfc7d787a1c5f7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000011_c4dfc7d787a1c5f7.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000011_c4dfc7d787a1c5f7.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000011_c4dfc7d787a1c5f7.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000011_c4dfc7d787a1c5f7.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000011_c4dfc7d787a1c5f7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000011_e842c68510f12228.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000011_e842c68510f12228.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000011_ecc7451df36fcc8c.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000011_ecc7451df36fcc8c.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000012_01137247a1ca6ba0.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000012_01137247a1ca6ba0.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000012_3ff5a42ce8ced3cf.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000012_3ff5a42ce8ced3cf.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000012_7154f658798b7126.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000012_7154f658798b7126.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000012_786433a60d272d54.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000012_786433a60d272d54.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000012_7c37763aab19237a.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000012_7c37763aab19237a.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000012_b1e290e8dcec61ad.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000012_b1e290e8dcec61ad.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000012_c557df14d6e28e5a.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000012_c557df14d6e28e5a.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000012_cb79fbfaf4011437.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000012_cb79fbfaf4011437.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000012_cb79fbfaf4011437.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000012_cb79fbfaf4011437.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000012_cb79fbfaf4011437.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000012_cb79fbfaf4011437.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000012_ff847e3a6ac03085.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000012_ff847e3a6ac03085.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000012_ff847e3a6ac03085.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000012_ff847e3a6ac03085.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000012_ff847e3a6ac03085.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000012_ff847e3a6ac03085.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000012_ffaa7c5939c44b59.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000012_ffaa7c5939c44b59.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000013_1e289e89003ebf19.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000013_1e289e89003ebf19.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000013_1f4b44da7a239c4c.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000013_1f4b44da7a239c4c.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000013_28716fd961763ed5.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000013_28716fd961763ed5.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000013_493c6c62c330563c.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000013_493c6c62c330563c.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000013_53fedde974ce05b0.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000013_53fedde974ce05b0.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000013_7bb85f89bf73c39e.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000013_7bb85f89bf73c39e.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000013_a0a33bb6e0095a9b.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000013_a0a33bb6e0095a9b.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000013_a0a33bb6e0095a9b.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000013_a0a33bb6e0095a9b.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000013_a0a33bb6e0095a9b.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000013_a0a33bb6e0095a9b.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000013_b16698403c81dbf7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000013_b16698403c81dbf7.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000013_b16698403c81dbf7.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000013_b16698403c81dbf7.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000013_b16698403c81dbf7.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000013_b16698403c81dbf7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000013_e7348e525c49831c.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000013_e7348e525c49831c.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000013_f4fb1c914075eae8.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000013_f4fb1c914075eae8.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000014_010b803756c9c811.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000014_010b803756c9c811.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000014_010b803756c9c811.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000014_010b803756c9c811.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000014_010b803756c9c811.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000014_010b803756c9c811.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000014_104abb23b104cef5.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000014_104abb23b104cef5.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000014_489cea1097184889.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000014_489cea1097184889.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000014_48d7650cc1dd3e89.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000014_48d7650cc1dd3e89.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000014_547b5765c713d695.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000014_547b5765c713d695.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000014_547b5765c713d695.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000014_547b5765c713d695.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000014_547b5765c713d695.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000014_547b5765c713d695.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000014_684132302f568fb1.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000014_684132302f568fb1.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000014_bac84fefa98f98a9.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000014_bac84fefa98f98a9.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000014_e94ad74b5c3c1a3e.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000014_e94ad74b5c3c1a3e.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000014_efe604cf1d6fe59d.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000014_efe604cf1d6fe59d.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000014_f8bd6de089d205c7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000014_f8bd6de089d205c7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000015_1178fc26737a8e0c.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000015_1178fc26737a8e0c.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000015_3a6d9c57218eb22a.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000015_3a6d9c57218eb22a.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000015_6813ba8825123812.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000015_6813ba8825123812.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000015_6813ba8825123812.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000015_6813ba8825123812.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000015_6813ba8825123812.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000015_6813ba8825123812.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000015_68ba19a7ffedd3aa.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000015_68ba19a7ffedd3aa.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000015_73080e93396c3d93.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000015_73080e93396c3d93.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000015_872a04535d77045f.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000015_872a04535d77045f.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000015_8dae170eb592b018.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000015_8dae170eb592b018.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000015_8dae170eb592b018.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000015_8dae170eb592b018.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000015_8dae170eb592b018.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000015_8dae170eb592b018.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000015_9fd34500215c8e05.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000015_9fd34500215c8e05.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000015_b1539a2257fe6043.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000015_b1539a2257fe6043.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000015_c912cb26d45217ff.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000015_c912cb26d45217ff.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000016_18caf83835a8b8a5.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000016_18caf83835a8b8a5.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000016_27f1668fd0533a28.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000016_27f1668fd0533a28.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000016_776707344faa69a7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000016_776707344faa69a7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000016_81d37f3f5121b819.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000016_81d37f3f5121b819.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000016_9c5e5e2cc94755bb.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000016_9c5e5e2cc94755bb.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000016_ac2651c6136ed7d4.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000016_ac2651c6136ed7d4.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000016_ac2651c6136ed7d4.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000016_ac2651c6136ed7d4.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000016_ac2651c6136ed7d4.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000016_ac2651c6136ed7d4.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000016_b7e28c66622e9fab.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000016_b7e28c66622e9fab.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000016_b7e28c66622e9fab.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000016_b7e28c66622e9fab.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000016_b7e28c66622e9fab.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000016_b7e28c66622e9fab.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000016_d0e4119cecee5542.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000016_d0e4119cecee5542.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000016_d55c8fe830e9149c.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000016_d55c8fe830e9149c.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000016_db6dfab8f356a58e.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000016_db6dfab8f356a58e.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000017_271e55d10fe072a6.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000017_271e55d10fe072a6.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000017_27383816b03f9cbc.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000017_27383816b03f9cbc.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000017_27e3c96e348e7e74.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000017_27e3c96e348e7e74.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000017_4fd5d708982fa303.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000017_4fd5d708982fa303.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000017_55ba3adf7f20aebd.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000017_55ba3adf7f20aebd.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000017_55ba3adf7f20aebd.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000017_55ba3adf7f20aebd.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000017_55ba3adf7f20aebd.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000017_55ba3adf7f20aebd.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000017_7b794ff48b15dff2.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000017_7b794ff48b15dff2.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000017_bcc5e9dfbfa423c5.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000017_bcc5e9dfbfa423c5.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000017_ca050b9577b416f7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000017_ca050b9577b416f7.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000017_ca050b9577b416f7.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000017_ca050b9577b416f7.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000017_ca050b9577b416f7.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000017_ca050b9577b416f7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000017_df93bdc7ae62db31.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000017_df93bdc7ae62db31.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000017_f5e4d3435c122df5.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000017_f5e4d3435c122df5.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000018_112052255e30c40a.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000018_112052255e30c40a.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000018_281600d6912346ef.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000018_281600d6912346ef.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000018_39be1f76a8b5c99b.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000018_39be1f76a8b5c99b.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000018_3aa4d6177bd7fc48.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000018_3aa4d6177bd7fc48.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000018_6f79bc3a5b34bcb8.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000018_6f79bc3a5b34bcb8.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000018_6f79bc3a5b34bcb8.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000018_6f79bc3a5b34bcb8.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000018_6f79bc3a5b34bcb8.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000018_6f79bc3a5b34bcb8.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000018_7ca3febcfb43a1b1.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000018_7ca3febcfb43a1b1.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000018_aad7ccc35b610ed3.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000018_aad7ccc35b610ed3.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000018_ca4569105ec9c4bb.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000018_ca4569105ec9c4bb.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000018_ddeabef5b2d6f700.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000018_ddeabef5b2d6f700.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000018_f95e84af98ce63ba.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000018_f95e84af98ce63ba.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000018_f95e84af98ce63ba.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000018_f95e84af98ce63ba.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000018_f95e84af98ce63ba.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000018_f95e84af98ce63ba.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000019_00dbc82230655911.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000019_00dbc82230655911.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000019_1a928ab59178fac6.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000019_1a928ab59178fac6.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000019_239312263c242865.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000019_239312263c242865.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000019_3b9c773a4e5ecfd9.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000019_3b9c773a4e5ecfd9.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000019_3fd75025aa8f2ae2.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000019_3fd75025aa8f2ae2.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000019_5c41c31ef9416325.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000019_5c41c31ef9416325.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000019_7a83fb59f771a79f.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000019_7a83fb59f771a79f.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000019_83b2d9e91675ecab.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000019_83b2d9e91675ecab.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000019_83b2d9e91675ecab.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000019_83b2d9e91675ecab.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000019_83b2d9e91675ecab.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000019_83b2d9e91675ecab.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000019_a33c118b8496cbc8.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000019_a33c118b8496cbc8.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000019_fde3da1e39cd8dc1.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000019_fde3da1e39cd8dc1.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000019_fde3da1e39cd8dc1.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000019_fde3da1e39cd8dc1.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000019_fde3da1e39cd8dc1.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000019_fde3da1e39cd8dc1.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000020_1bc3fb166e6f1f4c.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000020_1bc3fb166e6f1f4c.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000020_1bc3fb166e6f1f4c.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000020_1bc3fb166e6f1f4c.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000020_1bc3fb166e6f1f4c.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000020_1bc3fb166e6f1f4c.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000020_260b981de9d15074.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000020_260b981de9d15074.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000020_36679af8db2f46c3.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000020_36679af8db2f46c3.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000020_3df7db9dea87a801.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000020_3df7db9dea87a801.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000020_8e9d5c2b71dca66b.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000020_8e9d5c2b71dca66b.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000020_91dfaf7e0b5eb368.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000020_91dfaf7e0b5eb368.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000020_bda9d2f7e7e73d95.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000020_bda9d2f7e7e73d95.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000020_be0eab1a999ebc5c.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000020_be0eab1a999ebc5c.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000020_be0eab1a999ebc5c.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000020_be0eab1a999ebc5c.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000020_be0eab1a999ebc5c.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000020_be0eab1a999ebc5c.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000020_cc41866e963e0c8a.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000020_cc41866e963e0c8a.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000020_d8598b65b56e03b9.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000020_d8598b65b56e03b9.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000021_0a7eab5f491b6704.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000021_0a7eab5f491b6704.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000021_1ea3770d916559ec.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000021_1ea3770d916559ec.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000021_205e02128770d861.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000021_205e02128770d861.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000021_2e66cbf1ccee7c41.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000021_2e66cbf1ccee7c41.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000021_3884f425aa84affb.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000021_3884f425aa84affb.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000021_60cfc0b72f841737.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000021_60cfc0b72f841737.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000021_60cfc0b72f841737.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000021_60cfc0b72f841737.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000021_60cfc0b72f841737.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000021_60cfc0b72f841737.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000021_733878d8e78125c7.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000021_733878d8e78125c7.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000021_733878d8e78125c7.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000021_733878d8e78125c7.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000021_733878d8e78125c7.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000021_733878d8e78125c7.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000021_c98733ca3c08322d.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000021_c98733ca3c08322d.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000021_dfb752fbebc1a35d.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000021_dfb752fbebc1a35d.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000021_e8e53289afa5152e.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000021_e8e53289afa5152e.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000022_4f07cde9789177a6.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000022_4f07cde9789177a6.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000022_51dafc45673fc4a9.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000022_51dafc45673fc4a9.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000022_5783bdeeee9fa761.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000022_5783bdeeee9fa761.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000022_76e3b72d1db6789c.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000022_76e3b72d1db6789c.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000022_b2017378b20792db.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000022_b2017378b20792db.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000022_bc0b2b59053c9160.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000022_bc0b2b59053c9160.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000022_c948a1e8f09d106b.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000022_c948a1e8f09d106b.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000022_c948a1e8f09d106b.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000022_c948a1e8f09d106b.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000022_c948a1e8f09d106b.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000022_c948a1e8f09d106b.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000022_d7fb38720b2da268.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000022_d7fb38720b2da268.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000022_dd22aff8a0917df0.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000022_dd22aff8a0917df0.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000022_ef3f73d57203fdba.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000022_ef3f73d57203fdba.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000022_ef3f73d57203fdba.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000022_ef3f73d57203fdba.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000022_ef3f73d57203fdba.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000022_ef3f73d57203fdba.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000023_1ef23ae355850bed.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000023_1ef23ae355850bed.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000023_2514784ee4221cce.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000023_2514784ee4221cce.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000023_2a7b5582dabbe472.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000023_2a7b5582dabbe472.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000023_37d11a3b73e09bde.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000023_37d11a3b73e09bde.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000023_51b635aa247fde9e.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000023_51b635aa247fde9e.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000023_7d27cfdee8792af3.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000023_7d27cfdee8792af3.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000023_b7559bf0821ea444.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000023_b7559bf0821ea444.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000023_b7559bf0821ea444.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000023_b7559bf0821ea444.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000023_b7559bf0821ea444.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000023_b7559bf0821ea444.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000023_ba59e98ee32d8e0a.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000023_ba59e98ee32d8e0a.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000023_ba59e98ee32d8e0a.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000023_ba59e98ee32d8e0a.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000023_ba59e98ee32d8e0a.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000023_ba59e98ee32d8e0a.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000023_d5b0bda1c74b27d0.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000023_d5b0bda1c74b27d0.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000023_f44e7a4322c60748.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000023_f44e7a4322c60748.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000024_1016275159a0bd49.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000024_1016275159a0bd49.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000024_22640ed09fefeb22.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000024_22640ed09fefeb22.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000024_22640ed09fefeb22.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000024_22640ed09fefeb22.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000024_22640ed09fefeb22.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000024_22640ed09fefeb22.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000024_2669d6745c4042de.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000024_2669d6745c4042de.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000024_2d3c27ef20e8c99b.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000024_2d3c27ef20e8c99b.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000024_589cca0e1b54740b.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000024_589cca0e1b54740b.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000024_72b141ca791cb088.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000024_72b141ca791cb088.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000024_775c5e7520960089.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000024_775c5e7520960089.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000024_ac98dcd811f9e28b.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000024_ac98dcd811f9e28b.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000024_d0717127bb8c79e9.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000024_d0717127bb8c79e9.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000024_d0717127bb8c79e9.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000024_d0717127bb8c79e9.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000024_d0717127bb8c79e9.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000024_d0717127bb8c79e9.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000024_e8ab02181ec63ea4.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000024_e8ab02181ec63ea4.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000025_22b90e02032b0afd.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000025_22b90e02032b0afd.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000025_22b90e02032b0afd.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000025_22b90e02032b0afd.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000025_22b90e02032b0afd.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000025_22b90e02032b0afd.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000025_3e4699d82d155236.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000025_3e4699d82d155236.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000025_48a795f5b3cb0674.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000025_48a795f5b3cb0674.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000025_591fb380863010dd.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000025_591fb380863010dd.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000025_7594cf8f8ae0fa04.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000025_7594cf8f8ae0fa04.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000025_78055f1c85918408.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000025_78055f1c85918408.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000025_8d3ac43ebee77c91.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000025_8d3ac43ebee77c91.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000025_8d3ac43ebee77c91.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000025_8d3ac43ebee77c91.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000025_8d3ac43ebee77c91.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000025_8d3ac43ebee77c91.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000025_9246aee32ce6d2bc.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000025_9246aee32ce6d2bc.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000025_dd152e19325d4eb8.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000025_dd152e19325d4eb8.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000025_f607778593c83782.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000025_f607778593c83782.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000026_1a893d64ec43fd4b.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000026_1a893d64ec43fd4b.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000026_4eef7a45eb9ee40e.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000026_4eef7a45eb9ee40e.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000026_64efc040f24cec13.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000026_64efc040f24cec13.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000026_8121de81c65c3f41.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000026_8121de81c65c3f41.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000026_890fed8ce9d800ea.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000026_890fed8ce9d800ea.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000026_95128fd4bb022203.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000026_95128fd4bb022203.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000026_bb7998eaef0ed8a1.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000026_bb7998eaef0ed8a1.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000026_bb7998eaef0ed8a1.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000026_bb7998eaef0ed8a1.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000026_bb7998eaef0ed8a1.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000026_bb7998eaef0ed8a1.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000026_c92cd7eb0eef5e56.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000026_c92cd7eb0eef5e56.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000026_d61f1b91e3b590ce.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000026_d61f1b91e3b590ce.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000026_e60b20a6b76cd4fe.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000026_e60b20a6b76cd4fe.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000026_e60b20a6b76cd4fe.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000026_e60b20a6b76cd4fe.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000026_e60b20a6b76cd4fe.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000026_e60b20a6b76cd4fe.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000027_1049f7e5764e4a73.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000027_1049f7e5764e4a73.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000027_1049f7e5764e4a73.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000027_1049f7e5764e4a73.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000027_1049f7e5764e4a73.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000027_1049f7e5764e4a73.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000027_24124ff984bdaa18.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000027_24124ff984bdaa18.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000027_37701a5b9a12db5c.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000027_37701a5b9a12db5c.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000027_4fae9c22906e2439.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000027_4fae9c22906e2439.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000027_5d43a66fe52e0564.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000027_5d43a66fe52e0564.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000027_908d717b144a2d80.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000027_908d717b144a2d80.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000027_98223b2959597aa9.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000027_98223b2959597aa9.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000027_98223b2959597aa9.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000027_98223b2959597aa9.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000027_98223b2959597aa9.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000027_98223b2959597aa9.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000027_b2651a70b9afca7a.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000027_b2651a70b9afca7a.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000027_e4c89771231d93f4.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000027_e4c89771231d93f4.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000027_f323461c19333deb.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000027_f323461c19333deb.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000028_0e82ba9545dff0c3.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000028_0e82ba9545dff0c3.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000028_0e82ba9545dff0c3.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000028_0e82ba9545dff0c3.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000028_0e82ba9545dff0c3.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000028_0e82ba9545dff0c3.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000028_38bfaa4d03854e98.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000028_38bfaa4d03854e98.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000028_6090bac6f971a595.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000028_6090bac6f971a595.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000028_60b7125cc4b27a29.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000028_60b7125cc4b27a29.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000028_80098139512e72fb.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000028_80098139512e72fb.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000028_96917f6f8b37d442.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000028_96917f6f8b37d442.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000028_96917f6f8b37d442.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000028_96917f6f8b37d442.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000028_96917f6f8b37d442.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000028_96917f6f8b37d442.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000028_a530f04260e97c9f.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000028_a530f04260e97c9f.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000028_de4787138d3f8dfc.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000028_de4787138d3f8dfc.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000028_f8e35805c53947b0.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000028_f8e35805c53947b0.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000028_fea2d023b95a1ea5.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000028_fea2d023b95a1ea5.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000029_0600881db1fc41ad.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000029_0600881db1fc41ad.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000029_2fb96d672f5b18e9.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000029_2fb96d672f5b18e9.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000029_38b001ff815a41ed.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000029_38b001ff815a41ed.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000029_65720d963f43548a.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000029_65720d963f43548a.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000029_92a5d0b9e1f2c122.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000029_92a5d0b9e1f2c122.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000029_a9bde1549d94a4e0.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000029_a9bde1549d94a4e0.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000029_a9bde1549d94a4e0.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000029_a9bde1549d94a4e0.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000029_a9bde1549d94a4e0.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000029_a9bde1549d94a4e0.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000029_aa363d6e92a92266.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000029_aa363d6e92a92266.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000029_c7629a636d2bab62.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000029_c7629a636d2bab62.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000029_de3cf205135d99c3.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000029_de3cf205135d99c3.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000029_de3cf205135d99c3.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000029_de3cf205135d99c3.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000029_de3cf205135d99c3.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000029_de3cf205135d99c3.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000029_ee14b2a1873735cd.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000029_ee14b2a1873735cd.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000030_086c5de0ede35d99.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000030_086c5de0ede35d99.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000030_3128e2730c1def4c.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000030_3128e2730c1def4c.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000030_450505bae9ca6f5b.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000030_450505bae9ca6f5b.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000030_5f8a16cf4d7d3d13.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000030_5f8a16cf4d7d3d13.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000030_5f8a16cf4d7d3d13.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000030_5f8a16cf4d7d3d13.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000030_5f8a16cf4d7d3d13.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000030_5f8a16cf4d7d3d13.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000030_67410fbaa96262d8.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000030_67410fbaa96262d8.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000030_715b08e9ef3570f5.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000030_715b08e9ef3570f5.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000030_744e6137e4fc4a42.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000030_744e6137e4fc4a42.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000030_82727cc575557ec5.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000030_82727cc575557ec5.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000030_bf0965c23c38a72c.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000030_bf0965c23c38a72c.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000030_e1e6ae755542caed.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000030_e1e6ae755542caed.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000030_e1e6ae755542caed.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000030_e1e6ae755542caed.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000030_e1e6ae755542caed.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000030_e1e6ae755542caed.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000031_12a640e13c5f7c96.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000031_12a640e13c5f7c96.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000031_147c4a5c9b3cce07.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000031_147c4a5c9b3cce07.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000031_1fef76bc01da1c84.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000031_1fef76bc01da1c84.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000031_25e14ef66d4f9d0b.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000031_25e14ef66d4f9d0b.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000031_80aee005464f4701.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000031_80aee005464f4701.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000031_80aee005464f4701.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000031_80aee005464f4701.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000031_80aee005464f4701.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000031_80aee005464f4701.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000031_a78dd3135bcf1031.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000031_a78dd3135bcf1031.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000031_ae2c7a8cf2db6d35.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000031_ae2c7a8cf2db6d35.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000031_b2695ebf5ce87f24.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000031_b2695ebf5ce87f24.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000031_dc95002fe958519d.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000031_dc95002fe958519d.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000031_ff7a523081044201.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000031_ff7a523081044201.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000031_ff7a523081044201.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000031_ff7a523081044201.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000031_ff7a523081044201.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000031_ff7a523081044201.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000032_5c4c547a487352e8.npy": {
+      "n": 224,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000032_5c4c547a487352e8.npy"
+      ],
+      "subs": 7
+    },
+    "chunk_000032_6d55e3ba4614ae39.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000032_6d55e3ba4614ae39.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000032_741f9dd64138c3f6.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000032_741f9dd64138c3f6.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000032_741f9dd64138c3f6.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000032_741f9dd64138c3f6.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000032_741f9dd64138c3f6.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000032_741f9dd64138c3f6.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000032_87643b3194bdca31.npy": {
+      "n": 224,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000032_87643b3194bdca31.npy"
+      ],
+      "subs": 7
+    },
+    "chunk_000032_a247cd3a65cc9d01.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000032_a247cd3a65cc9d01.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000032_a6ba2e619879148a.npy": {
+      "n": 224,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/postings/_embed_cache/chunk_000032_a6ba2e619879148a.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/postings/_embed_cache/chunk_000032_a6ba2e619879148a.npy",
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000032_a6ba2e619879148a.npy",
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000032_a6ba2e619879148a.npy",
+        "artifacts_trial/v7_ser_summary/documents/postings/_embed_cache/chunk_000032_a6ba2e619879148a.npy"
+      ],
+      "subs": 7
+    },
+    "chunk_000032_ab8b0916b49d2067.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000032_ab8b0916b49d2067.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000032_d48a933522be479e.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000032_d48a933522be479e.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000032_e8d8dc707bf5d308.npy": {
+      "n": 224,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/postings/_embed_cache/chunk_000032_e8d8dc707bf5d308.npy"
+      ],
+      "subs": 7
+    },
+    "chunk_000032_eeaa66755c7b512b.npy": {
+      "n": 224,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/postings/_embed_cache/chunk_000032_eeaa66755c7b512b.npy"
+      ],
+      "subs": 7
+    },
+    "chunk_000033_1121b156591f1826.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000033_1121b156591f1826.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000033_2bb54a15fb353dba.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000033_2bb54a15fb353dba.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000033_7f574f4fc73f8016.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000033_7f574f4fc73f8016.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000033_80e8bba4c9edbc1b.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000033_80e8bba4c9edbc1b.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000033_80e8bba4c9edbc1b.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000033_80e8bba4c9edbc1b.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000033_80e8bba4c9edbc1b.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000033_80e8bba4c9edbc1b.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000033_90eba19eb0253878.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000033_90eba19eb0253878.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000034_3051a4e77b24af72.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000034_3051a4e77b24af72.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000034_3a54de20aed09575.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000034_3a54de20aed09575.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000034_3b61c424f6858281.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000034_3b61c424f6858281.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000034_60e6d51dbfb156d1.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000034_60e6d51dbfb156d1.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000034_60e6d51dbfb156d1.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000034_60e6d51dbfb156d1.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000034_60e6d51dbfb156d1.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000034_60e6d51dbfb156d1.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000034_ef9401fa6251d2d4.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000034_ef9401fa6251d2d4.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000035_272525f61b02270e.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000035_272525f61b02270e.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000035_272525f61b02270e.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000035_272525f61b02270e.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000035_272525f61b02270e.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000035_272525f61b02270e.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000035_aebf902e3db3d9a3.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000035_aebf902e3db3d9a3.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000035_b7acd9c20e22d653.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000035_b7acd9c20e22d653.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000035_ca5865b88c246312.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000035_ca5865b88c246312.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000035_ce1201e12b8e1adf.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000035_ce1201e12b8e1adf.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000036_486ad07b13896513.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000036_486ad07b13896513.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000036_5a9effa76e66e95d.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000036_5a9effa76e66e95d.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000036_7d48bb0d6ddb245f.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000036_7d48bb0d6ddb245f.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000036_cd0a99f9cdf7eaa5.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000036_cd0a99f9cdf7eaa5.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000036_e95a7545a91539bc.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000036_e95a7545a91539bc.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000036_e95a7545a91539bc.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000036_e95a7545a91539bc.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000036_e95a7545a91539bc.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000036_e95a7545a91539bc.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000037_4349343325deeb3d.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000037_4349343325deeb3d.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000037_5317f20c6dbe0c19.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000037_5317f20c6dbe0c19.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000037_84808eeb0cf9b9b6.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000037_84808eeb0cf9b9b6.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000037_df85be45028a788d.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000037_df85be45028a788d.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000037_f5333cf7dc8f9b11.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000037_f5333cf7dc8f9b11.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000037_f5333cf7dc8f9b11.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000037_f5333cf7dc8f9b11.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000037_f5333cf7dc8f9b11.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000037_f5333cf7dc8f9b11.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000038_0c826c4746c8e288.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000038_0c826c4746c8e288.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000038_0c826c4746c8e288.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000038_0c826c4746c8e288.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000038_0c826c4746c8e288.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000038_0c826c4746c8e288.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000038_5de804cf73efacbe.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000038_5de804cf73efacbe.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000038_66100145d7e8118f.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000038_66100145d7e8118f.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000038_78487950916f3c7e.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000038_78487950916f3c7e.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000038_da9168e9acd7063e.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000038_da9168e9acd7063e.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000039_1770edbc65adca76.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000039_1770edbc65adca76.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000039_1770edbc65adca76.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000039_1770edbc65adca76.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000039_1770edbc65adca76.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000039_1770edbc65adca76.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000039_2fe8dcb330fa4ad3.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000039_2fe8dcb330fa4ad3.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000039_66d5508d711e0621.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000039_66d5508d711e0621.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000039_bcacac4a4797bef3.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000039_bcacac4a4797bef3.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000039_e104d08ab9cd2574.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000039_e104d08ab9cd2574.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000040_06d4ec7939cc3734.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000040_06d4ec7939cc3734.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000040_3c1a3b75dfff5493.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000040_3c1a3b75dfff5493.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000040_3c1a3b75dfff5493.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000040_3c1a3b75dfff5493.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000040_3c1a3b75dfff5493.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000040_3c1a3b75dfff5493.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000040_879258794df4bb83.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000040_879258794df4bb83.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000040_a7bdd3e98fdd5a56.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000040_a7bdd3e98fdd5a56.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000040_dfd721f42d266921.npy": {
+      "n": 256,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000040_dfd721f42d266921.npy"
+      ],
+      "subs": 8
+    },
+    "chunk_000041_0e18a62d39c97c86.npy": {
+      "n": 71,
+      "paths": [
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000041_0e18a62d39c97c86.npy"
+      ],
+      "subs": 3
+    },
+    "chunk_000041_3b62a6c452473957.npy": {
+      "n": 71,
+      "paths": [
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000041_3b62a6c452473957.npy"
+      ],
+      "subs": 3
+    },
+    "chunk_000041_405a6e005ffeba9a.npy": {
+      "n": 71,
+      "paths": [
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000041_405a6e005ffeba9a.npy"
+      ],
+      "subs": 3
+    },
+    "chunk_000041_b0eefbf794417966.npy": {
+      "n": 71,
+      "paths": [
+        "artifacts_trial/v7_b2record/documents/resumes/_embed_cache/chunk_000041_b0eefbf794417966.npy",
+        "artifacts_trial/v7_ser_areas_first/documents/resumes/_embed_cache/chunk_000041_b0eefbf794417966.npy",
+        "artifacts_trial/v7_ser_expand/documents/resumes/_embed_cache/chunk_000041_b0eefbf794417966.npy",
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000041_b0eefbf794417966.npy",
+        "artifacts_trial/v7_ser_summary/documents/resumes/_embed_cache/chunk_000041_b0eefbf794417966.npy"
+      ],
+      "subs": 3
+    },
+    "chunk_000041_eb84bf64f20f1fac.npy": {
+      "n": 71,
+      "paths": [
+        "artifacts_trial/v7_ser_no_other/documents/resumes/_embed_cache/chunk_000041_eb84bf64f20f1fac.npy"
+      ],
+      "subs": 3
+    }
+  },
+  "name": "embed-20261123-222314",
+  "parts": [
+    {
+      "batch_id": "batch_da31c61a02ac41dbb053565861ad1c4d",
+      "bytes": 43889519,
+      "chunks": [
+        "chunk_000000_091d86b9b9522518.npy",
+        "chunk_000000_0a0943200a8ca340.npy",
+        "chunk_000000_3ece1f39f54ef134.npy",
+        "chunk_000000_3ee67b1eb03f7fc4.npy",
+        "chunk_000000_61d8617dddf9980f.npy",
+        "chunk_000000_7f99abb25952213e.npy",
+        "chunk_000000_84faa3d1c043bd7a.npy",
+        "chunk_000000_9a7bee4edd2368ea.npy",
+        "chunk_000000_c0e0ee6fd0758dd7.npy",
+        "chunk_000000_e56834069222f91e.npy",
+        "chunk_000001_0fb62f264eaea2db.npy",
+        "chunk_000001_357d98653241de37.npy",
+        "chunk_000001_7b8dcfebe358f39f.npy",
+        "chunk_000001_8f44439b9dae01de.npy",
+        "chunk_000001_9906b2e1a5cd706e.npy",
+        "chunk_000001_ac2fb90ab5889a71.npy",
+        "chunk_000001_c1c09ace075634e2.npy",
+        "chunk_000001_d4365510d5ceed1e.npy",
+        "chunk_000001_da124825b7427988.npy",
+        "chunk_000001_fe3641fed10720fb.npy",
+        "chunk_000002_29624ff669172f66.npy",
+        "chunk_000002_354108834fe99c24.npy",
+        "chunk_000002_3c083c99b23270d7.npy",
+        "chunk_000002_4ae57184a9093b80.npy",
+        "chunk_000002_651f17e8c81795a5.npy",
+        "chunk_000002_789049a76e03fd65.npy",
+        "chunk_000002_7b97229d7b20f380.npy",
+        "chunk_000002_c856ab89248decce.npy",
+        "chunk_000002_db2f9a6a0b3069f6.npy",
+        "chunk_000002_eff5686523ab78c1.npy",
+        "chunk_000003_17ec57e9e4b56679.npy",
+        "chunk_000003_1823c0d3ed5d99f7.npy",
+        "chunk_000003_6b263490747411d6.npy",
+        "chunk_000003_7980853a4393c4a7.npy",
+        "chunk_000003_88ce6657f6065888.npy",
+        "chunk_000003_91e3d081a5c0ab2a.npy",
+        "chunk_000003_cb82d64e8776c713.npy",
+        "chunk_000003_d4128f22daddb99f.npy",
+        "chunk_000003_df8ea8638d904867.npy",
+        "chunk_000003_ec06cfbb4be3fcb4.npy",
+        "chunk_000004_033d0478857a14d7.npy",
+        "chunk_000004_242e187ac2a8df05.npy",
+        "chunk_000004_272d8ba47524e4ab.npy",
+        "chunk_000004_5a61dadcd930c35c.npy",
+        "chunk_000004_7682cec32be3f98a.npy",
+        "chunk_000004_88d2bbd7029497c9.npy",
+        "chunk_000004_d5b1bf9c4ed54600.npy",
+        "chunk_000004_d772a0e3a2bf729c.npy",
+        "chunk_000004_f33f06157d900cef.npy",
+        "chunk_000004_ffd5e1a3af794529.npy",
+        "chunk_000005_0c425f66f3c5dbd7.npy",
+        "chunk_000005_2bf6933640277dc0.npy",
+        "chunk_000005_58a8e0a097e58738.npy",
+        "chunk_000005_97b654840e36ef28.npy",
+        "chunk_000005_ac01580bc589efba.npy",
+        "chunk_000005_aede833c83d5aae0.npy",
+        "chunk_000005_b1927007af7fd453.npy",
+        "chunk_000005_bf945fa697f6570b.npy",
+        "chunk_000005_c80b47677d3ca8d5.npy",
+        "chunk_000005_d25ace19657ad92a.npy",
+        "chunk_000006_1da34fec84beae81.npy",
+        "chunk_000006_2c4d3bff650458d9.npy",
+        "chunk_000006_47fadeceb2d89801.npy",
+        "chunk_000006_6531c90b8ad67a42.npy",
+        "chunk_000006_690c5a42ed4499b1.npy",
+        "chunk_000006_819e89d16370f41d.npy",
+        "chunk_000006_a3c7e39bae46e5ee.npy",
+        "chunk_000006_c23690af3d0ee3e0.npy",
+        "chunk_000006_d352e29a3f154355.npy",
+        "chunk_000006_eeda67fb102ba62e.npy",
+        "chunk_000007_070599d880268995.npy",
+        "chunk_000007_2368adb825713142.npy",
+        "chunk_000007_45b47c5e299352bd.npy",
+        "chunk_000007_52d16472a7b9d5d7.npy",
+        "chunk_000007_92e042a0579845e0.npy",
+        "chunk_000007_a34d999654ed536f.npy",
+        "chunk_000007_bf4d98bd6fe6cdd5.npy",
+        "chunk_000007_da3db7c40b96cef6.npy",
+        "chunk_000007_deb0d6a10be81be7.npy",
+        "chunk_000007_eb637cac65ebe250.npy",
+        "chunk_000008_00ff0711135491b7.npy",
+        "chunk_000008_0d023e539adfe8ab.npy",
+        "chunk_000008_16d7bfae0adf2c6f.npy",
+        "chunk_000008_2f73241dfaf78067.npy",
+        "chunk_000008_3b7b0f5aae3e0520.npy",
+        "chunk_000008_3f9c06af2e64f119.npy",
+        "chunk_000008_9412bab5e05f615a.npy",
+        "chunk_000008_d13798e5483825aa.npy",
+        "chunk_000008_ecd13f9bfe31cdf1.npy",
+        "chunk_000008_f55ad48f01979af8.npy",
+        "chunk_000009_1d25ed1e737ad028.npy",
+        "chunk_000009_3febf4604391a3c5.npy",
+        "chunk_000009_5b381c2cba594a92.npy",
+        "chunk_000009_83cfbc1bd0956672.npy",
+        "chunk_000009_9ac1bb1aa951c317.npy",
+        "chunk_000009_ba3d9e7b8b36629d.npy",
+        "chunk_000009_d15ffad3e0ada002.npy",
+        "chunk_000009_d9c5a6728286adf2.npy",
+        "chunk_000009_dbe5e572348a95db.npy",
+        "chunk_000009_fd0386c8dca394d1.npy",
+        "chunk_000010_0a739d79d0768878.npy",
+        "chunk_000010_15eda1805605daca.npy",
+        "chunk_000010_29ebba0fab9fd00b.npy",
+        "chunk_000010_343c96ae93a6aa9f.npy",
+        "chunk_000010_489faa6039c815a2.npy",
+        "chunk_000010_665e8f41fdbde81d.npy",
+        "chunk_000010_712ee0bf781f4e72.npy",
+        "chunk_000010_8647652ae62c0baf.npy",
+        "chunk_000010_c8342050e93a9ee4.npy",
+        "chunk_000010_da50c0796e49f871.npy",
+        "chunk_000011_1618e6d8ac05fce6.npy",
+        "chunk_000011_3164be723e1f244a.npy",
+        "chunk_000011_3506ce5f71e6dd86.npy",
+        "chunk_000011_46b6fbd2a01c98b3.npy",
+        "chunk_000011_6c37dab9ae46d123.npy",
+        "chunk_000011_9cdc19bb0de19fa7.npy",
+        "chunk_000011_bb3433851c643238.npy",
+        "chunk_000011_c4dfc7d787a1c5f7.npy",
+        "chunk_000011_e842c68510f12228.npy",
+        "chunk_000011_ecc7451df36fcc8c.npy",
+        "chunk_000012_01137247a1ca6ba0.npy",
+        "chunk_000012_3ff5a42ce8ced3cf.npy",
+        "chunk_000012_7154f658798b7126.npy",
+        "chunk_000012_786433a60d272d54.npy",
+        "chunk_000012_7c37763aab19237a.npy",
+        "chunk_000012_b1e290e8dcec61ad.npy",
+        "chunk_000012_c557df14d6e28e5a.npy",
+        "chunk_000012_cb79fbfaf4011437.npy",
+        "chunk_000012_ff847e3a6ac03085.npy",
+        "chunk_000012_ffaa7c5939c44b59.npy",
+        "chunk_000013_1e289e89003ebf19.npy",
+        "chunk_000013_1f4b44da7a239c4c.npy",
+        "chunk_000013_28716fd961763ed5.npy",
+        "chunk_000013_493c6c62c330563c.npy",
+        "chunk_000013_53fedde974ce05b0.npy",
+        "chunk_000013_7bb85f89bf73c39e.npy",
+        "chunk_000013_a0a33bb6e0095a9b.npy",
+        "chunk_000013_b16698403c81dbf7.npy",
+        "chunk_000013_e7348e525c49831c.npy",
+        "chunk_000013_f4fb1c914075eae8.npy",
+        "chunk_000014_010b803756c9c811.npy",
+        "chunk_000014_104abb23b104cef5.npy",
+        "chunk_000014_489cea1097184889.npy",
+        "chunk_000014_48d7650cc1dd3e89.npy",
+        "chunk_000014_547b5765c713d695.npy",
+        "chunk_000014_684132302f568fb1.npy",
+        "chunk_000014_bac84fefa98f98a9.npy",
+        "chunk_000014_e94ad74b5c3c1a3e.npy",
+        "chunk_000014_efe604cf1d6fe59d.npy",
+        "chunk_000014_f8bd6de089d205c7.npy",
+        "chunk_000015_1178fc26737a8e0c.npy",
+        "chunk_000015_3a6d9c57218eb22a.npy",
+        "chunk_000015_6813ba8825123812.npy",
+        "chunk_000015_68ba19a7ffedd3aa.npy",
+        "chunk_000015_73080e93396c3d93.npy",
+        "chunk_000015_872a04535d77045f.npy",
+        "chunk_000015_8dae170eb592b018.npy",
+        "chunk_000015_9fd34500215c8e05.npy",
+        "chunk_000015_b1539a2257fe6043.npy",
+        "chunk_000015_c912cb26d45217ff.npy",
+        "chunk_000016_18caf83835a8b8a5.npy",
+        "chunk_000016_27f1668fd0533a28.npy",
+        "chunk_000016_776707344faa69a7.npy",
+        "chunk_000016_81d37f3f5121b819.npy",
+        "chunk_000016_9c5e5e2cc94755bb.npy",
+        "chunk_000016_ac2651c6136ed7d4.npy",
+        "chunk_000016_b7e28c66622e9fab.npy",
+        "chunk_000016_d0e4119cecee5542.npy",
+        "chunk_000016_d55c8fe830e9149c.npy",
+        "chunk_000016_db6dfab8f356a58e.npy",
+        "chunk_000017_271e55d10fe072a6.npy",
+        "chunk_000017_27383816b03f9cbc.npy",
+        "chunk_000017_27e3c96e348e7e74.npy",
+        "chunk_000017_4fd5d708982fa303.npy",
+        "chunk_000017_55ba3adf7f20aebd.npy",
+        "chunk_000017_7b794ff48b15dff2.npy",
+        "chunk_000017_bcc5e9dfbfa423c5.npy",
+        "chunk_000017_ca050b9577b416f7.npy",
+        "chunk_000017_df93bdc7ae62db31.npy",
+        "chunk_000017_f5e4d3435c122df5.npy",
+        "chunk_000018_112052255e30c40a.npy",
+        "chunk_000018_281600d6912346ef.npy",
+        "chunk_000018_39be1f76a8b5c99b.npy",
+        "chunk_000018_3aa4d6177bd7fc48.npy",
+        "chunk_000018_6f79bc3a5b34bcb8.npy",
+        "chunk_000018_7ca3febcfb43a1b1.npy",
+        "chunk_000018_aad7ccc35b610ed3.npy",
+        "chunk_000018_ca4569105ec9c4bb.npy",
+        "chunk_000018_ddeabef5b2d6f700.npy",
+        "chunk_000018_f95e84af98ce63ba.npy",
+        "chunk_000019_00dbc82230655911.npy",
+        "chunk_000019_1a928ab59178fac6.npy",
+        "chunk_000019_239312263c242865.npy",
+        "chunk_000019_3b9c773a4e5ecfd9.npy",
+        "chunk_000019_3fd75025aa8f2ae2.npy",
+        "chunk_000019_5c41c31ef9416325.npy",
+        "chunk_000019_7a83fb59f771a79f.npy",
+        "chunk_000019_83b2d9e91675ecab.npy",
+        "chunk_000019_a33c118b8496cbc8.npy",
+        "chunk_000019_fde3da1e39cd8dc1.npy",
+        "chunk_000020_1bc3fb166e6f1f4c.npy",
+        "chunk_000020_260b981de9d15074.npy",
+        "chunk_000020_36679af8db2f46c3.npy",
+        "chunk_000020_3df7db9dea87a801.npy",
+        "chunk_000020_8e9d5c2b71dca66b.npy",
+        "chunk_000020_91dfaf7e0b5eb368.npy",
+        "chunk_000020_bda9d2f7e7e73d95.npy",
+        "chunk_000020_be0eab1a999ebc5c.npy",
+        "chunk_000020_cc41866e963e0c8a.npy",
+        "chunk_000020_d8598b65b56e03b9.npy",
+        "chunk_000021_0a7eab5f491b6704.npy",
+        "chunk_000021_1ea3770d916559ec.npy",
+        "chunk_000021_205e02128770d861.npy",
+        "chunk_000021_2e66cbf1ccee7c41.npy",
+        "chunk_000021_3884f425aa84affb.npy",
+        "chunk_000021_60cfc0b72f841737.npy",
+        "chunk_000021_733878d8e78125c7.npy",
+        "chunk_000021_c98733ca3c08322d.npy",
+        "chunk_000021_dfb752fbebc1a35d.npy",
+        "chunk_000021_e8e53289afa5152e.npy",
+        "chunk_000022_4f07cde9789177a6.npy",
+        "chunk_000022_51dafc45673fc4a9.npy",
+        "chunk_000022_5783bdeeee9fa761.npy",
+        "chunk_000022_76e3b72d1db6789c.npy",
+        "chunk_000022_b2017378b20792db.npy",
+        "chunk_000022_bc0b2b59053c9160.npy",
+        "chunk_000022_c948a1e8f09d106b.npy",
+        "chunk_000022_d7fb38720b2da268.npy",
+        "chunk_000022_dd22aff8a0917df0.npy",
+        "chunk_000022_ef3f73d57203fdba.npy",
+        "chunk_000023_1ef23ae355850bed.npy",
+        "chunk_000023_2514784ee4221cce.npy",
+        "chunk_000023_2a7b5582dabbe472.npy",
+        "chunk_000023_37d11a3b73e09bde.npy",
+        "chunk_000023_51b635aa247fde9e.npy",
+        "chunk_000023_7d27cfdee8792af3.npy",
+        "chunk_000023_b7559bf0821ea444.npy",
+        "chunk_000023_ba59e98ee32d8e0a.npy",
+        "chunk_000023_d5b0bda1c74b27d0.npy",
+        "chunk_000023_f44e7a4322c60748.npy",
+        "chunk_000024_1016275159a0bd49.npy",
+        "chunk_000024_22640ed09fefeb22.npy",
+        "chunk_000024_2669d6745c4042de.npy",
+        "chunk_000024_2d3c27ef20e8c99b.npy",
+        "chunk_000024_589cca0e1b54740b.npy",
+        "chunk_000024_72b141ca791cb088.npy",
+        "chunk_000024_775c5e7520960089.npy",
+        "chunk_000024_ac98dcd811f9e28b.npy",
+        "chunk_000024_d0717127bb8c79e9.npy",
+        "chunk_000024_e8ab02181ec63ea4.npy",
+        "chunk_000025_22b90e02032b0afd.npy",
+        "chunk_000025_3e4699d82d155236.npy",
+        "chunk_000025_48a795f5b3cb0674.npy",
+        "chunk_000025_591fb380863010dd.npy",
+        "chunk_000025_7594cf8f8ae0fa04.npy",
+        "chunk_000025_78055f1c85918408.npy",
+        "chunk_000025_8d3ac43ebee77c91.npy",
+        "chunk_000025_9246aee32ce6d2bc.npy",
+        "chunk_000025_dd152e19325d4eb8.npy",
+        "chunk_000025_f607778593c83782.npy",
+        "chunk_000026_1a893d64ec43fd4b.npy",
+        "chunk_000026_4eef7a45eb9ee40e.npy",
+        "chunk_000026_64efc040f24cec13.npy",
+        "chunk_000026_8121de81c65c3f41.npy",
+        "chunk_000026_890fed8ce9d800ea.npy",
+        "chunk_000026_95128fd4bb022203.npy",
+        "chunk_000026_bb7998eaef0ed8a1.npy",
+        "chunk_000026_c92cd7eb0eef5e56.npy",
+        "chunk_000026_d61f1b91e3b590ce.npy",
+        "chunk_000026_e60b20a6b76cd4fe.npy",
+        "chunk_000027_1049f7e5764e4a73.npy",
+        "chunk_000027_24124ff984bdaa18.npy",
+        "chunk_000027_37701a5b9a12db5c.npy",
+        "chunk_000027_4fae9c22906e2439.npy",
+        "chunk_000027_5d43a66fe52e0564.npy",
+        "chunk_000027_908d717b144a2d80.npy",
+        "chunk_000027_98223b2959597aa9.npy",
+        "chunk_000027_b2651a70b9afca7a.npy",
+        "chunk_000027_e4c89771231d93f4.npy",
+        "chunk_000027_f323461c19333deb.npy",
+        "chunk_000028_0e82ba9545dff0c3.npy",
+        "chunk_000028_38bfaa4d03854e98.npy",
+        "chunk_000028_6090bac6f971a595.npy",
+        "chunk_000028_60b7125cc4b27a29.npy",
+        "chunk_000028_80098139512e72fb.npy",
+        "chunk_000028_96917f6f8b37d442.npy",
+        "chunk_000028_a530f04260e97c9f.npy",
+        "chunk_000028_de4787138d3f8dfc.npy",
+        "chunk_000028_f8e35805c53947b0.npy",
+        "chunk_000028_fea2d023b95a1ea5.npy",
+        "chunk_000029_0600881db1fc41ad.npy",
+        "chunk_000029_2fb96d672f5b18e9.npy",
+        "chunk_000029_38b001ff815a41ed.npy",
+        "chunk_000029_65720d963f43548a.npy",
+        "chunk_000029_92a5d0b9e1f2c122.npy",
+        "chunk_000029_a9bde1549d94a4e0.npy",
+        "chunk_000029_aa363d6e92a92266.npy",
+        "chunk_000029_c7629a636d2bab62.npy",
+        "chunk_000029_de3cf205135d99c3.npy",
+        "chunk_000029_ee14b2a1873735cd.npy",
+        "chunk_000030_086c5de0ede35d99.npy",
+        "chunk_000030_3128e2730c1def4c.npy",
+        "chunk_000030_450505bae9ca6f5b.npy",
+        "chunk_000030_5f8a16cf4d7d3d13.npy",
+        "chunk_000030_67410fbaa96262d8.npy",
+        "chunk_000030_715b08e9ef3570f5.npy",
+        "chunk_000030_744e6137e4fc4a42.npy",
+        "chunk_000030_82727cc575557ec5.npy",
+        "chunk_000030_bf0965c23c38a72c.npy",
+        "chunk_000030_e1e6ae755542caed.npy",
+        "chunk_000031_12a640e13c5f7c96.npy",
+        "chunk_000031_147c4a5c9b3cce07.npy",
+        "chunk_000031_1fef76bc01da1c84.npy",
+        "chunk_000031_25e14ef66d4f9d0b.npy",
+        "chunk_000031_80aee005464f4701.npy",
+        "chunk_000031_a78dd3135bcf1031.npy",
+        "chunk_000031_ae2c7a8cf2db6d35.npy",
+        "chunk_000031_b2695ebf5ce87f24.npy",
+        "chunk_000031_dc95002fe958519d.npy",
+        "chunk_000031_ff7a523081044201.npy",
+        "chunk_000032_5c4c547a487352e8.npy",
+        "chunk_000032_6d55e3ba4614ae39.npy",
+        "chunk_000032_741f9dd64138c3f6.npy",
+        "chunk_000032_87643b3194bdca31.npy",
+        "chunk_000032_a247cd3a65cc9d01.npy",
+        "chunk_000032_a6ba2e619879148a.npy",
+        "chunk_000032_ab8b0916b49d2067.npy",
+        "chunk_000032_d48a933522be479e.npy",
+        "chunk_000032_e8d8dc707bf5d308.npy",
+        "chunk_000032_eeaa66755c7b512b.npy",
+        "chunk_000033_1121b156591f1826.npy",
+        "chunk_000033_2bb54a15fb353dba.npy",
+        "chunk_000033_7f574f4fc73f8016.npy",
+        "chunk_000033_80e8bba4c9edbc1b.npy",
+        "chunk_000033_90eba19eb0253878.npy",
+        "chunk_000034_3051a4e77b24af72.npy",
+        "chunk_000034_3a54de20aed09575.npy",
+        "chunk_000034_3b61c424f6858281.npy",
+        "chunk_000034_60e6d51dbfb156d1.npy",
+        "chunk_000034_ef9401fa6251d2d4.npy",
+        "chunk_000035_272525f61b02270e.npy",
+        "chunk_000035_aebf902e3db3d9a3.npy",
+        "chunk_000035_b7acd9c20e22d653.npy",
+        "chunk_000035_ca5865b88c246312.npy",
+        "chunk_000035_ce1201e12b8e1adf.npy",
+        "chunk_000036_486ad07b13896513.npy",
+        "chunk_000036_5a9effa76e66e95d.npy",
+        "chunk_000036_7d48bb0d6ddb245f.npy",
+        "chunk_000036_cd0a99f9cdf7eaa5.npy",
+        "chunk_000036_e95a7545a91539bc.npy",
+        "chunk_000037_4349343325deeb3d.npy",
+        "chunk_000037_5317f20c6dbe0c19.npy",
+        "chunk_000037_84808eeb0cf9b9b6.npy",
+        "chunk_000037_df85be45028a788d.npy",
+        "chunk_000037_f5333cf7dc8f9b11.npy",
+        "chunk_000038_0c826c4746c8e288.npy",
+        "chunk_000038_5de804cf73efacbe.npy",
+        "chunk_000038_66100145d7e8118f.npy",
+        "chunk_000038_78487950916f3c7e.npy",
+        "chunk_000038_da9168e9acd7063e.npy",
+        "chunk_000039_1770edbc65adca76.npy",
+        "chunk_000039_2fe8dcb330fa4ad3.npy",
+        "chunk_000039_66d5508d711e0621.npy",
+        "chunk_000039_bcacac4a4797bef3.npy",
+        "chunk_000039_e104d08ab9cd2574.npy",
+        "chunk_000040_06d4ec7939cc3734.npy",
+        "chunk_000040_3c1a3b75dfff5493.npy",
+        "chunk_000040_879258794df4bb83.npy",
+        "chunk_000040_a7bdd3e98fdd5a56.npy",
+        "chunk_000040_dfd721f42d266921.npy",
+        "chunk_000041_0e18a62d39c97c86.npy",
+        "chunk_000041_3b62a6c452473957.npy",
+        "chunk_000041_405a6e005ffeba9a.npy",
+        "chunk_000041_b0eefbf794417966.npy",
+        "chunk_000041_eb84bf64f20f1fac.npy"
+      ],
+      "collected": true,
+      "counts": {
+        "completed": 2970,
+        "failed": 0,
+        "total": 2970
+      },
+      "endpoint": "/v1/embeddings",
+      "error_file_id": null,
+      "file": "eval/plus/batches/embed-20261123-222314/embed_00.jsonl",
+      "input_file_id": "file-f5af49c11ae94df0b210d4447161a0a7",
+      "label": "embed",
+      "model": "qwen3-embedding-8b",
+      "n": 2970,
+      "output_file_id": "file-8bb1a267d5b24648b3e2d999847520ff",
+      "pairs": [
+        "chunk_000000_091d86b9b9522518.npy",
+        "chunk_000000_0a0943200a8ca340.npy",
+        "chunk_000000_3ece1f39f54ef134.npy",
+        "chunk_000000_3ee67b1eb03f7fc4.npy",
+        "chunk_000000_61d8617dddf9980f.npy",
+        "chunk_000000_7f99abb25952213e.npy",
+        "chunk_000000_84faa3d1c043bd7a.npy",
+        "chunk_000000_9a7bee4edd2368ea.npy",
+        "chunk_000000_c0e0ee6fd0758dd7.npy",
+        "chunk_000000_e56834069222f91e.npy",
+        "chunk_000001_0fb62f264eaea2db.npy",
+        "chunk_000001_357d98653241de37.npy",
+        "chunk_000001_7b8dcfebe358f39f.npy",
+        "chunk_000001_8f44439b9dae01de.npy",
+        "chunk_000001_9906b2e1a5cd706e.npy",
+        "chunk_000001_ac2fb90ab5889a71.npy",
+        "chunk_000001_c1c09ace075634e2.npy",
+        "chunk_000001_d4365510d5ceed1e.npy",
+        "chunk_000001_da124825b7427988.npy",
+        "chunk_000001_fe3641fed10720fb.npy",
+        "chunk_000002_29624ff669172f66.npy",
+        "chunk_000002_354108834fe99c24.npy",
+        "chunk_000002_3c083c99b23270d7.npy",
+        "chunk_000002_4ae57184a9093b80.npy",
+        "chunk_000002_651f17e8c81795a5.npy",
+        "chunk_000002_789049a76e03fd65.npy",
+        "chunk_000002_7b97229d7b20f380.npy",
+        "chunk_000002_c856ab89248decce.npy",
+        "chunk_000002_db2f9a6a0b3069f6.npy",
+        "chunk_000002_eff5686523ab78c1.npy",
+        "chunk_000003_17ec57e9e4b56679.npy",
+        "chunk_000003_1823c0d3ed5d99f7.npy",
+        "chunk_000003_6b263490747411d6.npy",
+        "chunk_000003_7980853a4393c4a7.npy",
+        "chunk_000003_88ce6657f6065888.npy",
+        "chunk_000003_91e3d081a5c0ab2a.npy",
+        "chunk_000003_cb82d64e8776c713.npy",
+        "chunk_000003_d4128f22daddb99f.npy",
+        "chunk_000003_df8ea8638d904867.npy",
+        "chunk_000003_ec06cfbb4be3fcb4.npy",
+        "chunk_000004_033d0478857a14d7.npy",
+        "chunk_000004_242e187ac2a8df05.npy",
+        "chunk_000004_272d8ba47524e4ab.npy",
+        "chunk_000004_5a61dadcd930c35c.npy",
+        "chunk_000004_7682cec32be3f98a.npy",
+        "chunk_000004_88d2bbd7029497c9.npy",
+        "chunk_000004_d5b1bf9c4ed54600.npy",
+        "chunk_000004_d772a0e3a2bf729c.npy",
+        "chunk_000004_f33f06157d900cef.npy",
+        "chunk_000004_ffd5e1a3af794529.npy",
+        "chunk_000005_0c425f66f3c5dbd7.npy",
+        "chunk_000005_2bf6933640277dc0.npy",
+        "chunk_000005_58a8e0a097e58738.npy",
+        "chunk_000005_97b654840e36ef28.npy",
+        "chunk_000005_ac01580bc589efba.npy",
+        "chunk_000005_aede833c83d5aae0.npy",
+        "chunk_000005_b1927007af7fd453.npy",
+        "chunk_000005_bf945fa697f6570b.npy",
+        "chunk_000005_c80b47677d3ca8d5.npy",
+        "chunk_000005_d25ace19657ad92a.npy",
+        "chunk_000006_1da34fec84beae81.npy",
+        "chunk_000006_2c4d3bff650458d9.npy",
+        "chunk_000006_47fadeceb2d89801.npy",
+        "chunk_000006_6531c90b8ad67a42.npy",
+        "chunk_000006_690c5a42ed4499b1.npy",
+        "chunk_000006_819e89d16370f41d.npy",
+        "chunk_000006_a3c7e39bae46e5ee.npy",
+        "chunk_000006_c23690af3d0ee3e0.npy",
+        "chunk_000006_d352e29a3f154355.npy",
+        "chunk_000006_eeda67fb102ba62e.npy",
+        "chunk_000007_070599d880268995.npy",
+        "chunk_000007_2368adb825713142.npy",
+        "chunk_000007_45b47c5e299352bd.npy",
+        "chunk_000007_52d16472a7b9d5d7.npy",
+        "chunk_000007_92e042a0579845e0.npy",
+        "chunk_000007_a34d999654ed536f.npy",
+        "chunk_000007_bf4d98bd6fe6cdd5.npy",
+        "chunk_000007_da3db7c40b96cef6.npy",
+        "chunk_000007_deb0d6a10be81be7.npy",
+        "chunk_000007_eb637cac65ebe250.npy",
+        "chunk_000008_00ff0711135491b7.npy",
+        "chunk_000008_0d023e539adfe8ab.npy",
+        "chunk_000008_16d7bfae0adf2c6f.npy",
+        "chunk_000008_2f73241dfaf78067.npy",
+        "chunk_000008_3b7b0f5aae3e0520.npy",
+        "chunk_000008_3f9c06af2e64f119.npy",
+        "chunk_000008_9412bab5e05f615a.npy",
+        "chunk_000008_d13798e5483825aa.npy",
+        "chunk_000008_ecd13f9bfe31cdf1.npy",
+        "chunk_000008_f55ad48f01979af8.npy",
+        "chunk_000009_1d25ed1e737ad028.npy",
+        "chunk_000009_3febf4604391a3c5.npy",
+        "chunk_000009_5b381c2cba594a92.npy",
+        "chunk_000009_83cfbc1bd0956672.npy",
+        "chunk_000009_9ac1bb1aa951c317.npy",
+        "chunk_000009_ba3d9e7b8b36629d.npy",
+        "chunk_000009_d15ffad3e0ada002.npy",
+        "chunk_000009_d9c5a6728286adf2.npy",
+        "chunk_000009_dbe5e572348a95db.npy",
+        "chunk_000009_fd0386c8dca394d1.npy",
+        "chunk_000010_0a739d79d0768878.npy",
+        "chunk_000010_15eda1805605daca.npy",
+        "chunk_000010_29ebba0fab9fd00b.npy",
+        "chunk_000010_343c96ae93a6aa9f.npy",
+        "chunk_000010_489faa6039c815a2.npy",
+        "chunk_000010_665e8f41fdbde81d.npy",
+        "chunk_000010_712ee0bf781f4e72.npy",
+        "chunk_000010_8647652ae62c0baf.npy",
+        "chunk_000010_c8342050e93a9ee4.npy",
+        "chunk_000010_da50c0796e49f871.npy",
+        "chunk_000011_1618e6d8ac05fce6.npy",
+        "chunk_000011_3164be723e1f244a.npy",
+        "chunk_000011_3506ce5f71e6dd86.npy",
+        "chunk_000011_46b6fbd2a01c98b3.npy",
+        "chunk_000011_6c37dab9ae46d123.npy",
+        "chunk_000011_9cdc19bb0de19fa7.npy",
+        "chunk_000011_bb3433851c643238.npy",
+        "chunk_000011_c4dfc7d787a1c5f7.npy",
+        "chunk_000011_e842c68510f12228.npy",
+        "chunk_000011_ecc7451df36fcc8c.npy",
+        "chunk_000012_01137247a1ca6ba0.npy",
+        "chunk_000012_3ff5a42ce8ced3cf.npy",
+        "chunk_000012_7154f658798b7126.npy",
+        "chunk_000012_786433a60d272d54.npy",
+        "chunk_000012_7c37763aab19237a.npy",
+        "chunk_000012_b1e290e8dcec61ad.npy",
+        "chunk_000012_c557df14d6e28e5a.npy",
+        "chunk_000012_cb79fbfaf4011437.npy",
+        "chunk_000012_ff847e3a6ac03085.npy",
+        "chunk_000012_ffaa7c5939c44b59.npy",
+        "chunk_000013_1e289e89003ebf19.npy",
+        "chunk_000013_1f4b44da7a239c4c.npy",
+        "chunk_000013_28716fd961763ed5.npy",
+        "chunk_000013_493c6c62c330563c.npy",
+        "chunk_000013_53fedde974ce05b0.npy",
+        "chunk_000013_7bb85f89bf73c39e.npy",
+        "chunk_000013_a0a33bb6e0095a9b.npy",
+        "chunk_000013_b16698403c81dbf7.npy",
+        "chunk_000013_e7348e525c49831c.npy",
+        "chunk_000013_f4fb1c914075eae8.npy",
+        "chunk_000014_010b803756c9c811.npy",
+        "chunk_000014_104abb23b104cef5.npy",
+        "chunk_000014_489cea1097184889.npy",
+        "chunk_000014_48d7650cc1dd3e89.npy",
+        "chunk_000014_547b5765c713d695.npy",
+        "chunk_000014_684132302f568fb1.npy",
+        "chunk_000014_bac84fefa98f98a9.npy",
+        "chunk_000014_e94ad74b5c3c1a3e.npy",
+        "chunk_000014_efe604cf1d6fe59d.npy",
+        "chunk_000014_f8bd6de089d205c7.npy",
+        "chunk_000015_1178fc26737a8e0c.npy",
+        "chunk_000015_3a6d9c57218eb22a.npy",
+        "chunk_000015_6813ba8825123812.npy",
+        "chunk_000015_68ba19a7ffedd3aa.npy",
+        "chunk_000015_73080e93396c3d93.npy",
+        "chunk_000015_872a04535d77045f.npy",
+        "chunk_000015_8dae170eb592b018.npy",
+        "chunk_000015_9fd34500215c8e05.npy",
+        "chunk_000015_b1539a2257fe6043.npy",
+        "chunk_000015_c912cb26d45217ff.npy",
+        "chunk_000016_18caf83835a8b8a5.npy",
+        "chunk_000016_27f1668fd0533a28.npy",
+        "chunk_000016_776707344faa69a7.npy",
+        "chunk_000016_81d37f3f5121b819.npy",
+        "chunk_000016_9c5e5e2cc94755bb.npy",
+        "chunk_000016_ac2651c6136ed7d4.npy",
+        "chunk_000016_b7e28c66622e9fab.npy",
+        "chunk_000016_d0e4119cecee5542.npy",
+        "chunk_000016_d55c8fe830e9149c.npy",
+        "chunk_000016_db6dfab8f356a58e.npy",
+        "chunk_000017_271e55d10fe072a6.npy",
+        "chunk_000017_27383816b03f9cbc.npy",
+        "chunk_000017_27e3c96e348e7e74.npy",
+        "chunk_000017_4fd5d708982fa303.npy",
+        "chunk_000017_55ba3adf7f20aebd.npy",
+        "chunk_000017_7b794ff48b15dff2.npy",
+        "chunk_000017_bcc5e9dfbfa423c5.npy",
+        "chunk_000017_ca050b9577b416f7.npy",
+        "chunk_000017_df93bdc7ae62db31.npy",
+        "chunk_000017_f5e4d3435c122df5.npy",
+        "chunk_000018_112052255e30c40a.npy",
+        "chunk_000018_281600d6912346ef.npy",
+        "chunk_000018_39be1f76a8b5c99b.npy",
+        "chunk_000018_3aa4d6177bd7fc48.npy",
+        "chunk_000018_6f79bc3a5b34bcb8.npy",
+        "chunk_000018_7ca3febcfb43a1b1.npy",
+        "chunk_000018_aad7ccc35b610ed3.npy",
+        "chunk_000018_ca4569105ec9c4bb.npy",
+        "chunk_000018_ddeabef5b2d6f700.npy",
+        "chunk_000018_f95e84af98ce63ba.npy",
+        "chunk_000019_00dbc82230655911.npy",
+        "chunk_000019_1a928ab59178fac6.npy",
+        "chunk_000019_239312263c242865.npy",
+        "chunk_000019_3b9c773a4e5ecfd9.npy",
+        "chunk_000019_3fd75025aa8f2ae2.npy",
+        "chunk_000019_5c41c31ef9416325.npy",
+        "chunk_000019_7a83fb59f771a79f.npy",
+        "chunk_000019_83b2d9e91675ecab.npy",
+        "chunk_000019_a33c118b8496cbc8.npy",
+        "chunk_000019_fde3da1e39cd8dc1.npy",
+        "chunk_000020_1bc3fb166e6f1f4c.npy",
+        "chunk_000020_260b981de9d15074.npy",
+        "chunk_000020_36679af8db2f46c3.npy",
+        "chunk_000020_3df7db9dea87a801.npy",
+        "chunk_000020_8e9d5c2b71dca66b.npy",
+        "chunk_000020_91dfaf7e0b5eb368.npy",
+        "chunk_000020_bda9d2f7e7e73d95.npy",
+        "chunk_000020_be0eab1a999ebc5c.npy",
+        "chunk_000020_cc41866e963e0c8a.npy",
+        "chunk_000020_d8598b65b56e03b9.npy",
+        "chunk_000021_0a7eab5f491b6704.npy",
+        "chunk_000021_1ea3770d916559ec.npy",
+        "chunk_000021_205e02128770d861.npy",
+        "chunk_000021_2e66cbf1ccee7c41.npy",
+        "chunk_000021_3884f425aa84affb.npy",
+        "chunk_000021_60cfc0b72f841737.npy",
+        "chunk_000021_733878d8e78125c7.npy",
+        "chunk_000021_c98733ca3c08322d.npy",
+        "chunk_000021_dfb752fbebc1a35d.npy",
+        "chunk_000021_e8e53289afa5152e.npy",
+        "chunk_000022_4f07cde9789177a6.npy",
+        "chunk_000022_51dafc45673fc4a9.npy",
+        "chunk_000022_5783bdeeee9fa761.npy",
+        "chunk_000022_76e3b72d1db6789c.npy",
+        "chunk_000022_b2017378b20792db.npy",
+        "chunk_000022_bc0b2b59053c9160.npy",
+        "chunk_000022_c948a1e8f09d106b.npy",
+        "chunk_000022_d7fb38720b2da268.npy",
+        "chunk_000022_dd22aff8a0917df0.npy",
+        "chunk_000022_ef3f73d57203fdba.npy",
+        "chunk_000023_1ef23ae355850bed.npy",
+        "chunk_000023_2514784ee4221cce.npy",
+        "chunk_000023_2a7b5582dabbe472.npy",
+        "chunk_000023_37d11a3b73e09bde.npy",
+        "chunk_000023_51b635aa247fde9e.npy",
+        "chunk_000023_7d27cfdee8792af3.npy",
+        "chunk_000023_b7559bf0821ea444.npy",
+        "chunk_000023_ba59e98ee32d8e0a.npy",
+        "chunk_000023_d5b0bda1c74b27d0.npy",
+        "chunk_000023_f44e7a4322c60748.npy",
+        "chunk_000024_1016275159a0bd49.npy",
+        "chunk_000024_22640ed09fefeb22.npy",
+        "chunk_000024_2669d6745c4042de.npy",
+        "chunk_000024_2d3c27ef20e8c99b.npy",
+        "chunk_000024_589cca0e1b54740b.npy",
+        "chunk_000024_72b141ca791cb088.npy",
+        "chunk_000024_775c5e7520960089.npy",
+        "chunk_000024_ac98dcd811f9e28b.npy",
+        "chunk_000024_d0717127bb8c79e9.npy",
+        "chunk_000024_e8ab02181ec63ea4.npy",
+        "chunk_000025_22b90e02032b0afd.npy",
+        "chunk_000025_3e4699d82d155236.npy",
+        "chunk_000025_48a795f5b3cb0674.npy",
+        "chunk_000025_591fb380863010dd.npy",
+        "chunk_000025_7594cf8f8ae0fa04.npy",
+        "chunk_000025_78055f1c85918408.npy",
+        "chunk_000025_8d3ac43ebee77c91.npy",
+        "chunk_000025_9246aee32ce6d2bc.npy",
+        "chunk_000025_dd152e19325d4eb8.npy",
+        "chunk_000025_f607778593c83782.npy",
+        "chunk_000026_1a893d64ec43fd4b.npy",
+        "chunk_000026_4eef7a45eb9ee40e.npy",
+        "chunk_000026_64efc040f24cec13.npy",
+        "chunk_000026_8121de81c65c3f41.npy",
+        "chunk_000026_890fed8ce9d800ea.npy",
+        "chunk_000026_95128fd4bb022203.npy",
+        "chunk_000026_bb7998eaef0ed8a1.npy",
+        "chunk_000026_c92cd7eb0eef5e56.npy",
+        "chunk_000026_d61f1b91e3b590ce.npy",
+        "chunk_000026_e60b20a6b76cd4fe.npy",
+        "chunk_000027_1049f7e5764e4a73.npy",
+        "chunk_000027_24124ff984bdaa18.npy",
+        "chunk_000027_37701a5b9a12db5c.npy",
+        "chunk_000027_4fae9c22906e2439.npy",
+        "chunk_000027_5d43a66fe52e0564.npy",
+        "chunk_000027_908d717b144a2d80.npy",
+        "chunk_000027_98223b2959597aa9.npy",
+        "chunk_000027_b2651a70b9afca7a.npy",
+        "chunk_000027_e4c89771231d93f4.npy",
+        "chunk_000027_f323461c19333deb.npy",
+        "chunk_000028_0e82ba9545dff0c3.npy",
+        "chunk_000028_38bfaa4d03854e98.npy",
+        "chunk_000028_6090bac6f971a595.npy",
+        "chunk_000028_60b7125cc4b27a29.npy",
+        "chunk_000028_80098139512e72fb.npy",
+        "chunk_000028_96917f6f8b37d442.npy",
+        "chunk_000028_a530f04260e97c9f.npy",
+        "chunk_000028_de4787138d3f8dfc.npy",
+        "chunk_000028_f8e35805c53947b0.npy",
+        "chunk_000028_fea2d023b95a1ea5.npy",
+        "chunk_000029_0600881db1fc41ad.npy",
+        "chunk_000029_2fb96d672f5b18e9.npy",
+        "chunk_000029_38b001ff815a41ed.npy",
+        "chunk_000029_65720d963f43548a.npy",
+        "chunk_000029_92a5d0b9e1f2c122.npy",
+        "chunk_000029_a9bde1549d94a4e0.npy",
+        "chunk_000029_aa363d6e92a92266.npy",
+        "chunk_000029_c7629a636d2bab62.npy",
+        "chunk_000029_de3cf205135d99c3.npy",
+        "chunk_000029_ee14b2a1873735cd.npy",
+        "chunk_000030_086c5de0ede35d99.npy",
+        "chunk_000030_3128e2730c1def4c.npy",
+        "chunk_000030_450505bae9ca6f5b.npy",
+        "chunk_000030_5f8a16cf4d7d3d13.npy",
+        "chunk_000030_67410fbaa96262d8.npy",
+        "chunk_000030_715b08e9ef3570f5.npy",
+        "chunk_000030_744e6137e4fc4a42.npy",
+        "chunk_000030_82727cc575557ec5.npy",
+        "chunk_000030_bf0965c23c38a72c.npy",
+        "chunk_000030_e1e6ae755542caed.npy",
+        "chunk_000031_12a640e13c5f7c96.npy",
+        "chunk_000031_147c4a5c9b3cce07.npy",
+        "chunk_000031_1fef76bc01da1c84.npy",
+        "chunk_000031_25e14ef66d4f9d0b.npy",
+        "chunk_000031_80aee005464f4701.npy",
+        "chunk_000031_a78dd3135bcf1031.npy",
+        "chunk_000031_ae2c7a8cf2db6d35.npy",
+        "chunk_000031_b2695ebf5ce87f24.npy",
+        "chunk_000031_dc95002fe958519d.npy",
+        "chunk_000031_ff7a523081044201.npy",
+        "chunk_000032_5c4c547a487352e8.npy",
+        "chunk_000032_6d55e3ba4614ae39.npy",
+        "chunk_000032_741f9dd64138c3f6.npy",
+        "chunk_000032_87643b3194bdca31.npy",
+        "chunk_000032_a247cd3a65cc9d01.npy",
+        "chunk_000032_a6ba2e619879148a.npy",
+        "chunk_000032_ab8b0916b49d2067.npy",
+        "chunk_000032_d48a933522be479e.npy",
+        "chunk_000032_e8d8dc707bf5d308.npy",
+        "chunk_000032_eeaa66755c7b512b.npy",
+        "chunk_000033_1121b156591f1826.npy",
+        "chunk_000033_2bb54a15fb353dba.npy",
+        "chunk_000033_7f574f4fc73f8016.npy",
+        "chunk_000033_80e8bba4c9edbc1b.npy",
+        "chunk_000033_90eba19eb0253878.npy",
+        "chunk_000034_3051a4e77b24af72.npy",
+        "chunk_000034_3a54de20aed09575.npy",
+        "chunk_000034_3b61c424f6858281.npy",
+        "chunk_000034_60e6d51dbfb156d1.npy",
+        "chunk_000034_ef9401fa6251d2d4.npy",
+        "chunk_000035_272525f61b02270e.npy",
+        "chunk_000035_aebf902e3db3d9a3.npy",
+        "chunk_000035_b7acd9c20e22d653.npy",
+        "chunk_000035_ca5865b88c246312.npy",
+        "chunk_000035_ce1201e12b8e1adf.npy",
+        "chunk_000036_486ad07b13896513.npy",
+        "chunk_000036_5a9effa76e66e95d.npy",
+        "chunk_000036_7d48bb0d6ddb245f.npy",
+        "chunk_000036_cd0a99f9cdf7eaa5.npy",
+        "chunk_000036_e95a7545a91539bc.npy",
+        "chunk_000037_4349343325deeb3d.npy",
+        "chunk_000037_5317f20c6dbe0c19.npy",
+        "chunk_000037_84808eeb0cf9b9b6.npy",
+        "chunk_000037_df85be45028a788d.npy",
+        "chunk_000037_f5333cf7dc8f9b11.npy",
+        "chunk_000038_0c826c4746c8e288.npy",
+        "chunk_000038_5de804cf73efacbe.npy",
+        "chunk_000038_66100145d7e8118f.npy",
+        "chunk_000038_78487950916f3c7e.npy",
+        "chunk_000038_da9168e9acd7063e.npy",
+        "chunk_000039_1770edbc65adca76.npy",
+        "chunk_000039_2fe8dcb330fa4ad3.npy",
+        "chunk_000039_66d5508d711e0621.npy",
+        "chunk_000039_bcacac4a4797bef3.npy",
+        "chunk_000039_e104d08ab9cd2574.npy",
+        "chunk_000040_06d4ec7939cc3734.npy",
+        "chunk_000040_3c1a3b75dfff5493.npy",
+        "chunk_000040_879258794df4bb83.npy",
+        "chunk_000040_a7bdd3e98fdd5a56.npy",
+        "chunk_000040_dfd721f42d266921.npy",
+        "chunk_000041_0e18a62d39c97c86.npy",
+        "chunk_000041_3b62a6c452473957.npy",
+        "chunk_000041_405a6e005ffeba9a.npy",
+        "chunk_000041_b0eefbf794417966.npy",
+        "chunk_000041_eb84bf64f20f1fac.npy"
+      ],
+      "result": {
+        "chunks_missing": 0,
+        "chunks_written": 375
+      },
+      "status": "completed"
+    }
+  ],
+  "trees": [
+    "artifacts_trial/v7_b2record",
+    "artifacts_trial/v7_ser_areas_first",
+    "artifacts_trial/v7_ser_expand",
+    "artifacts_trial/v7_ser_no_other",
+    "artifacts_trial/v7_ser_summary"
+  ]
+}

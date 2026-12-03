@@ -1,0 +1,49 @@
+{
+  "base": "eval/preliminary_results",
+  "modes": {
+    "ablate": {
+      "granite41-30b": {
+        "control_2_rate": 0.35,
+        "dropped_to_0_rate": 0.13,
+        "labels": {
+          "0": 13,
+          "1": 63,
+          "2": 24
+        },
+        "lowered_rate": 0.22,
+        "mean_drop": 0.2,
+        "mean_skills_removed": 6.66,
+        "n": 100,
+        "ok": 100,
+        "paired_n": 100,
+        "still_2_given_control_2": 0.6285714285714286,
+        "still_2_rate": 0.24
+      }
+    },
+    "ablate_base": {
+      "granite41-30b": {
+        "labels": {
+          "0": 4,
+          "1": 61,
+          "2": 35
+        },
+        "n": 100,
+        "ok": 100
+      }
+    },
+    "negative": {
+      "granite41-30b": {
+        "false_positive_rate_label2": 0.0,
+        "labels": {
+          "0": 97,
+          "1": 3,
+          "2": 0
+        },
+        "n": 100,
+        "ok": 100,
+        "rate_label_at_least_1": 0.03
+      }
+    }
+  },
+  "rubric_hash": "sha256:87ecca1b14a7"
+}

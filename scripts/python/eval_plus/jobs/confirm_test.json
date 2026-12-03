@@ -1,0 +1,17 @@
+{
+  "name": "confirm_test",
+  "description": "ONE confirmation on the untouched test queries, after choosing on the selection set. Judges: gemma4-31b-it + granite41-30b (min of two). Granite replaces llama because it was the most skill-sensitive judge in the deletion probe (lowered 45% of its 2s when the posting's skills were deleted from the resume, vs 10-20% for gemma, llama and kimi) and agrees with gemma at kappa 0.59. Edit 'Chosen' to point at the winning tree/system (or fusion) before running, and do not iterate on this file: every extra look at the test set weakens the result.",
+  "queries": "test",
+  "reference": "B2 record",
+  "judges": [
+    {"id": "judge-a", "model": "gemma4-31b-it", "family": "google"},
+    {"id": "judge-c", "model": "granite41-30b", "family": "ibm"}
+  ],
+  "systems": {
+    "B1+":    {"tree": "data/pipeline_run_v7", "system": "B1+"},
+    "B2":     {"tree": "data/pipeline_run_v7", "system": "B2"},
+    "Full":   {"tree": "data/pipeline_run_v7", "system": "Full"},
+    "B2 record": {"tree": "artifacts_trial/v7_b2record", "system": "B2"},
+    "Chosen": {"tree": "artifacts_trial/v7_ser_summary", "system": "Full"}
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "base": "eval/preliminary_results",
+  "modes": {
+    "ablate": {
+      "gemma4-31b-it": {
+        "control_2_rate": 0.85,
+        "dropped_to_0_rate": 0.0,
+        "labels": {
+          "0": 0,
+          "1": 30,
+          "2": 70
+        },
+        "lowered_rate": 0.19,
+        "mean_drop": 0.15,
+        "mean_skills_removed": 7.22,
+        "n": 100,
+        "ok": 100,
+        "paired_n": 100,
+        "still_2_given_control_2": 0.7764705882352941,
+        "still_2_rate": 0.7
+      },
+      "llama4-maverick-17b": {
+        "control_2_rate": 0.91,
+        "dropped_to_0_rate": 0.01,
+        "labels": {
+          "0": 1,
+          "1": 24,
+          "2": 75
+        },
+        "lowered_rate": 0.19,
+        "mean_drop": 0.17,
+        "mean_skills_removed": 7.22,
+        "n": 100,
+        "ok": 100,
+        "paired_n": 100,
+        "still_2_given_control_2": 0.7912087912087912,
+        "still_2_rate": 0.75
+      }
+    },
+    "ablate_base": {
+      "gemma4-31b-it": {
+        "labels": {
+          "0": 0,
+          "1": 15,
+          "2": 85
+        },
+        "n": 100,
+        "ok": 100
+      },
+      "llama4-maverick-17b": {
+        "labels": {
+          "0": 0,
+          "1": 9,
+          "2": 91
+        },
+        "n": 100,
+        "ok": 100
+      }
+    },
+    "negative": {
+      "gemma4-31b-it": {
+        "false_positive_rate_label2": 0.0,
+        "labels": {
+          "0": 95,
+          "1": 5,
+          "2": 0
+        },
+        "n": 100,
+        "ok": 100,
+        "rate_label_at_least_1": 0.05
+      },
+      "llama4-maverick-17b": {
+        "false_positive_rate_label2": 0.0,
+        "labels": {
+          "0": 91,
+          "1": 9,
+          "2": 0
+        },
+        "n": 100,
+        "ok": 100,
+        "rate_label_at_least_1": 0.09
+      }
+    }
+  },
+  "rubric_hash": "sha256:d0d5c5f5944b"
+}

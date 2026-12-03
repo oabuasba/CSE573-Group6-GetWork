@@ -12,6 +12,12 @@ and Llama 4 Maverick 17B), rubric judge_v1 frozen before the test stage, 10 + 10
 `scripts/bash/run_evaluation_preliminary.sh` (log: `v7_rubric_run.log`, not committed because of the `*.log` ignore rule). The deck reads
 `metrics.json` and `agreement.json` from here.
 
+## `plus/`
+
+The second evaluation round (experiment leaderboards on a separate selection query set, judge
+probes, a five-judge panel, the substitution test, explanation ratings), its results and status:
+`plus/README.md`. Scripts: `scripts/bash/eval_plus/`.
+
 ## `other/`
 
 Earlier and side runs, kept for comparison: `v6`, `v6.2` (older artifacts), `v7_smoke` and

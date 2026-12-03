@@ -1,0 +1,49 @@
+{
+  "base": "eval/preliminary_results",
+  "modes": {
+    "ablate": {
+      "mimo-v2-6-pro": {
+        "control_2_rate": 0.30612244897959184,
+        "dropped_to_0_rate": 0.05102040816326531,
+        "labels": {
+          "0": 5,
+          "1": 72,
+          "2": 21
+        },
+        "lowered_rate": 0.12244897959183673,
+        "mean_drop": 0.12244897959183673,
+        "mean_skills_removed": 6.714285714285714,
+        "n": 100,
+        "ok": 98,
+        "paired_n": 98,
+        "still_2_given_control_2": 0.7,
+        "still_2_rate": 0.21428571428571427
+      }
+    },
+    "ablate_base": {
+      "mimo-v2-6-pro": {
+        "labels": {
+          "0": 2,
+          "1": 67,
+          "2": 30
+        },
+        "n": 100,
+        "ok": 99
+      }
+    },
+    "negative": {
+      "mimo-v2-6-pro": {
+        "false_positive_rate_label2": 0.0,
+        "labels": {
+          "0": 96,
+          "1": 4,
+          "2": 0
+        },
+        "n": 100,
+        "ok": 100,
+        "rate_label_at_least_1": 0.04
+      }
+    }
+  },
+  "rubric_hash": "sha256:87ecca1b14a7"
+}

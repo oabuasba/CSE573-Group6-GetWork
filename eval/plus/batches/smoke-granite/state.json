@@ -1,0 +1,12 @@
+{
+  "batch_id": "batch_300d7502dbae4ae8bbba008191c50443",
+  "expected": {
+    "p-001c4be6c4c1": 1,
+    "p-005ec4d0e4fa": 2,
+    "p-007e2b0b2e1d": 1
+  },
+  "finished": true,
+  "input_file_id": "file-a82db1bb574c4c3b9d9f131be1a1cb97",
+  "model": "granite41-30b",
+  "submitted_at": 1796009470.38852
+}
