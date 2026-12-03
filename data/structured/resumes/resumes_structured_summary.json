@@ -1,9 +1,9 @@
 {
-  "abort_reason": null,
-  "already_done": 28761,
-  "attempted": 81,
+  "abort_reason": "25 consecutive record failures",
+  "already_done": 28776,
+  "attempted": 54,
   "backend": "voyager",
-  "calls": 238,
+  "calls": 156,
   "config": {
     "extra_body": null,
     "limit": null,
@@ -19,25 +19,25 @@
     "temperature": 0.0,
     "use_response_schema": true
   },
-  "done_total": 28766,
-  "failed": 76,
+  "done_total": 28779,
+  "failed": 51,
   "failures_by_stage": {
     "permanent": 0,
     "rate_limit": 0,
     "transient": 0,
-    "validation": 76
+    "validation": 51
   },
-  "failures_total": 76,
+  "failures_total": 63,
   "model": "qwen38-27b",
-  "not_attempted": 0,
+  "not_attempted": 12,
   "prompt_version": "extract_v1",
   "rate_limited": 0,
   "retries": 0,
   "schema_version": "1",
   "selected": 28842,
   "source": "resumes",
-  "status": "complete",
-  "succeeded": 5,
+  "status": "aborted",
+  "succeeded": 3,
   "total_in_source": 28842,
   "truncated_inputs": 0
 }
