@@ -46,6 +46,6 @@ if [[ -d "$B2RECORD_ART" ]]; then
 else
   note "no $B2RECORD_ART yet: B2 is embedded from scratch (run build_b2record.sh first to save that)"
 fi
-step env ARTIFACTS_DIR="$DEST" TOP_N="$TOP_N" B2_ORDER=record STOP_AFTER_DOCS="${PREPARE_ONLY:-}" \
+step env ARTIFACTS_DIR="$DEST" TOP_N="$TOP_N" B2_ORDER=record FULL_FORMAT=headers STOP_AFTER_DOCS="${PREPARE_ONLY:-}" \
   bash scripts/bash/run_pipeline.sh "$CONFIG_ID"
 note "built $DEST (top_n=$TOP_N, config=$CONFIG_ID, b2_order=record)"
