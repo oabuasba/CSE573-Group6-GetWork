@@ -51,6 +51,7 @@ def build_document(
     tax: Taxonomy,
     bands: tuple[float, float] = levels.DEFAULT_BANDS,
     b2_order: str = "grouped",
+    full_format: str = "headers",
 ) -> dict:
     level, level_source = levels.resolve_level(
         source=record["source"],
@@ -69,15 +70,16 @@ def build_document(
         "years_experience": record["years_experience"],
         "skills": list(record["skills"]),
         "skill_clusters": clusters,
-        "text_full": serialize.serialize_full(
-            title=record["title"], level=level, skill_clusters=clusters, cluster_order=order
+        "text_full": serialize.serialize_full_as(
+            full_format, title=record["title"], level=level, skill_clusters=clusters,
+            cluster_order=order,
         ),
         "text_b2": serialize.serialize_b2(
             title=record["title"], level=level, skill_clusters=clusters,
             cluster_order=order, order=b2_order,
         ),
         **{key: record[key] for key in PROVENANCE_KEYS},
-        "serialization_version": serialize.SERIALIZATION_VERSION,
+        "serialization_version": serialize.serialization_version(full_format),
     }
     return {key: doc[key] for key in DOCUMENT_KEYS}
 
@@ -121,6 +123,7 @@ def _summarize(
     provenance: Mapping[str, object],
     bands: tuple[float, float],
     b2_order: str,
+    full_format: str,
 ) -> dict:
     n_skills = sum(len(d["skills"]) for d in docs)
     n_other = sum(c["cluster"] == OTHER for d in docs for c in d["skill_clusters"])
@@ -131,7 +134,7 @@ def _summarize(
         "source": source,
         "n_documents": len(docs),
         **provenance,
-        "serialization_version": serialize.SERIALIZATION_VERSION,
+        "serialization_version": serialize.serialization_version(full_format),
         "level_bands": list(bands),
         "b2_order": b2_order,
         "level_counts": _level_counts(docs),
@@ -155,6 +158,7 @@ def build_documents(
     *,
     bands: tuple[float, float] = levels.DEFAULT_BANDS,
     b2_order: str = "grouped",
+    full_format: str = "headers",
 ) -> dict:
     """Write the jsonl, parquet and summary files for one source and return the summary."""
     provenance = provenance_of(relabeled)
@@ -165,11 +169,13 @@ def build_documents(
             tax=tax,
             bands=bands,
             b2_order=b2_order,
+            full_format=full_format,
         )
         for id_ in inputs.sort_ids(relabeled)
     ]
     summary = _summarize(
-        source=source, docs=docs, provenance=provenance, bands=bands, b2_order=b2_order
+        source=source, docs=docs, provenance=provenance, bands=bands, b2_order=b2_order,
+        full_format=full_format,
     )
     fileio.write_jsonl_atomic(out_dir / f"{source}_documents.jsonl", docs)
     table = pa.Table.from_pylist(docs, schema=DOCUMENT_PARQUET_SCHEMA)

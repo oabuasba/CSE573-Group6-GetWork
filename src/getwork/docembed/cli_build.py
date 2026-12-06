@@ -24,6 +24,7 @@ def add_build_parser(sub: argparse._SubParsersAction, *, source_choices: tuple[s
     parser.add_argument("--processed-dir", type=Path, default=paths.DEFAULT_PROCESSED_DIR)
     parser.add_argument("--level-bands", default=_format_bands(levels.DEFAULT_BANDS))
     parser.add_argument("--b2-order", choices=serialize.B2_ORDERS, default="grouped")
+    parser.add_argument("--full-format", choices=serialize.FULL_FORMATS, default="headers")
 
 
 def _format_bands(bands: tuple[float, float]) -> str:
@@ -78,11 +79,13 @@ def _dry_run(
     tax: taxonomy_model.Taxonomy,
     bands: tuple[float, float],
     b2_order: str,
+    full_format: str,
 ) -> None:
     """Serialize every record without writing, so a bad record fails before any output exists."""
     for id_, record in source_records.items():
         documents.build_document(
-            record=record, listed_level=listed.get(id_), tax=tax, bands=bands, b2_order=b2_order
+            record=record, listed_level=listed.get(id_), tax=tax, bands=bands, b2_order=b2_order,
+            full_format=full_format,
         )
 
 
@@ -105,7 +108,7 @@ def run_build(args: argparse.Namespace) -> int:
     for source, source_records in relabeled.items():
         _dry_run(
             source_records=source_records, listed=listed[source], tax=tax, bands=bands,
-            b2_order=args.b2_order,
+            b2_order=args.b2_order, full_format=args.full_format,
         )
     for source, source_records in relabeled.items():
         summary = documents.build_documents(
@@ -116,6 +119,7 @@ def run_build(args: argparse.Namespace) -> int:
             out_dir=paths.documents_dir(root, source),
             bands=bands,
             b2_order=args.b2_order,
+            full_format=args.full_format,
         )
         print(json.dumps(summary))
     return 0
