@@ -13,7 +13,7 @@ from getwork import fileio, paths
 from getwork.alias.apply import canonicalize_record
 from getwork.alias.cli import TABLE_FILE
 from getwork.alias.table import AliasTable, load_table
-from getwork.docembed import documents, levels, vectors
+from getwork.docembed import documents, levels, serialize, vectors
 from getwork.docembed.cli_build import TAXONOMY_FILE
 from getwork.embed.client import EmbeddingClient, EmbeddingError, EmbeddingMismatchError
 from getwork.embed.store import VectorSet, check_same_embedding
@@ -143,6 +143,16 @@ def _notes_for(
     return [models.Note(code=code, message=NOTE_MESSAGES[code]) for code in codes]
 
 
+def _tree_full_format(summary: Mapping[str, object]) -> str:
+    try:
+        return serialize.full_format_of(summary.get("serialization_version"))
+    except ValueError as exc:
+        raise EngineLoadError(
+            f"this tree's Full text format is not supported by the web app: {exc} "
+            f"(supported: {', '.join(serialize.FULL_FORMATS)})"
+        ) from exc
+
+
 def _unavailable(what: str) -> EngineError:
     return EngineError("capability_unavailable", f"{what} is not available on this server.")
 
@@ -153,6 +163,7 @@ class ArtifactEngine:
         taxonomy: Taxonomy, p10: Mapping[str, int], systems: Sequence[str],
         weights: B1PlusWeights, structure: StructureResources | None, structure_reason: str | None,
         embed: EmbedResources | None, embed_reason: str | None, max_query_chars: int,
+        full_format: str = "headers",
     ) -> None:
         self._root = root
         self._data = data
@@ -166,6 +177,7 @@ class ArtifactEngine:
         self._embedder = _Embedder(embed) if embed else None
         self._embed_reason = embed_reason
         self._max_query_chars = max_query_chars
+        self._full_format = full_format
         self._tables = {"resume": data.resumes, "posting": data.postings}
         self._docs = {side: list(table_.values()) for side, table_ in self._tables.items()}
         self._positions = {
@@ -191,11 +203,12 @@ class ArtifactEngine:
         ) as exc:
             raise EngineLoadError(str(exc)) from exc
         _check_chain(table=table, taxonomy=taxonomy, summaries=data.summaries)
+        full_format = _tree_full_format(data.summaries["resumes"])
         return cls(
             root=root, data=data, table=table, taxonomy=taxonomy, p10=p10,
             systems=systems, weights=weights, structure=structure,
             structure_reason=structure_reason, embed=embed, embed_reason=embed_reason,
-            max_query_chars=max_query_chars,
+            max_query_chars=max_query_chars, full_format=full_format,
         )
 
     @staticmethod
@@ -381,7 +394,8 @@ class ArtifactEngine:
         relabeled = build_relabel_record(record, assignments, [], reason, False, self._tax, None)
         summary = self._data.summaries[source]
         doc = documents.build_document(
-            relabeled, listed, self._tax, tuple(summary["level_bands"]), summary["b2_order"]
+            relabeled, listed, self._tax, tuple(summary["level_bands"]), summary["b2_order"],
+            full_format=self._full_format,
         )
         notes = _notes_for(assignments, reason, self._data.summaries["resumes"].get("relabel_mode"))
         return doc, notes

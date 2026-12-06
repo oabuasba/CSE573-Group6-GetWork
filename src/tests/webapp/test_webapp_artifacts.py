@@ -4,10 +4,10 @@ import pytest
 from artifact_helpers import ALIASES, build_artifacts
 from retrieval_helpers import rebuild_posting_documents
 
-from getwork import paths
+from getwork import fileio, paths
 from getwork.alias.cli import TABLE_FILE
 from getwork.alias.table import make_table, save_table
-from getwork.docembed import documents
+from getwork.docembed import documents, serialize
 from getwork.embed.fake import FakeEmbeddingClient
 from getwork.retrieval import inputs as retrieval_inputs
 from getwork.retrieval import query
@@ -245,3 +245,39 @@ def test_resolver_logs_choice_and_skipped(tmp_path: Path, caplog: pytest.LogCapt
     with caplog.at_level("INFO"):
         resolve_artifacts_root(base)
     assert "v1" in caplog.text and "v2" in caplog.text
+
+
+def _tree_with_format(path: Path, version: str) -> Path:
+    build_artifacts(path, embed=False)
+    for source in paths.SOURCES:
+        summary_path = paths.documents_dir(path, source) / f"{source}_documents_summary.json"
+        summary = fileio.read_json(summary_path)
+        fileio.write_json_atomic(summary_path, {**summary, "serialization_version": version})
+    return path
+
+
+def test_query_document_uses_tree_full_format(tmp_path: Path) -> None:
+    form = models.FormQuery(kind="form", title="Data Engineer", skills=["Python", "SQL"], years_experience=3.0)
+    docs = {}
+    for name, version in (("headers", "ser_v1"), ("summary", "ser_v1+summary")):
+        engine = ArtifactEngine.load(_tree_with_format(tmp_path / name, version), systems=["B1+"])
+        full = engine._label_and_build(
+            record=engine._record_from_form(form, "resume"), side="resume", listed=None
+        )[0]
+        docs[name] = (engine, full)
+    summary_engine, summary_doc = docs["summary"]
+    assert summary_engine.health().versions.serialization_version == "ser_v1+summary"
+    expected = serialize.serialize_full_summary(
+        summary_doc["title"], summary_doc["level"], summary_doc["skill_clusters"],
+        summary_engine._tax.cluster_names(),
+    )
+    assert summary_doc["text_full"] == expected
+    headers_doc = docs["headers"][1]
+    assert headers_doc["text_full"] != summary_doc["text_full"]
+    assert headers_doc["text_b2"] == summary_doc["text_b2"]
+
+
+def test_unsupported_full_format_refused(tmp_path: Path) -> None:
+    root = _tree_with_format(tmp_path / "expand", "ser_v1+expand")
+    with pytest.raises(EngineLoadError, match="supported"):
+        ArtifactEngine.load(root, systems=["B1+"])
