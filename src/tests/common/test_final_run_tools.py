@@ -132,3 +132,16 @@ def test_plan_embed_counts_and_cache(tmp_path: Path) -> None:
     one_missing = plan.plan_embed(root, chunk=CHUNK)["total"]
     assert one_missing["n_chunks"] - one_missing["chunks_cached"] == 1
     assert plan.main(["embed", "--tree", str(root)]) == 0
+
+
+FORBIDDEN_STRINGS = ("make_llm(", "voyager_batch", "openai", "require_user_run", ".env", "VOYAGER_API_KEY")
+FINAL_RUN_SCRIPTS = ("pin_queries.py", "plan_tree.py", "check_final.py")
+
+
+def test_tools_are_offline_and_secret_free(tmp_path: Path) -> None:
+    for name in FINAL_RUN_SCRIPTS:
+        source = (FINAL_RUN_DIR / name).read_text(encoding="utf-8")
+        found = [s for s in FORBIDDEN_STRINGS if s in source]
+        assert not found, f"{name} contains {found}"
+    root = _write_structured(tmp_path / "structured")
+    assert plan.plan_structured(root)["n_texts"] == 1800
