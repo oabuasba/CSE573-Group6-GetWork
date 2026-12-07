@@ -419,3 +419,39 @@ def test_llm_error_at_construction_exits_3_redacted(
     err = capsys.readouterr().err
     assert "auth failed" in err and "s3cret-key" not in err
     assert _vector_files(root) == []
+
+
+def test_build_full_format_summary(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    root, processed = _setup(tmp_path)
+    assert _build(root, processed, "--b2-order", "record", "--full-format", "summary") == 0
+    printed = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    for source, shown in zip(paths.SOURCES, printed):
+        saved = documents.read_documents_summary(root, source)
+        assert saved["serialization_version"] == shown["serialization_version"] == "ser_v1+summary"
+        assert saved["b2_order"] == shown["b2_order"] == "record"
+        rows = _jsonl(root, source)
+        assert {r["serialization_version"] for r in rows} == {"ser_v1+summary"}
+        assert all("\nSkill areas: " in r["text_full"] for r in rows)
+        table = pd.read_parquet(paths.documents_dir(root, source) / f"{source}_documents.parquet")
+        assert set(table["serialization_version"]) == {"ser_v1+summary"}
+    default_root, default_processed = _setup(tmp_path / "default")
+    assert _build(default_root, default_processed) == 0
+    saved = documents.read_documents_summary(default_root, "resumes")
+    assert (saved["serialization_version"], saved["b2_order"]) == ("ser_v1", "grouped")
+
+
+def test_embed_summary_tree_meta(tmp_path: Path) -> None:
+    root, processed = _setup(tmp_path)
+    assert _build(root, processed, "--full-format", "summary") == 0
+    assert _embed(root, client=FakeEmbeddingClient(dim=16)) == 0
+    for source in paths.SOURCES:
+        meta_path = paths.documents_dir(root, source) / f"{source}_full_meta.json"
+        assert json.loads(meta_path.read_text())["serialization_version"] == "ser_v1+summary"
+
+
+def test_full_format_parser_default(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    assert cli.build_parser().parse_args(["build"]).full_format == "headers"
+    root, processed = _setup(tmp_path)
+    before = _tree(root)
+    assert _build(root, processed, "--full-format", "expand") == 2
+    assert _tree(root) == before

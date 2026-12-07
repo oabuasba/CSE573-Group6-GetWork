@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Mapping, Sequence
 
 from getwork.docembed.levels import NOT_SPECIFIED
@@ -9,6 +10,7 @@ from getwork.taxonomy.model import OTHER
 
 SERIALIZATION_VERSION: str = "ser_v1"
 B2_ORDERS: tuple[str, ...] = ("grouped", "record")
+FULL_FORMATS: tuple[str, ...] = ("headers", "summary")
 NO_SKILLS = "none"
 MAX_CLUSTER_CHARS = 60
 
@@ -78,3 +80,52 @@ def serialize_b2(
         _group(items=items, cluster_order=cluster_order)  # same unknown-cluster check as Full
         skills = [skill for skill, _ in items]
     return _header(title, level) + (", ".join(skills) or NO_SKILLS)
+
+
+def serialization_version(full_format: str = "headers") -> str:
+    """ser_v1 for headers, ser_v1+summary for summary; ValueError for any other format."""
+    if full_format not in FULL_FORMATS:
+        raise ValueError(f"full format must be one of {FULL_FORMATS}, got {full_format!r}")
+    return SERIALIZATION_VERSION if full_format == "headers" else f"{SERIALIZATION_VERSION}+{full_format}"
+
+
+def full_format_of(version: str | None) -> str:
+    """Inverse of serialization_version; None means a tree that predates the stamp (headers)."""
+    if version is None:
+        return "headers"
+    for full_format in FULL_FORMATS:
+        if version == serialization_version(full_format):
+            return full_format
+    raise ValueError(f"unknown serialization version {version!r}; known formats {FULL_FORMATS}")
+
+
+def serialize_full_summary(
+    title: str | None,
+    level: str,
+    skill_clusters: Sequence[Mapping[str, str]],
+    cluster_order: Sequence[str],
+) -> str:
+    """Skills in record order plus one 'Skill areas' line counting skills per cluster (Other left out)."""
+    items = _clean_items(skill_clusters)
+    _group(items=items, cluster_order=cluster_order)  # same unknown-cluster check as Full
+    counts = Counter(cluster for _, cluster in items if cluster != OTHER)
+    areas = ", ".join(f"{name} ({n})" for name, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
+    skills = ", ".join(skill for skill, _ in items)
+    return (
+        f"Title: {clean_field(title)}\nLevel: {clean_field(level)}\n"
+        f"Skills: {skills or NO_SKILLS}\nSkill areas: {areas or NO_SKILLS}"
+    )
+
+
+def serialize_full_as(
+    full_format: str,
+    title: str | None,
+    level: str,
+    skill_clusters: Sequence[Mapping[str, str]],
+    cluster_order: Sequence[str],
+) -> str:
+    """Full text in the given format; ValueError for a format not in FULL_FORMATS."""
+    if full_format not in FULL_FORMATS:
+        raise ValueError(f"full format must be one of {FULL_FORMATS}, got {full_format!r}")
+    render = serialize_full if full_format == "headers" else serialize_full_summary
+    return render(title, level, skill_clusters, cluster_order)

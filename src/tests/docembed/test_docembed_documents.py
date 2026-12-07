@@ -285,3 +285,60 @@ def test_read_documents_unsorted_file_and_bad_json(tmp_path: Path) -> None:
     path.write_text(lines[0] + "\n{not json\n")
     with pytest.raises(ValueError, match=r"resumes_documents\.jsonl: line 2 is not valid JSON"):
         documents.read_documents(root=tmp_path, source="resumes")
+
+
+def test_build_document_full_format() -> None:
+    record = _record("r-1")
+    headers = documents.build_document(record=record, listed_level=None, tax=TAX)
+    assert documents.build_document(
+        record=record, listed_level=None, tax=TAX, full_format="headers"
+    ) == headers
+    doc = documents.build_document(
+        record=record, listed_level=None, tax=TAX, full_format="summary"
+    )
+    assert doc["text_full"] == serialize.serialize_full_summary(
+        title=record["title"], level=doc["level"], skill_clusters=record["skill_clusters"],
+        cluster_order=TAX.cluster_names(),
+    )
+    assert doc["text_full"].endswith("Skills: AWS, Excel, Vue\nSkill areas: Cloud (1), Front-end (1)")
+    assert doc["serialization_version"] == "ser_v1+summary"
+    assert doc["text_b2"] == headers["text_b2"]
+    assert {k: v for k, v in doc.items() if k not in ("text_full", "serialization_version")} == {
+        k: v for k, v in headers.items() if k not in ("text_full", "serialization_version")
+    }
+    with pytest.raises(ValueError, match="expand"):
+        documents.build_document(record=record, listed_level=None, tax=TAX, full_format="expand")
+
+
+def test_build_documents_summary_stamp(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    summary = documents.build_documents(
+        source="resumes", relabeled=_records(), listed_levels={}, tax=TAX, out_dir=out,
+        full_format="summary",
+    )
+    assert summary["serialization_version"] == "ser_v1+summary"
+    assert all("Skill areas:" in e["text_full"] for e in summary["examples"])
+    on_disk = json.loads((out / "resumes_documents_summary.json").read_text())
+    assert on_disk == summary
+    rows = [json.loads(x) for x in (out / "resumes_documents.jsonl").read_text().splitlines()]
+    assert {r["serialization_version"] for r in rows} == {"ser_v1+summary"}
+    bad = tmp_path / "bad"
+    with pytest.raises(ValueError):
+        documents.build_documents(
+            source="resumes", relabeled=_records(), listed_levels={}, tax=TAX, out_dir=bad,
+            full_format="expand",
+        )
+    assert not bad.exists()
+
+
+def test_formats_are_not_comparable(tmp_path: Path) -> None:
+    summaries = [
+        documents.build_documents(
+            source="resumes", relabeled=_records(), listed_levels={}, tax=TAX,
+            out_dir=tmp_path / fmt, full_format=fmt,
+        )
+        for fmt in serialize.FULL_FORMATS
+    ]
+    with pytest.raises(documents.DocEmbedMismatchError) as err:
+        documents.check_comparable(a=summaries[0], b=summaries[1])
+    assert "serialization_version: 'ser_v1' vs 'ser_v1+summary'" in str(err.value)

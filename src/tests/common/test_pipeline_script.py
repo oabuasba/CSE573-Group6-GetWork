@@ -82,7 +82,7 @@ def _run_with_uv_stub(tmp_path: Path, **env: str) -> tuple[subprocess.CompletedP
     stub = bin_dir / "uv"
     stub.write_text(f'#!/usr/bin/env bash\necho "$*" >> "{log}"\n', encoding="utf-8")
     stub.chmod(stub.stat().st_mode | stat.S_IEXEC)
-    base = {k: v for k, v in os.environ.items() if k not in ("TOP_N", "CLUSTER_CONFIG_ID")}
+    base = {k: v for k, v in os.environ.items() if k not in ("TOP_N", "CLUSTER_CONFIG_ID", "B2_ORDER", "FULL_FORMAT")}
     base.update(PATH=f"{bin_dir}{os.pathsep}{base['PATH']}", ARTIFACTS_DIR=str(tmp_path / "art"),
                 NAME_METHOD="heuristic")
     result = subprocess.run(["bash", str(SCRIPT), *env.pop("ARGS", "").split()],
@@ -112,3 +112,39 @@ def test_run_pipeline_rejects_bad_top_n_before_any_step(tmp_path: Path, value: s
     result, calls = _run_with_uv_stub(tmp_path, TOP_N=value)
     assert result.returncode == 2 and "TOP_N" in result.stderr
     assert not calls and "==>" not in result.stdout
+
+
+def test_run_pipeline_defaults_to_final_design(tmp_path: Path) -> None:
+    result, calls = _run_with_uv_stub(tmp_path)
+    assert result.returncode == 0, result.stderr
+    build = next(c for c in calls if c.startswith("run doc-embed build"))
+    assert build.endswith("--b2-order record --full-format summary")
+    assert "B2_ORDER=record FULL_FORMAT=summary" in result.stdout
+
+
+def test_run_pipeline_full_format_override(tmp_path: Path) -> None:
+    result, calls = _run_with_uv_stub(tmp_path, B2_ORDER="grouped", FULL_FORMAT="headers")
+    assert result.returncode == 0, result.stderr
+    build = next(c for c in calls if c.startswith("run doc-embed build"))
+    assert build.endswith("--b2-order grouped --full-format headers")
+    assert "B2_ORDER=grouped FULL_FORMAT=headers" in result.stdout
+
+
+def test_run_pipeline_rejects_bad_full_format(tmp_path: Path) -> None:
+    result, calls = _run_with_uv_stub(tmp_path, FULL_FORMAT="expand")
+    assert result.returncode == 2 and "FULL_FORMAT" in result.stderr
+    assert not calls and "==>" not in result.stdout
+
+
+def test_header_documents_final_defaults() -> None:
+    header = SCRIPT.read_text(encoding="utf-8").split("set -euo pipefail")[0]
+    assert "FULL_FORMAT" in header and "summary (default" in header
+    assert "record (default" in header and "grouped reproduces v7" in header
+
+
+def test_build_topn_keeps_header_format() -> None:
+    topn = SCRIPT.parent / "eval_plus" / "build_topn.sh"
+    step = next(
+        line for line in topn.read_text(encoding="utf-8").splitlines() if line.startswith("step env ")
+    )
+    assert "FULL_FORMAT=headers" in step and "B2_ORDER=record" in step
