@@ -40,8 +40,10 @@ Status values: `built`, `specced`, `draft`, `proposed`, `open`.
 | P-20 | Evaluation | Judges: two named Voyager models, independence and the seniority cap enforced in code, judges read cleaned text | Clarification | built | Yes (Methods and 5.1) |
 | P-21 | Evaluation | Harness choices the proposal leaves open: sampling, pool, pairs, statistics, tuning, ARI | Clarification | built | Yes (5.1 to 5.3) |
 | P-22 | Web app | Find Candidates shows deterministic placeholder names because the resume corpus has none | Addition | specced | Yes (one sentence in the app scope) |
+| P-23 | Evaluation | Human check: about 19 whole queries pooled to exactly 400 pairs on the final systems, instead of 10 + 10 queries pooled from the v7 systems | Departure | built | Yes (5.1, 5.2, stage 3) |
+| P-24 | Evaluation | The final result comes from a regenerated tree over all 37,195 structured records, not from a composite of three v7 trees | Departure | specced | Yes (Methods and 5.3) |
 
-Row count: 22.
+Row count: 24.
 
 ---
 
@@ -329,6 +331,30 @@ The built code and the spec differed on these points; the spec now states the bu
 - **Owner:** TBD
 - **Resolution:** open (a regex follow-up for real links is possible and needs its own spec)
 
+## P-23 Human check set: whole queries pooled to exactly 400 pairs on the final systems
+
+- **Proposal says:** 5.1/5.2: human check of 20 consensus pairs (4 resumes x 5 postings); relabel if kappa < 0.6. P-9 already replaced this with a 10 resume + 10 posting human stage pooled from the v7 systems and about 400 pooled pairs labeled independently.
+- **Now (built, human-eval; ADR-41, CC-20):** the unit is the query. `human-eval select` chooses about 19 whole test queries (both directions, alternating, seeded) until the pooled, deduplicated top-10 pairs of the three final systems (B1+, B2 in record order, Full in the summary format) are exactly 400 pairs; both authors label the same 400 blind, in a terminal; the first 2 queries (47 pairs on the confirmation pool) are a pilot that is part of the 400. The judge label of every judge model (gemma, llama, granite, kimi, mimo) on every human pair is prepared by user-run calls; the report gives author-author and judge-author kappa, the D-13 decision, nDCG@10, Kendall tau and system gaps under the human labels. The labeled queries are the test queries, not the 10 + 10 human stage of the evaluation harness, which stays untouched (`evaluate agreement --scope human`, `evaluate metrics --queries human`).
+- **Reason recorded:** the user wanted the final systems and query-complete ranking metrics from the human labels; a pair sample cannot give nDCG, tau or gaps. The old 422-pair preliminary set came from the v7 systems.
+- **Impact:** intervals on nDCG, tau and gaps are wide (about ten queries per direction) and descriptive; no pair is excluded for length (long texts are cut like the judges' input, `--max-chars` stays 20000); about 310 judge calls (llama, kimi, mimo) are user-run on the confirmation pool, and the final-run pool may need more.
+- **Status:** built (15 tasks merged); the real labeling, the pilot and the judge calls are user-run and not done.
+- **Proposal text change:** Yes (5.1, 5.2, stage 3 sampling).
+- **Report sentence:** TBD
+- **Owner:** TBD
+- **Resolution:** open (labeling and the final report are user-run)
+
+## P-24 Final result on a regenerated tree
+
+- **Proposal says:** nothing about tree versions; the pipeline is run once and the systems compared on it. The confirmation run (`eval/plus`) compared the final design on three composite v7 trees: v7 (10,567 resumes), a B2-record rebuild and a tree whose Full text was rewritten after the build by `reserialize.py`.
+- **Now (specced, final-run; ADR-42, CC-4 amended):** everything after structuring is rebuilt from scratch in the next unused `artifacts_trial/vN` on all 37,195 structured records (28,779 resumes, 8,416 postings) with the v7 taxonomy settings (top 1,000 skills, k=10, `kmeans-01`). `doc-embed build --full-format summary` writes the Full text (identical to Prathyush's `reserialize.py` format) at build time, and `run_pipeline.sh` defaults to `B2_ORDER=record` and `FULL_FORMAT=summary`, so nothing is embedded twice. The 60 baseline test queries are pinned, not re-drawn (a fresh draw keeps the posting queries but only 4 of 30 test resumes); B1+, B2 and Full are re-run on them with the frozen judge_v1 rubric and gemma + granite, judging only pairs without a label. The output folder `eval/final` is what the human check reads.
+- **Reason recorded:** user decision (2026-12-06) to produce the final artifacts from one regenerated tree rather than a composite.
+- **Impact:** the posting-to-resume direction now searches 28,779 resumes instead of 10,567, and the taxonomy, cluster names and embeddings are new, so the final numbers are not one-to-one comparable with the confirmation run (same queries, different corpus and candidate set); the report must say so. The Full text format is part of the version string (`ser_v1` vs `ser_v1+summary`); the web app writes query documents in the tree's format. The 74,390 document embeddings and the naming calls are user-run.
+- **Status:** specced (not built).
+- **Proposal text change:** Yes (Methods: tree and corpus size; 5.3: which tree the final numbers come from).
+- **Report sentence:** TBD
+- **Owner:** TBD
+- **Resolution:** open (build, run and `check` are user-run)
+
 ## Gap-fillers and additions (not disagreements)
 
 - `project-foundation` (repo layout and shared config) was cancelled by the user: the layout grew feature by feature, and the CC-1 models, id scheme and model client came with `structurer`, `alias-table` and `local-llm-backend`. The proposed repo conventions in the architecture (Q-6) stay unconfirmed.
@@ -378,6 +404,8 @@ The built code and the spec differed on these points; the spec now states the bu
 - [ ] P-11 timeline
 - [ ] P-12 experience level
 - [ ] P-16 alias table method
+- [ ] P-23 human check set (5.1, 5.2, stage 3)
+- [ ] P-24 final result on a regenerated tree (Methods, 5.3)
 
 ## Could not verify
 
