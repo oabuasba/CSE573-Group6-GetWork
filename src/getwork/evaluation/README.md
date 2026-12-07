@@ -6,6 +6,8 @@ It samples queries, pools the top results of the three systems, has two LLM judg
 pooled resume-posting pair, and then computes nDCG@10, P@10, MRR, agreement and ARI with
 bootstrap intervals and a randomization test. Everything except `evaluate judge` is offline.
 
+The two-author human labeling has its own runbook: [humaneval/README.md](humaneval/README.md).
+
 ## Commands
 
 ```

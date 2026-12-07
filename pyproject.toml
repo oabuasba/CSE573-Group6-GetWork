@@ -29,6 +29,7 @@ webapp = "getwork.webapp.cli:main"
 taxonomy = "getwork.taxonomy.cli:main"
 relabel = "getwork.relabel.cli:main"
 evaluate = "getwork.evaluation.cli:main"
+human-eval = "getwork.evaluation.humaneval.cli:main"
 doc-embed = "getwork.docembed.cli:main"
 retrieve = "getwork.retrieval.cli:main"
 
