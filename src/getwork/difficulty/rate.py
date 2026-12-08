@@ -51,6 +51,7 @@ class _Env:
     cfg: RateConfig
     throttle: Throttle
     sleep: Callable[[float], None]
+    log: Callable[[str], None]
 
 
 @dataclass(frozen=True)
@@ -58,7 +59,6 @@ class _Rated:
     levels: dict[str, Difficulty] | None  # None when the batch failed
     reason: str
     last_error: str
-    rejections: tuple[str, ...]
     stats: CallStats
 
 
@@ -88,6 +88,8 @@ def _rate_one(env: _Env, batch: Batch) -> _Rated:
             return batches.parse_ratings(text, batch)
         except ValueError as exc:
             rejections.append(naming.short_reason(exc))
+            # Logged now, not after the batch, so the line survives a FatalLLMError on the retry.
+            env.log(f"rejected batch {batch.batch_id} attempt {len(rejections)}: {rejections[-1]}")
             raise
 
     try:
@@ -107,11 +109,10 @@ def _rate_one(env: _Env, batch: Batch) -> _Rated:
             levels=None,
             reason=_failure_reason(exc),
             last_error=last_error or (rejections[-1] if rejections else ""),
-            rejections=tuple(rejections),
             stats=stats,
         )
     last_error = rejections[-1] if rejections else ""
-    return _Rated(levels, "", last_error, tuple(rejections), stats)
+    return _Rated(levels, "", last_error, stats)
 
 
 def _batch_ratings(batch: Batch, levels: Mapping[str, Difficulty] | None) -> list[Rating]:
@@ -158,14 +159,12 @@ def rate_batches(client: LLMClient, cfg: RateConfig, batches: Sequence[Batch], *
                  log: Callable[[str], None] | None = None) -> RateResult:
     """Sequential, one complete_validated per batch; a batch that fails for a FAILURE_REASONS
     error is recorded with unrated skills and the run continues. FatalLLMError propagates."""
-    env = _Env(client=client, cfg=cfg, throttle=Throttle(), sleep=sleep)
-    result = RateResult(ratings=[], outcomes=[], stats=CallStats())
     emit = log if log is not None else (lambda line: None)
+    env = _Env(client=client, cfg=cfg, throttle=Throttle(), sleep=sleep, log=emit)
+    result = RateResult(ratings=[], outcomes=[], stats=CallStats())
     for done, batch in enumerate(batches, start=1):
         rated = _rate_one(env, batch)
         ratings = _batch_ratings(batch, rated.levels)
-        for attempt, reason in enumerate(rated.rejections, start=1):
-            emit(f"rejected batch {batch.batch_id} attempt {attempt}: {reason}")
         emit(_progress_line(done, len(batches), batch, rated, ratings))
         result.ratings.extend(ratings)
         result.outcomes.append(_outcome(batch, rated))

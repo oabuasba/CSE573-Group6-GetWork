@@ -32,6 +32,7 @@ evaluate = "getwork.evaluation.cli:main"
 human-eval = "getwork.evaluation.humaneval.cli:main"
 doc-embed = "getwork.docembed.cli:main"
 retrieve = "getwork.retrieval.cli:main"
+skill-difficulty = "getwork.difficulty.cli:main"
 
 [project.optional-dependencies]
 agent = [
@@ -65,6 +66,7 @@ include = ["getwork*"]
 "getwork.taxonomy" = ["prompts/*.md"]
 "getwork.relabel" = ["prompts/*.md"]
 "getwork.evaluation" = ["prompts/*.md"]
+"getwork.difficulty" = ["prompts/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["src/tests"]
