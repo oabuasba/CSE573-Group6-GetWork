@@ -4,6 +4,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import FindPage from "./FindPage.jsx";
 import contract from "../fixtures/contract.json";
 import agent from "../fixtures/contract_agent.json";
+import candidates from "../fixtures/candidates_plot.json";
 import { CONVERSATION_PREFIX, loadConversation, saveConversation } from "../conversationStore.js";
 import { loadResults, saveResults } from "../resultsSession.js";
 
@@ -444,6 +445,31 @@ async function searchCandidates(response) {
   await screen.findByRole("heading", { level: 2, name: "Results" });
   return { user };
 }
+
+const PLOT_HEADING_TEXT = "Why candidates rank where they do";
+const isBefore = (a, b) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+
+test("candidate results show the skill dot plot before the cards", async () => {
+  await searchCandidates(candidates.match);
+  const plot = screen.getByRole("heading", { level: 3, name: PLOT_HEADING_TEXT });
+  const understood = screen.getByRole("heading", { name: "What we understood" });
+  const firstCard = document.querySelector("[data-candidate]");
+  expect(isBefore(understood, plot)).toBe(true);
+  expect(isBefore(plot, firstCard)).toBe(true);
+  expect(document.querySelectorAll("[data-candidate-row]")).toHaveLength(candidates.match.matches.length);
+});
+
+test("no dot plot for job results or empty results", async () => {
+  const { user } = setup(routedFetch());
+  await fillAndSubmit(user);
+  await screen.findByRole("heading", { level: 2, name: "Results" });
+  expect(screen.queryByRole("heading", { name: PLOT_HEADING_TEXT })).not.toBeInTheDocument();
+  cleanup();
+
+  await searchCandidates({ ...candidates.match, matches: [] });
+  expect(screen.getByRole("heading", { name: "No matches" })).toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: PLOT_HEADING_TEXT })).not.toBeInTheDocument();
+});
 
 test("every candidate card has the Demo name tag and contact line", async () => {
   await searchCandidates(candidateResponse());
