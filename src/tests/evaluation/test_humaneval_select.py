@@ -179,7 +179,7 @@ def test_select_dry_run(data: Inputs, tmp_path: Path, capsys: pytest.CaptureFixt
     text = capsys.readouterr().out
     assert not (tmp_path / "out").exists() and not args.key_file.parent.exists()
     assert f"pairs: {N}" in text and "pilot: 2 queries" in text
-    assert "1.0 h at 1 min, 2.0 h at 2 min, 3.0 h at 3 min" in text
+    assert " h at " not in text and "hours" not in text and " min" not in text
     real = _select(data, tmp_path / "real")
     chosen = {p["pair_id"] for p in _key(real)["pairs"]}
     expected = {name: len(chosen & data.new_pairs) for name in ("llama", "kimi", "mimo")}

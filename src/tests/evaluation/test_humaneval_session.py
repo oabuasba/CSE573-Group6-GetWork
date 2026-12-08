@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -115,5 +116,5 @@ def test_progress_counts(tmp_path: Path) -> None:
         s.label(1)
     s.skip()
     assert s.progress() == session.Progress(labeled=3, total=6, skipped=1)
-    assert all("seconds" not in row for row in _rows(tmp_path))
+    assert all(set(json.loads(row)) == {"pair_id", "author", "label"} for row in _rows(tmp_path))
     st.close()

@@ -49,8 +49,7 @@ The pilot is the first 2 queries (47 pairs at the default seed on the confirmati
 prints the actual size) of the same 400. Nothing is a separate sample.
 
 1. Each author runs `label --author NAME --pilot`.
-2. `label --author NAME --status` prints the labeled and skipped counts. No time is recorded;
-   the resume of a query is read once for its roughly 21 pairs.
+2. `label --author NAME --status` prints the labeled and skipped counts.
 3. Check that the screens are readable: wrapping, scrolling and the rubric overlay on `?`.
 4. `report --pilot` shows author-author agreement and kappa only. It shows no judge data on
    purpose. A slice of 47 pairs has a kappa interval of about +/-0.2, so only a gross problem

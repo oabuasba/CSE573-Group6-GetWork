@@ -4,8 +4,7 @@ from __future__ import annotations
 
 import json
 import os
-from collections.abc import Callable, Sequence
-from datetime import datetime, timezone
+from collections.abc import Sequence
 from pathlib import Path
 from types import TracebackType
 
@@ -14,15 +13,10 @@ from getwork.evaluation import layout as eval_layout
 from getwork.evaluation.humaneval import layout
 
 LABELS = (0, 1, 2)
-TIME_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 
 
 class LockError(RuntimeError):
     pass
-
-
-def _utc_now() -> datetime:
-    return datetime.now(timezone.utc)
 
 
 def _flock_nonblocking(fd: int) -> None:
@@ -125,16 +119,13 @@ class LabelStore:
         queue = content.get("skipped", []) if isinstance(content, dict) else []
         self.skipped = [p for p in queue if p in self._order and p not in self.labels]
 
-    def append(
-        self, pair_id: str, label: int, *, now: Callable[[], datetime] | None = None
-    ) -> None:  # fmt: skip
+    def append(self, pair_id: str, label: int) -> None:
         self._require_writable()
         if pair_id not in self._order:
             raise ValueError(f"unknown pair_id {pair_id!r}")
         if not _is_label(label):
             raise ValueError(f"label {label!r} is not one of {list(LABELS)}")
-        stamp = (now or _utc_now)().strftime(TIME_FORMAT)
-        row = {"pair_id": pair_id, "author": self._author, "label": label, "labeled_at": stamp}
+        row = {"pair_id": pair_id, "author": self._author, "label": label}
         self._write_line(row)
         self._apply_row(row)
         if pair_id in self.skipped:
