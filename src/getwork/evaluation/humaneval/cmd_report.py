@@ -5,17 +5,14 @@ from __future__ import annotations
 import argparse
 from collections.abc import Mapping
 from pathlib import Path
-from statistics import median
 
 from getwork import fileio
 from getwork.evaluation import human
-from getwork.evaluation import layout as eval_layout
 from getwork.evaluation.args import EXIT_OK
-from getwork.evaluation.humaneval import analysis, judgesrc, layout, report_md, store
+from getwork.evaluation.humaneval import analysis, judgesrc, layout, report_md
 
 COMMANDS = ("report",)
 DEFAULT_JUDGES = ",".join(source.name for source in judgesrc.DEFAULT_SOURCES)
-SECONDS_PER_HOUR = 3600
 
 
 def add_parser(sub: argparse._SubParsersAction) -> None:
@@ -32,20 +29,11 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     parser.add_argument("--pilot", action="store_true")
 
 
-def _pace(out_dir: Path, author: str) -> dict[str, object]:
-    latest: dict[str, dict] = {}
-    for row in store.read_rows(eval_layout.human_path(out_dir, author)):
-        latest[row["pair_id"]] = row
-    timed = [row["seconds"] for row in latest.values() if "seconds" in row]
-    return {"n_timed": len(timed), "median_seconds": median(timed) if timed else None}
-
-
-def _authors(out_dir: Path) -> tuple[dict[str, dict[str, int]], dict[str, dict[str, object]]]:
+def _authors(out_dir: Path) -> dict[str, dict[str, int]]:
     names = human.list_authors(out_dir)
     if len(names) != 2:
         raise ValueError(f"exactly two authors are needed, found {names}")
-    labels = {a: human.read_human_labels(out_dir, a) for a in names}
-    return labels, {a: _pace(out_dir, a) for a in names}
+    return {a: human.read_human_labels(out_dir, a) for a in names}
 
 
 def _run_pilot(args: argparse.Namespace) -> int:
@@ -53,10 +41,11 @@ def _run_pilot(args: argparse.Namespace) -> int:
         raise ValueError("--pilot cannot be combined with --half or --allow-partial")
     manifest = layout.read_json_object(args.out_dir / layout.SET_FILE)
     order = [row["pair_id"] for row in layout.read_blind(args.out_dir)]
-    labels, pace = _authors(args.out_dir)
+    labels = _authors(args.out_dir)
     pilot = manifest["pilot"]
-    result = analysis.pilot_summary(order, labels, pace, pilot["pairs"], pilot["queries"])
-    result["total_pairs"] = manifest["n"]
+    result = analysis.pilot_summary(
+        order=order, authors=labels, n_pairs=pilot["pairs"], queries=pilot["queries"]
+    )
     path = args.out_dir / layout.PILOT_REPORT_FILE
     text = report_md.render_pilot_report(result)
     fileio.atomic_write(path, lambda tmp: tmp.write_text(text, encoding="utf-8"))
@@ -67,10 +56,6 @@ def _run_pilot(args: argparse.Namespace) -> int:
 def _print_pilot(result: Mapping, path: Path) -> None:
     block = result["author_vs_author"]
     print(f"pilot pairs: {result['n_pairs']} ({result['queries']} queries)")
-    for author, pace in result["pace"].items():
-        seconds = pace["median_seconds"]
-        hours = "n/a" if seconds is None else f"{seconds * result['total_pairs'] / SECONDS_PER_HOUR:.1f}"
-        print(f"{author}: median {seconds} s per pair, projected {hours} hours for {result['total_pairs']} pairs")
     print(f"author agreement: {block['pct_agree']}, kappa: {block['kappa']}")
     print(f"wrote {path}")
 
@@ -110,7 +95,7 @@ def _check_judge_coverage(
 
 def _run_final(args: argparse.Namespace) -> int:
     out_dir = args.out_dir
-    labels, pace = _authors(out_dir)
+    labels = _authors(out_dir)
     order = [row["pair_id"] for row in layout.read_blind(out_dir)]
     if not args.allow_partial:
         _check_labeled(order, labels)
@@ -120,7 +105,7 @@ def _run_final(args: argparse.Namespace) -> int:
     judges = judgesrc.read_sources(names, key["rubric_hash"], args.root, run_dir)
     _check_judge_coverage(judges, order)
     result = analysis.analyze(
-        analysis.AnalysisInput(order=order, authors=labels, judges=judges, key=key, pace=pace),
+        analysis.AnalysisInput(order=order, authors=labels, judges=judges, key=key),
         half=args.half, draws=args.draws, seed=args.seed,
     )  # fmt: skip
     json_path, md_path = out_dir / layout.AGREEMENT_FILE, out_dir / layout.REPORT_FILE

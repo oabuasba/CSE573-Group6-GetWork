@@ -52,8 +52,7 @@ def _make_input(**overrides: object) -> analysis.AnalysisInput:
         "queries": _build_queries(),
         "pairs": [{"pair_id": p, "position": i, "final_label": final[p]} for i, p in enumerate(PAIRS)],
     }  # fmt: skip
-    pace = {a: {"n_timed": 3, "median_seconds": 40.0} for a in authors}
-    fields = {"order": PAIRS, "authors": authors, "judges": judges, "key": key, "pace": pace}
+    fields = {"order": PAIRS, "authors": authors, "judges": judges, "key": key}
     return analysis.AnalysisInput(**{**fields, **overrides})  # type: ignore[arg-type]
 
 
@@ -115,10 +114,10 @@ def test_partial_run_complete_queries() -> None:
     assert thin["n_complete_queries"] == {R2P: 2, P2R: 1} and thin["metrics"] is None
 
 
-def test_pace_and_powered(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_powered(monkeypatch: pytest.MonkeyPatch) -> None:
     inp = _make_input()
     result = _analyze(inp)
-    assert result["pace"] == inp.pace and result["powered"] is False
+    assert "pace" not in result and result["powered"] is False
     monkeypatch.setattr(layout, "MIN_POWERED", 60)
     assert _analyze(inp)["powered"] is True
 
@@ -161,12 +160,12 @@ def test_judge_coverage_names_model() -> None:
 
 def test_pilot_summary() -> None:
     inp = _make_input()
-    result = analysis.pilot_summary(PAIRS, inp.authors, inp.pace, 20, 2)
-    assert result["n_pairs"] == 20 and result["queries"] == 2 and result["pace"] == inp.pace
+    result = analysis.pilot_summary(order=PAIRS, authors=inp.authors, n_pairs=20, queries=2)
+    assert result["n_pairs"] == 20 and result["queries"] == 2
     first = {p: inp.authors["ana"][p] for p in PAIRS[:20]}
     second = {p: inp.authors["bo"][p] for p in PAIRS[:20]}
     assert result["author_vs_author"] == kstats.compare(first, second, clusters={}, draws=0)
-    assert set(result) == {"n_pairs", "queries", "authors", "author_vs_author", "pace"}
+    assert set(result) == {"n_pairs", "queries", "authors", "author_vs_author"}
     short = {**inp.authors, "bo": {p: v for p, v in inp.authors["bo"].items() if p != "p07"}}
     with pytest.raises(ValueError, match="bo"):
-        analysis.pilot_summary(PAIRS, short, inp.pace, 20, 2)
+        analysis.pilot_summary(order=PAIRS, authors=short, n_pairs=20, queries=2)

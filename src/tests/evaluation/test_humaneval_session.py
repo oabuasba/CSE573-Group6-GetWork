@@ -12,17 +12,9 @@ pytestmark = pytest.mark.usefixtures("offline")
 ORDER = [f"p-{i}" for i in range(1, 7)]
 
 
-class FakeClock:
-    def __init__(self) -> None:
-        self.now = 0.0
-
-    def __call__(self) -> float:
-        return self.now
-
-
-def _open(out: Path, order: list[str] = ORDER, clock: FakeClock | None = None):
+def _open(out: Path, order: list[str] = ORDER):
     label_store = store.LabelStore(out, "ann", ORDER)
-    return label_store, session.Session(order, label_store, clock or FakeClock())
+    return label_store, session.Session(order, label_store)
 
 
 def _rows(out: Path) -> list[str]:
@@ -116,27 +108,12 @@ def test_undo_walks_back_and_forward(tmp_path: Path) -> None:
     st.close()
 
 
-def test_progress_and_eta(tmp_path: Path) -> None:
-    clock = FakeClock()
-    st, s = _open(tmp_path, clock=clock)
-    assert (s.progress().median_seconds, s.progress().eta_seconds) == (None, None)
-    for seconds in (10, 30, 20):
-        clock.now += seconds
+def test_progress_counts(tmp_path: Path) -> None:
+    st, s = _open(tmp_path)
+    assert s.progress() == session.Progress(labeled=0, total=6, skipped=0)
+    for _ in range(3):
         s.label(1)
-    progress = s.progress()
-    assert (progress.labeled, progress.total, progress.skipped) == (3, 6, 0)
-    assert progress.median_seconds == 20 and progress.eta_seconds == 60
-    st.close()
-
-
-def test_seconds_cap(tmp_path: Path) -> None:
-    clock = FakeClock()
-    st, s = _open(tmp_path, clock=clock)
-    clock.now += 2000
-    s.label(1)
-    clock.now -= 100
-    s.label(1)
-    clock.now += 12.4
-    s.label(1)
-    assert st.seconds == {"p-1": 900, "p-2": 0, "p-3": 12}
+    s.skip()
+    assert s.progress() == session.Progress(labeled=3, total=6, skipped=1)
+    assert all("seconds" not in row for row in _rows(tmp_path))
     st.close()

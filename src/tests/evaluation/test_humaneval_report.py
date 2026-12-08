@@ -49,8 +49,8 @@ def _key(judges: dict[str, dict[str, int]]) -> dict:
 
 def _write_labels(out: Path, author: str, labels: dict[str, int]) -> None:
     with store.LabelStore(out, author, PAIRS) as s:
-        for i, (pair, label) in enumerate(labels.items()):
-            s.append(pair, label, 20 + i % 7)
+        for pair, label in labels.items():
+            s.append(pair, label)
 
 
 def _write_judges(root: Path, run_dir: Path, judges: dict, *, missing: dict[str, int]) -> None:
@@ -245,12 +245,12 @@ def test_pilot_report_is_blind_and_read_only(tmp_path: Path, capsys: pytest.Capt
     assert not (setup.out / layout.AGREEMENT_FILE).exists()
     text = (setup.out / layout.PILOT_REPORT_FILE).read_text()
     out = capsys.readouterr().out
-    assert "20" in out and "hours" in out and "kappa" in out
+    assert "20" in out and "kappa" in out
+    assert "median" not in out and "hours" not in out
     for name in (*FINAL_MODELS, "kimi-k3-1-pro"):
         assert name not in text and name not in out
-    assert "median" in text and "projected" in text and "kappa" in text and "agreement" in text
-    # 60 pairs in total, so the projection is median * 60 / 3600
-    assert "hours for 60 pairs" in text
+    assert "kappa" in text and "agreement" in text
+    assert "median" not in text and "projected" not in text and "hours" not in text
 
 
 def test_pilot_report_refusals(tmp_path: Path) -> None:

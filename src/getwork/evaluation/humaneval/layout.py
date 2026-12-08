@@ -27,7 +27,6 @@ DEFAULT_DRAWS = 2000
 METRIC_RESAMPLES = 10000
 MIN_POWERED = 150
 MIN_QUERIES_PER_DIRECTION = 2
-MAX_SECONDS = 900
 HALVES: tuple[str, ...] = ("all", "first", "second")
 SYSTEM_KEYS: tuple[str, ...] = ("B1+", "B2", "Full")
 DEFAULT_SYSTEM_MAP: dict[str, str] = {name: name for name in SYSTEM_KEYS}

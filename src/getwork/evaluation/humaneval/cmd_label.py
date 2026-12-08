@@ -48,11 +48,7 @@ def _slice_length(args: argparse.Namespace, manifest: dict, total: int) -> int:
 def _status_line(author: str, order: Sequence[str], full_order: Sequence[str], out_dir: Path) -> str:
     with store.LabelStore(out_dir, author, full_order, readonly=True) as label_store:
         progress = session.Session(order, label_store).progress()
-    return (
-        f"author {author}: labeled {progress.labeled} of {progress.total}, "
-        f"skipped {progress.skipped}, median {render.format_duration(progress.median_seconds)} "
-        f"per pair, ETA {render.format_duration(progress.eta_seconds)}"
-    )
+    return f"author {author}: labeled {progress.labeled} of {progress.total}, skipped {progress.skipped}"
 
 
 def _load_texts(args: argparse.Namespace, order: Sequence[str], max_chars: int,

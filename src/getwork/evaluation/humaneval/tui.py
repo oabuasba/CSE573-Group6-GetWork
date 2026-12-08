@@ -58,8 +58,7 @@ def _frame(session: SessionLike, texts: Mapping[str, tuple[str, str]], rubric_te
     return render.Frame(
         number=session.number, total=progress.total, resume_text=resume_text,
         posting_text=posting_text, label=session.current_label, labeled=progress.labeled,
-        skipped=progress.skipped, median_seconds=progress.median_seconds,
-        eta_seconds=progress.eta_seconds, show_rubric=show_rubric,
+        skipped=progress.skipped, show_rubric=show_rubric,
         rubric_text=rubric_text, message=message,
     )
 
