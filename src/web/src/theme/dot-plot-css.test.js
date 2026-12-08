@@ -20,6 +20,10 @@ function parseRules(css) {
 const dotRules = parseRules(dotPlotCss);
 const bodyOf = (selector) =>
   dotRules.filter((rule) => rule.selector === selector).map((rule) => rule.body).join(";");
+// Only the skill header label may turn; dots and cells must differ by shape alone.
+const SKILL_LABEL = ".dot-plot-skill span";
+const SHAPE_SELECTOR = /\.dot(?![\w-])|\.dot-(shared|related|missing|cell)(?![\w-])|\btd\b/;
+const TRANSFORM_PROPERTIES = ["transform", "rotate", "translate", "scale"];
 const hasDeclaration = (body, property) => new RegExp(`(^|[;\\s])${property}\\s*:`).test(body);
 
 function tokenValue(name) {
@@ -43,8 +47,28 @@ describe("dot-plot.css", () => {
       expect(body, `rule ${selector}`).not.toBe("");
       for (const pattern of patterns) expect(body, `${selector} ${pattern}`).toMatch(pattern);
     }
-    for (const rule of dotRules) {
-      expect(hasDeclaration(rule.body, "transform"), rule.selector).toBe(false);
+    for (const rule of dotRules.filter((rule) => rule.selector !== SKILL_LABEL)) {
+      for (const property of TRANSFORM_PROPERTIES) {
+        expect(hasDeclaration(rule.body, property), `${property} in ${rule.selector}`).toBe(false);
+      }
+    }
+  });
+
+  test("skill header labels are angled at 45 degrees", () => {
+    const label = bodyOf(SKILL_LABEL);
+    expect(label).toMatch(/(^|[;\s])rotate:\s*-45deg/);
+    expect(label).toMatch(/text-overflow:\s*ellipsis/);
+    expect(label).toMatch(/max-width:\s*var\(--skill-label-max\)/);
+    // The reduced-motion reset forces transform: none on every element; rotate survives it.
+    expect(hasDeclaration(label, "transform"), "label must not rely on transform").toBe(false);
+    const shapeRules = dotRules.filter((rule) => SHAPE_SELECTOR.test(rule.selector));
+    expect(shapeRules.map((rule) => rule.selector)).toEqual(
+      expect.arrayContaining([".dot", ".dot-shared", ".dot-related", ".dot-missing"]),
+    );
+    for (const rule of shapeRules) {
+      for (const property of TRANSFORM_PROPERTIES) {
+        expect(hasDeclaration(rule.body, property), `${property} in ${rule.selector}`).toBe(false);
+      }
     }
   });
 

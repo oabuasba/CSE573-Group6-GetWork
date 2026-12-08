@@ -1,7 +1,11 @@
 /* src/web/src/theme/dot-plot.css: skill dot plot on the Find candidates results (skill-dot-plot spec) */
+/* Longest label drawn in full; longer ones end in an ellipsis (full name stays in the DOM text). */
 .dot-plot-scroll {
+  --skill-label-max: 10rem;
   overflow-x: auto;
   margin: var(--space-2) 0;
+  /* sin(45deg) of the label length: room for the last column's label to run past the table. */
+  padding-right: calc(var(--skill-label-max) * 0.71);
 }
 
 .dot-plot {
@@ -28,14 +32,29 @@
 }
 
 .dot-plot-skill {
+  position: relative;
   vertical-align: bottom;
+  height: calc(var(--skill-label-max) * 0.71 + var(--space-3));
 }
 
+/* rotate/translate rather than transform: the reduced-motion reset sets transform: none on every
+   element, which would lay the labels flat on top of each other. A static angle is not motion. */
 .dot-plot-skill span {
-  display: inline-block;
-  writing-mode: vertical-rl;
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-1);
+  display: block;
+  max-width: var(--skill-label-max);
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
+  line-height: 1.2;
   font-weight: 400;
+  text-align: left;
+  transform-origin: bottom left;
+  /* Half the line box along the rotated "down" axis, so the text's midline starts at the column centre. */
+  translate: 0.42em 0.42em;
+  rotate: -45deg;
 }
 
 .dot-plot tbody tr {
