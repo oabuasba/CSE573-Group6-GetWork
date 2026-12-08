@@ -6,6 +6,7 @@ import GroupedSkills from "../components/GroupedSkills.jsx";
 import MatchCard from "../components/MatchCard.jsx";
 import Notice from "../components/Notice.jsx";
 import QueryForm from "../components/QueryForm.jsx";
+import SkillDotPlot from "../components/SkillDotPlot.jsx";
 import { clearAllConversations } from "../conversationStore.js";
 import { loadResults, saveResults, setReturning } from "../resultsSession.js";
 import { chatHref } from "../routes.js";
@@ -90,26 +91,29 @@ function Results({ response, copy, headingRef, expandedId, onToggle, fetchImpl, 
           <p>Try adding more skills, or choose another ranking method.</p>
         </div>
       ) : (
-        <ol className="result-list">
-          {matches.map((match) => (
-            <li key={match.id}>
-              <MatchCard
-                match={match}
-                system={system}
-                expanded={expandedId === match.id}
-                onToggle={() => onToggle(match.id)}
-              >
-                <GroupedSkills skills={match.document.skills} />
-                <ExplainPanel direction={direction} query={query} matchId={match.id} fetchImpl={fetchImpl} />
-                {chatEnabled && (
-                  <a className="btn btn-secondary" href={chatHref(match.id)} data-chat-link>
-                    Chat about this suggestion
-                  </a>
-                )}
-              </MatchCard>
-            </li>
-          ))}
-        </ol>
+        <>
+          <SkillDotPlot response={response} />
+          <ol className="result-list">
+            {matches.map((match) => (
+              <li key={match.id}>
+                <MatchCard
+                  match={match}
+                  system={system}
+                  expanded={expandedId === match.id}
+                  onToggle={() => onToggle(match.id)}
+                >
+                  <GroupedSkills skills={match.document.skills} />
+                  <ExplainPanel direction={direction} query={query} matchId={match.id} fetchImpl={fetchImpl} />
+                  {chatEnabled && (
+                    <a className="btn btn-secondary" href={chatHref(match.id)} data-chat-link>
+                      Chat about this suggestion
+                    </a>
+                  )}
+                </MatchCard>
+              </li>
+            ))}
+          </ol>
+        </>
       )}
     </section>
   );

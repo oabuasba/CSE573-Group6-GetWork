@@ -8,6 +8,7 @@ import FindPage from "./pages/FindPage.jsx";
 import { saveResults } from "./resultsSession.js";
 import contract from "./fixtures/contract.json";
 import agent from "./fixtures/contract_agent.json";
+import candidates from "./fixtures/candidates_plot.json";
 
 // jsdom cannot compute colors, so contrast is covered by the token test instead (AC-27).
 const AXE_OPTIONS = { rules: { "color-contrast": { enabled: false } } };
@@ -247,4 +248,20 @@ test("no axe violations with candidate results", async () => {
   await screen.findByRole("heading", { name: "Results" });
   expect(screen.getAllByText("Demo name")).toHaveLength(3);
   expect(await axe(container, AXE_OPTIONS)).toHaveNoViolations();
+});
+
+test("no axe violations with the candidates dot plot", async () => {
+  for (const response of [candidates.match, { ...candidates.match, skill_difficulty: null }]) {
+    const user = userEvent.setup();
+    const { container, unmount } = render(
+      <FindPage direction="posting_to_resume" health={health} fetchImpl={fakeFetch(reply(response))} />,
+    );
+    await user.click(screen.getByRole("button", { name: "Fill in a form" }));
+    await user.type(screen.getByLabelText("Skills"), "Vue");
+    await user.click(screen.getByRole("button", { name: "Find candidates" }));
+    await screen.findByRole("heading", { name: "Results" });
+    expect(screen.getByRole("region", { name: "Skill match plot" })).toBeInTheDocument();
+    expect(await axe(container, AXE_OPTIONS)).toHaveNoViolations();
+    unmount();
+  }
 });
