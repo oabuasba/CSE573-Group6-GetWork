@@ -24,8 +24,8 @@ def _lines(out: Path, author: str = "ann") -> list[str]:
 def test_append_and_reopen(tmp_path: Path) -> None:
     fixed = lambda: datetime(2026, 1, 2, 3, 4, 5, tzinfo=timezone.utc)  # noqa: E731
     with store.LabelStore(tmp_path, "ann", ORDER) as s:
-        s.append("p-1", 2, 5, now=fixed)
-        s.append("p-2", 0, 5000)
+        s.append("p-1", 2, now=fixed)
+        s.append("p-2", 0)
         s.append("p-3", 1)
         for bad in (("p-9", 1), ("p-1", 3), ("p-1", True)):
             with pytest.raises(ValueError):
@@ -34,25 +34,45 @@ def test_append_and_reopen(tmp_path: Path) -> None:
     assert len(rows) == 3
     assert rows[0] == {
         "pair_id": "p-1", "author": "ann", "label": 2,
-        "labeled_at": "2026-01-02T03:04:05Z", "seconds": 5,
+        "labeled_at": "2026-01-02T03:04:05Z",
     }  # fmt: skip
     assert all(STAMP.match(r["labeled_at"]) for r in rows)
-    assert rows[1]["seconds"] == layout.MAX_SECONDS == 900 and "seconds" not in rows[2]
+    assert all("seconds" not in r for r in rows)
     with store.LabelStore(tmp_path, "ann", ORDER) as again:
         assert again.labels == {"p-1": 2, "p-2": 0, "p-3": 1}
 
 
 def test_later_row_replaces_and_history(tmp_path: Path) -> None:
     with store.LabelStore(tmp_path, "ann", ORDER) as s:
-        s.append("p-1", 0, 7)
-        s.append("p-2", 1, 8)
-        s.append("p-1", 2, 9)
+        s.append("p-1", 0)
+        s.append("p-2", 1)
+        s.append("p-1", 2)
         assert s.labels == {"p-1": 2, "p-2": 1}
-        assert s.history == ["p-2", "p-1"] and s.seconds == {"p-1": 9, "p-2": 8}
+        assert s.history == ["p-2", "p-1"]
     with store.LabelStore(tmp_path, "ann", ORDER) as again:
         assert again.labels == {"p-1": 2, "p-2": 1}
-        assert again.history == ["p-2", "p-1"] and again.seconds == {"p-1": 9, "p-2": 8}
+        assert again.history == ["p-2", "p-1"]
     assert len(_lines(tmp_path)) == 3
+
+
+def test_legacy_seconds_rows_load(tmp_path: Path) -> None:
+    path = eval_layout.human_path(tmp_path, "ann")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    legacy = [
+        {"pair_id": "p-1", "author": "ann", "label": 2, "labeled_at": "2026-01-02T03:04:05Z", "seconds": 41},
+        {"pair_id": "p-2", "author": "ann", "label": 0, "labeled_at": "2026-01-02T03:05:00Z", "seconds": 900},
+        {"pair_id": "p-1", "author": "ann", "label": 1, "labeled_at": "2026-01-02T03:06:00Z"},
+    ]  # fmt: skip
+    path.write_text("".join(json.dumps(row) + "\n" for row in legacy))
+    blind = [{"pair_id": p, "resume_id": "r", "posting_id": "j"} for p in ORDER]
+    (tmp_path / layout.BLIND_FILE).write_text("".join(json.dumps(row) + "\n" for row in blind))
+    with store.LabelStore(tmp_path, "ann", ORDER) as s:
+        assert s.labels == {"p-1": 1, "p-2": 0} and s.history == ["p-2", "p-1"]
+        s.append("p-3", 2)
+    rows = [json.loads(line) for line in _lines(tmp_path)]
+    assert rows[:3] == legacy
+    assert rows[3]["pair_id"] == "p-3" and "seconds" not in rows[3]
+    assert human.read_human_labels(tmp_path, "ann") == {"p-1": 1, "p-2": 0, "p-3": 2}
 
 
 def test_skipped_sidecar(tmp_path: Path) -> None:

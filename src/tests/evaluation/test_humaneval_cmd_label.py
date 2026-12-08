@@ -83,8 +83,7 @@ def test_status_without_tty(tmp_path: Path, capsys: pytest.CaptureFixture) -> No
     try:
         assert cmd_label.run(_args(out, data, "--status"), isatty=lambda: False) == 0
         line = capsys.readouterr().out.strip()
-        assert line.startswith(f"author ann: labeled 3 of {N_PAIRS}, skipped 0, median ")
-        assert "per pair, ETA" in line
+        assert line == f"author ann: labeled 3 of {N_PAIRS}, skipped 0"
         assert cmd_label.run(_args(out, data, "--status", "--pilot")) == 0
         assert f"labeled 3 of {PILOT}" in capsys.readouterr().out
         assert cmd_label.run(_args(out, data, "--status", "--limit", "5")) == 0

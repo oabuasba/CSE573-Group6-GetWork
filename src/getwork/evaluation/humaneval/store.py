@@ -62,7 +62,6 @@ class LabelStore:
         self.labels: dict[str, int] = {}
         self.history: list[str] = []
         self.skipped: list[str] = []
-        self.seconds: dict[str, int] = {}
         if not readonly:
             self._acquire_lock(layout.lock_path(out_dir, author))
         try:
@@ -118,10 +117,6 @@ class LabelStore:
         if pair_id in self.history:
             self.history.remove(pair_id)
         self.history.append(pair_id)
-        if "seconds" in row:
-            self.seconds[pair_id] = row["seconds"]
-        else:
-            self.seconds.pop(pair_id, None)
 
     def _load_skipped(self) -> None:
         if not self._skip_path.exists():
@@ -131,8 +126,7 @@ class LabelStore:
         self.skipped = [p for p in queue if p in self._order and p not in self.labels]
 
     def append(
-        self, pair_id: str, label: int, seconds: int | None = None, *,
-        now: Callable[[], datetime] | None = None,
+        self, pair_id: str, label: int, *, now: Callable[[], datetime] | None = None
     ) -> None:  # fmt: skip
         self._require_writable()
         if pair_id not in self._order:
@@ -141,8 +135,6 @@ class LabelStore:
             raise ValueError(f"label {label!r} is not one of {list(LABELS)}")
         stamp = (now or _utc_now)().strftime(TIME_FORMAT)
         row = {"pair_id": pair_id, "author": self._author, "label": label, "labeled_at": stamp}
-        if seconds is not None:
-            row["seconds"] = max(0, min(int(seconds), layout.MAX_SECONDS))
         self._write_line(row)
         self._apply_row(row)
         if pair_id in self.skipped:

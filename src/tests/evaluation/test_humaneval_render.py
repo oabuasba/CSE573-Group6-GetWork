@@ -15,7 +15,6 @@ def make_frame(**overrides: object) -> render.Frame:
         "resume_text": "\n".join(f"resume line {i}" for i in range(120)),
         "posting_text": "\n".join(f"posting line {i}" for i in range(120)),
         "label": None, "labeled": 7, "skipped": 2,
-        "median_seconds": 45, "eta_seconds": 18600,
         "show_rubric": False, "rubric_text": "Rubric line one\nRubric line two",
         "message": "",
     }
@@ -58,7 +57,7 @@ def test_frame_fields_are_blind() -> None:
     names = {field.name for field in dataclasses.fields(render.Frame)}
     assert names == {
         "number", "total", "resume_text", "posting_text", "label", "labeled",
-        "skipped", "median_seconds", "eta_seconds", "show_rubric", "rubric_text",
+        "skipped", "show_rubric", "rubric_text",
         "message",
     }
 
@@ -66,7 +65,7 @@ def test_frame_fields_are_blind() -> None:
 def test_header_footer_anchors() -> None:
     frame = make_frame(message="saved 1")
     lines = render.render(frame, 80, 24, 0)
-    assert lines[0] == "Pair 3/400  labeled 7  skipped 2  median 45 s  ETA 5 h 10 min"
+    assert lines[0] == "Pair 3/400  labeled 7  skipped 2"
     assert lines[-1] == render.KEY_LEGEND
     assert lines[-2] == "saved 1"
     labeled = render.render(make_frame(message="saved 1", label=1), 80, 24, 0)
@@ -85,13 +84,6 @@ def test_rubric_overlay() -> None:
     assert "0, 1 or 2" in text and "at most 1" in text and "JSON" in text
     assert "Rubric line two" in text
     assert "resume line" not in text
-
-
-def test_format_duration() -> None:
-    assert render.format_duration(None) == "-"
-    assert render.format_duration(45) == "45 s"
-    assert render.format_duration(720) == "12 min"
-    assert render.format_duration(18600) == "5 h 10 min"
 
 
 FLAT_RESUME = (

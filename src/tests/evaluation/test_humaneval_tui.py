@@ -17,8 +17,6 @@ class FakeProgress:
     labeled: int = 0
     total: int = 2
     skipped: int = 0
-    median_seconds: float | None = None
-    eta_seconds: float | None = None
 
 
 class FakeSession:

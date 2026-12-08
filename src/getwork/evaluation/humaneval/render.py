@@ -49,8 +49,6 @@ class Frame:
     label: int | None
     labeled: int
     skipped: int
-    median_seconds: float | None
-    eta_seconds: float | None
     show_rubric: bool
     rubric_text: str
     message: str
@@ -167,17 +165,6 @@ def text_lines(text: str, width: int) -> list[str]:
     return wrap_lines(reflow(sanitize(text)), width - TEXT_MARGIN)
 
 
-def format_duration(seconds: float | None) -> str:
-    if seconds is None:
-        return "-"
-    if seconds < 120:
-        return f"{round(seconds)} s"
-    minutes = round(seconds / 60)
-    if seconds < 7200:
-        return f"{minutes} min"
-    return f"{minutes // 60} h {minutes % 60} min"
-
-
 def build_body(frame: Frame, width: int) -> tuple[list[str], dict[str, int]]:
     if frame.show_rubric:
         text_width = width - TEXT_MARGIN
@@ -200,11 +187,7 @@ def render(frame: Frame, width: int, height: int, scroll: int) -> list[str]:
     start = min(max(scroll, 0), max(0, len(body) - window))
     visible = body[start:start + window]
     visible += [""] * (window - len(visible))
-    header = (
-        f"Pair {frame.number}/{frame.total}  labeled {frame.labeled}  "
-        f"skipped {frame.skipped}  median {format_duration(frame.median_seconds)}  "
-        f"ETA {format_duration(frame.eta_seconds)}"
-    )
+    header = f"Pair {frame.number}/{frame.total}  labeled {frame.labeled}  skipped {frame.skipped}"
     prefix = f"your label: {frame.label}   " if frame.label is not None else ""
     lines = [header, "-" * width, *visible, prefix + frame.message, KEY_LEGEND]
     return [sanitize(line).replace("\n", " ")[:width] for line in lines]

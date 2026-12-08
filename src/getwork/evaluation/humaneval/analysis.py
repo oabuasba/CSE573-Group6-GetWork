@@ -19,7 +19,6 @@ class AnalysisInput:
     authors: Mapping[str, Mapping[str, int]]
     judges: Mapping[str, Mapping[str, int]]
     key: Mapping[str, object]
-    pace: Mapping[str, Mapping[str, object]]
 
 
 @dataclass(frozen=True)
@@ -194,15 +193,13 @@ def analyze(
             for r in rule_names
         },
         "metrics": metrics,
-        "pace": inp.pace,
     }  # fmt: skip
     result["decision"] = result["fallback"][judgesrc.FINAL_RULE]["decision"]
     return _plain(result)  # type: ignore[return-value]
 
 
 def pilot_summary(
-    order: Sequence[str], authors: Mapping[str, Mapping[str, int]],
-    pace: Mapping[str, Mapping[str, object]], n_pairs: int, queries: int,
+    order: Sequence[str], authors: Mapping[str, Mapping[str, int]], n_pairs: int, queries: int,
 ) -> dict:  # fmt: skip
     names = sorted(authors)
     if len(names) != 2:
@@ -216,5 +213,5 @@ def pilot_summary(
     block = kstats.compare(maps[0], maps[1], clusters={p: 0 for p in pilot}, draws=0)
     return _plain(
         {"n_pairs": n_pairs, "queries": queries, "authors": names,
-         "author_vs_author": block, "pace": pace}
+         "author_vs_author": block}
     )  # type: ignore[return-value]  # fmt: skip

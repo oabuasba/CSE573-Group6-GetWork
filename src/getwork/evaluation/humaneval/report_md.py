@@ -12,7 +12,6 @@ SHOWN_METRICS = ("nDCG@10", "P@10", "MRR")
 SYSTEM_NOTE = "B1+, B2 = B2 record, Full = Full summary (the final systems of one regenerated tree)"
 RULE_LABELS = {"gemma+granite": "gemma + granite", "gemma+kimi": "gemma + kimi",
                "gemma+llama": "gemma + llama"}  # fmt: skip
-SECONDS_PER_HOUR = 3600
 
 
 def _num(value: float | None) -> str:
@@ -63,8 +62,6 @@ def _decision(result: Mapping) -> list[str]:
 def _setup(result: Mapping) -> list[str]:
     authors = result["authors"]
     complete = result["n_complete_queries"]
-    pace = result["pace"]
-    seconds = ", ".join(f"{a} {_num(pace[a]['median_seconds'])}" for a in authors)
     mapping = ", ".join(f"{k} = {v}" for k, v in result["systems"].items())
     return [
         "## Setup", "",
@@ -75,8 +72,7 @@ def _setup(result: Mapping) -> list[str]:
         f"- queries: {result['n_queries']}; complete queries: "
         + ", ".join(f"{d} {complete[d]}" for d in DIRECTIONS),
         f"- final systems: {SYSTEM_NOTE}",
-        f"- mapping used (CC-6 id = name in topk.json): {mapping}",
-        f"- median seconds per pair: {seconds}", "",
+        f"- mapping used (CC-6 id = name in topk.json): {mapping}", "",
     ]  # fmt: skip
 
 
@@ -184,19 +180,10 @@ def render_report(result: Mapping[str, object]) -> str:
 def render_pilot_report(result: Mapping[str, object]) -> str:
     authors = result["authors"]  # type: ignore[index]
     block = result["author_vs_author"]  # type: ignore[index]
-    pace = result["pace"]  # type: ignore[index]
-    total = result["total_pairs"]  # type: ignore[index]
     lines = [
         "# Human evaluation pilot", "", "## Pilot", "",
         f"- pairs in the slice: {result['n_pairs']}, queries: {result['queries']}",  # type: ignore[index]
     ]  # fmt: skip
-    for author in authors:
-        median = pace[author]["median_seconds"]
-        hours = None if median is None else median * total / SECONDS_PER_HOUR
-        lines.append(
-            f"- {author}: median {_num(median)} s per pair over {pace[author]['n_timed']} timed pairs; "
-            f"projected {NA if hours is None else f'{hours:.1f}'} hours for {total} pairs"
-        )
     first, second = authors
     lines += [
         f"- {first} vs {second}: agreement {_pct(block['pct_agree'])}, kappa {_num(block['kappa'])}, n {block['n']}",
