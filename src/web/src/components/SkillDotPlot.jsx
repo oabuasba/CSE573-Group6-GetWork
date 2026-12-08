@@ -58,7 +58,7 @@ function PlotHead({ columns, groups }) {
             className={"dot-plot-skill" + groupStartClass(column.groupStart)}
             data-level={column.level}
           >
-            <span>{column.skill}</span>
+            <span title={column.skill}>{column.skill}</span>
           </th>
         ))}
       </tr>

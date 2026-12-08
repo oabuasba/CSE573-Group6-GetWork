@@ -121,3 +121,19 @@ test("notes when ratings are missing", () => {
   const skills = [...container.querySelectorAll("th.dot-plot-skill")].map((th) => th.textContent);
   expect(skills).toEqual(fixture.query.skills.map((item) => item.skill));
 });
+
+test("angled skill headers stay text column headers in order", () => {
+  const { container } = render(<SkillDotPlot response={fixture} />);
+  const skillHeaders = [...container.querySelectorAll("thead tr:nth-child(2) th")];
+  expect(skillHeaders.map((th) => th.textContent)).toEqual(SKILLS);
+  skillHeaders.forEach((th, index) => {
+    expect(th).toHaveAttribute("scope", "col");
+    expect(th).toHaveClass("dot-plot-skill");
+    expect(th).toHaveAttribute("data-level");
+    const label = th.querySelector("span");
+    expect(label).toHaveTextContent(SKILLS[index]);
+    expect(label).toHaveAttribute("title", SKILLS[index]);
+  });
+  const columnHeaders = screen.getAllByRole("columnheader").map((th) => th.textContent);
+  expect(columnHeaders.slice(-SKILLS.length)).toEqual(SKILLS);
+});
