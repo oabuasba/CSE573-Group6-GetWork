@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from getwork.difficulty.index import DifficultyIndex
 from getwork.llm import client as llm_client
 from getwork.webapp import engine as engine_mod
 from getwork.webapp import explain, models, pseudonym
@@ -84,8 +85,26 @@ def _install_error_handlers(app: FastAPI, secrets: Sequence[str]) -> None:
         return _error_response(models.ERROR_CODES["internal"], "internal", INTERNAL_MESSAGE)
 
 
+def _skill_difficulty(
+    index: DifficultyIndex | None, direction: models.Direction, query: models.DocumentView
+) -> models.SkillDifficulty | None:
+    """Ratings of the query posting's skills; only candidate searches carry them (ADR-43)."""
+    if index is None or direction != "posting_to_resume":
+        return None
+    return models.SkillDifficulty(
+        version=index.data.version,
+        prompt_version=index.data.prompt_version,
+        model=index.data.model,
+        ratings=index.for_skills(s.skill for s in query.skills),
+    )
+
+
 def _install_api_routes(
-    app: FastAPI, engine: engine_mod.Engine, explainer: explain.Explainer, chat: models.ChatInfo
+    app: FastAPI,
+    engine: engine_mod.Engine,
+    explainer: explain.Explainer,
+    chat: models.ChatInfo,
+    difficulty: DifficultyIndex | None,
 ) -> None:
     @app.get("/api/health", response_model=models.HealthResponse)
     def health() -> models.HealthResponse:
@@ -124,6 +143,7 @@ def _install_api_routes(
             matches=matches,
             notes=result.notes,
             provenance=result.provenance,
+            skill_difficulty=_skill_difficulty(difficulty, request.direction, result.query),
         )
 
     @app.post("/api/explain", response_model=models.Explanation)
@@ -167,10 +187,11 @@ def create_app(
     static_dir: Path | None = None,
     secrets: Sequence[str] = (),
     chat: models.ChatInfo | None = None,
+    difficulty: DifficultyIndex | None = None,
 ) -> FastAPI:
     """chat is reported in health only; the chat routes are registered separately. No CORS middleware is installed. static_dir None: GET / is the "Frontend not built" page."""
     app = FastAPI(title="GetWork")
     _install_error_handlers(app, secrets)
-    _install_api_routes(app, engine, explainer, chat or models.ChatInfo())
+    _install_api_routes(app, engine, explainer, chat or models.ChatInfo(), difficulty)
     _install_static(app, static_dir)
     return app
