@@ -20,8 +20,10 @@ function parseRules(css) {
 const dotRules = parseRules(dotPlotCss);
 const bodyOf = (selector) =>
   dotRules.filter((rule) => rule.selector === selector).map((rule) => rule.body).join(";");
-// Only the skill header label may turn; dots and cells must differ by shape alone.
+// Only the skill header label and the slanted header divider may turn; dots and cells must differ by shape alone.
 const SKILL_LABEL = ".dot-plot-skill span";
+const SLANTED_DIVIDER = ".dot-plot-skill.group-start::before";
+const TURNING_SELECTORS = [SKILL_LABEL, SLANTED_DIVIDER];
 const SHAPE_SELECTOR = /\.dot(?![\w-])|\.dot-(shared|related|missing|cell)(?![\w-])|\btd\b/;
 const TRANSFORM_PROPERTIES = ["transform", "rotate", "translate", "scale"];
 const hasDeclaration = (body, property) => new RegExp(`(^|[;\\s])${property}\\s*:`).test(body);
@@ -47,7 +49,7 @@ describe("dot-plot.css", () => {
       expect(body, `rule ${selector}`).not.toBe("");
       for (const pattern of patterns) expect(body, `${selector} ${pattern}`).toMatch(pattern);
     }
-    for (const rule of dotRules.filter((rule) => rule.selector !== SKILL_LABEL)) {
+    for (const rule of dotRules.filter((rule) => !TURNING_SELECTORS.includes(rule.selector))) {
       for (const property of TRANSFORM_PROPERTIES) {
         expect(hasDeclaration(rule.body, property), `${property} in ${rule.selector}`).toBe(false);
       }
@@ -56,7 +58,8 @@ describe("dot-plot.css", () => {
 
   test("skill header labels are angled at 45 degrees", () => {
     const label = bodyOf(SKILL_LABEL);
-    expect(label).toMatch(/(^|[;\s])rotate:\s*-45deg/);
+    expect(bodyOf(".dot-plot-scroll")).toMatch(/--skill-label-angle:\s*-45deg/);
+    expect(label).toMatch(/(^|[;\s])rotate:\s*var\(--skill-label-angle\)/);
     expect(label).toMatch(/text-overflow:\s*ellipsis/);
     expect(label).toMatch(/max-width:\s*var\(--skill-label-max\)/);
     // The reduced-motion reset forces transform: none on every element; rotate survives it.
@@ -70,6 +73,25 @@ describe("dot-plot.css", () => {
         expect(hasDeclaration(rule.body, property), `${property} in ${rule.selector}`).toBe(false);
       }
     }
+  });
+
+  test("group dividers slant with the labels in the header and stand upright above them", () => {
+    const slant = bodyOf(SLANTED_DIVIDER);
+    expect(slant, `rule ${SLANTED_DIVIDER}`).not.toBe("");
+    expect(slant).toMatch(/content:\s*""/);
+    expect(slant).toMatch(/(^|[;\s])rotate:\s*var\(--skill-label-angle\)/);
+    expect(slant).toMatch(/background:\s*var\(--border-strong\)/);
+    // Same reduced-motion reason as the labels: transform would be reset to none.
+    expect(hasDeclaration(slant, "transform"), "divider must not rely on transform").toBe(false);
+    expect(bodyOf(".dot-plot-scroll")).toMatch(/--skill-row-height:\s*calc\(var\(--skill-label-max\)/);
+    // At 45 degrees the slant's horizontal run equals the label row height, so the upright part
+    // and the group names shift right by that same variable.
+    expect(bodyOf(".dot-plot-skill")).toMatch(/(^|[;\s])height:\s*var\(--skill-row-height\)/);
+    expect(bodyOf(".dot-plot-group span")).toMatch(/(^|[;\s])left:\s*var\(--skill-row-height\)/);
+    expect(bodyOf(".dot-plot-group::before")).toMatch(/(^|[;\s])left:\s*calc\(var\(--skill-row-height\)/);
+    // Body cells keep their straight border; header cells draw none of their own.
+    expect(bodyOf(".dot-plot tbody .group-start")).toMatch(/border-left:[^;]*var\(--border-strong\)/);
+    expect(dotRules.filter((rule) => rule.selector === ".dot-plot .group-start")).toEqual([]);
   });
 
   test("dot tokens are paired for contrast", () => {

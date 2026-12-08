@@ -45,8 +45,14 @@ function PlotHead({ columns, groups }) {
         <th scope="col" rowSpan={2}>Candidate</th>
         <th scope="col" rowSpan={2}>Skills matched</th>
         {groups.map((group) => (
-          <th key={group.level} scope="colgroup" colSpan={group.count} className="group-start" data-level={group.level}>
-            {group.label}
+          <th
+            key={group.level}
+            scope="colgroup"
+            colSpan={group.count}
+            className="dot-plot-group group-start"
+            data-level={group.level}
+          >
+            <span>{group.label}</span>
           </th>
         ))}
       </tr>
