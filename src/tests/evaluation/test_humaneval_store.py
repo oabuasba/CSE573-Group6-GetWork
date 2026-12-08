@@ -1,8 +1,6 @@
 from __future__ import annotations
 
 import json
-import re
-from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -13,7 +11,6 @@ from getwork.evaluation.humaneval import layout, store
 pytestmark = pytest.mark.usefixtures("offline")
 
 ORDER = ["p-1", "p-2", "p-3", "p-4"]
-STAMP = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
 
 
 def _lines(out: Path, author: str = "ann") -> list[str]:
@@ -22,9 +19,8 @@ def _lines(out: Path, author: str = "ann") -> list[str]:
 
 
 def test_append_and_reopen(tmp_path: Path) -> None:
-    fixed = lambda: datetime(2026, 1, 2, 3, 4, 5, tzinfo=timezone.utc)  # noqa: E731
     with store.LabelStore(tmp_path, "ann", ORDER) as s:
-        s.append("p-1", 2, now=fixed)
+        s.append("p-1", 2)
         s.append("p-2", 0)
         s.append("p-3", 1)
         for bad in (("p-9", 1), ("p-1", 3), ("p-1", True)):
@@ -32,12 +28,8 @@ def test_append_and_reopen(tmp_path: Path) -> None:
                 s.append(*bad)
     rows = [json.loads(line) for line in _lines(tmp_path)]
     assert len(rows) == 3
-    assert rows[0] == {
-        "pair_id": "p-1", "author": "ann", "label": 2,
-        "labeled_at": "2026-01-02T03:04:05Z",
-    }  # fmt: skip
-    assert all(STAMP.match(r["labeled_at"]) for r in rows)
-    assert all("seconds" not in r for r in rows)
+    assert rows[0] == {"pair_id": "p-1", "author": "ann", "label": 2}
+    assert all(set(r) == {"pair_id", "author", "label"} for r in rows)
     with store.LabelStore(tmp_path, "ann", ORDER) as again:
         assert again.labels == {"p-1": 2, "p-2": 0, "p-3": 1}
 
@@ -55,7 +47,7 @@ def test_later_row_replaces_and_history(tmp_path: Path) -> None:
     assert len(_lines(tmp_path)) == 3
 
 
-def test_legacy_seconds_rows_load(tmp_path: Path) -> None:
+def test_legacy_time_rows_load(tmp_path: Path) -> None:
     path = eval_layout.human_path(tmp_path, "ann")
     path.parent.mkdir(parents=True, exist_ok=True)
     legacy = [
@@ -66,12 +58,20 @@ def test_legacy_seconds_rows_load(tmp_path: Path) -> None:
     path.write_text("".join(json.dumps(row) + "\n" for row in legacy))
     blind = [{"pair_id": p, "resume_id": "r", "posting_id": "j"} for p in ORDER]
     (tmp_path / layout.BLIND_FILE).write_text("".join(json.dumps(row) + "\n" for row in blind))
+    with store.LabelStore(tmp_path, "ann", ORDER, readonly=True) as ro:
+        legacy_state = (ro.labels, ro.history, ro.skipped)
+    stripped = [{k: v for k, v in row.items() if k not in ("labeled_at", "seconds")} for row in legacy]
+    plain = tmp_path / "plain"
+    eval_layout.human_path(plain, "ann").parent.mkdir(parents=True)
+    eval_layout.human_path(plain, "ann").write_text("".join(json.dumps(row) + "\n" for row in stripped))
+    with store.LabelStore(plain, "ann", ORDER, readonly=True) as ro:
+        assert (ro.labels, ro.history, ro.skipped) == legacy_state
     with store.LabelStore(tmp_path, "ann", ORDER) as s:
         assert s.labels == {"p-1": 1, "p-2": 0} and s.history == ["p-2", "p-1"]
         s.append("p-3", 2)
     rows = [json.loads(line) for line in _lines(tmp_path)]
     assert rows[:3] == legacy
-    assert rows[3]["pair_id"] == "p-3" and "seconds" not in rows[3]
+    assert rows[3] == {"pair_id": "p-3", "author": "ann", "label": 2}
     assert human.read_human_labels(tmp_path, "ann") == {"p-1": 1, "p-2": 0, "p-3": 2}
 
 
@@ -106,7 +106,7 @@ def test_torn_tail_is_dropped(tmp_path: Path) -> None:
 
 
 def test_invalid_rows_raise(tmp_path: Path) -> None:
-    good = {"pair_id": "p-1", "author": "ann", "label": 1, "labeled_at": "x"}
+    good = {"pair_id": "p-1", "author": "ann", "label": 1}
     variants = {
         "bad json": "{nope",
         "other author": json.dumps({**good, "author": "bob"}),

@@ -18,7 +18,6 @@ from getwork.evaluation.humaneval import judgesrc, layout, selection
 
 COMMANDS = ("select",)
 JUDGE_SLOT = "judge-a"
-MINUTES_PER_PAIR = (1, 2, 3)
 FINAL_RUN_HINT = "run final-run first (final_run.sh check)"
 JUDGE_SCRIPT = "scripts/bash/human_eval/judge_human_pairs.sh"
 
@@ -165,13 +164,11 @@ def _plan(args: argparse.Namespace, rubric: judges.Rubric) -> Plan:
 
 def _summary_lines(args: argparse.Namespace, plan: Plan) -> list[str]:
     per_direction = {d: sum(q.direction == d for q in plan.chosen) for d in pairs.DIRECTIONS}
-    hours = ", ".join(f"{len(plan.order) * m / 60:.1f} h at {m} min" for m in MINUTES_PER_PAIR)
     return [
         "queries per direction: " + ", ".join(f"{d} {n}" for d, n in sorted(per_direction.items())),
         f"pairs: {len(plan.order)}",
         f"pilot: {args.pilot_queries} queries, {plan.pilot_pairs} pairs",
         f"cut pairs (text over {args.max_chars} characters): {plan.n_cut_pairs}",
-        f"hours per author: {hours}",
         "new judge calls per judge: "
         + ", ".join(f"{name} {count}" for name, count in plan.new_calls.items()),
     ]
