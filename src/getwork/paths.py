@@ -57,3 +57,7 @@ def documents_dir(root: Path, source: str) -> Path:
 
 def retrieval_dir(root: Path) -> Path:
     return root / "retrieval"
+
+
+def difficulty_dir(root: Path) -> Path:
+    return root / "difficulty"
