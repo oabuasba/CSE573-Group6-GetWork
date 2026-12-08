@@ -1,0 +1,218 @@
+{
+  "match": {
+    "direction": "posting_to_resume",
+    "system": "Full",
+    "query_kind": "corpus",
+    "k": 10,
+    "k_effective": 4,
+    "query": {
+      "id": "j-900",
+      "side": "posting",
+      "title": "Front-end Engineer",
+      "level": "Mid-Senior level",
+      "level_source": "listed",
+      "years_experience": null,
+      "skills": [
+        {"skill": "JavaScript", "cluster": "Web Development", "via": "taxonomy"},
+        {"skill": "React", "cluster": "Web Development", "via": "taxonomy"},
+        {"skill": "CSS", "cluster": "Web Development", "via": "taxonomy"},
+        {"skill": "TypeScript", "cluster": "Web Development", "via": "taxonomy"},
+        {"skill": "Git", "cluster": "Build and Test Automation", "via": "taxonomy"},
+        {"skill": "Jest", "cluster": "Build and Test Automation", "via": "taxonomy"},
+        {"skill": "Docker", "cluster": "DevOps and CI/CD", "via": "taxonomy"},
+        {"skill": "Kubernetes", "cluster": "DevOps and CI/CD", "via": "taxonomy"},
+        {"skill": "Storybook", "cluster": "Other", "via": "default"}
+      ],
+      "incomplete_reason": null
+    },
+    "matches": [
+      {
+        "rank": 1,
+        "id": "r-101",
+        "score": 0.842,
+        "document": {
+          "id": "r-101",
+          "side": "resume",
+          "title": "Front-end Developer",
+          "level": "Mid-Senior level",
+          "level_source": "years",
+          "years_experience": 6.0,
+          "skills": [
+            {"skill": "JavaScript", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "React", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "CSS", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "Vue", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "Git", "cluster": "Build and Test Automation", "via": "taxonomy"},
+            {"skill": "Mocha", "cluster": "Build and Test Automation", "via": "taxonomy"},
+            {"skill": "Python", "cluster": "Core Development Stack", "via": "taxonomy"}
+          ],
+          "incomplete_reason": null
+        },
+        "evidence": {
+          "shared": [
+            {"skill": "JavaScript", "cluster": "Web Development"},
+            {"skill": "React", "cluster": "Web Development"},
+            {"skill": "CSS", "cluster": "Web Development"},
+            {"skill": "Git", "cluster": "Build and Test Automation"}
+          ],
+          "related": [
+            {"cluster": "Web Development", "resume_skills": ["Vue"], "posting_skills": ["TypeScript"]},
+            {"cluster": "Build and Test Automation", "resume_skills": ["Mocha"], "posting_skills": ["Jest"]}
+          ],
+          "gaps": [
+            {"skill": "Docker", "cluster": "DevOps and CI/CD"},
+            {"skill": "Kubernetes", "cluster": "DevOps and CI/CD"},
+            {"skill": "Storybook", "cluster": "Other"}
+          ],
+          "level": {"resume": "Mid-Senior level", "posting": "Mid-Senior level", "relation": "same"},
+          "title_overlap": ["end", "front"]
+        },
+        "display_name": "Priya Nair"
+      },
+      {
+        "rank": 2,
+        "id": "r-102",
+        "score": 0.815,
+        "document": {
+          "id": "r-102",
+          "side": "resume",
+          "title": "Full Stack Engineer",
+          "level": "Associate",
+          "level_source": "years",
+          "years_experience": 3.0,
+          "skills": [
+            {"skill": "JavaScript", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "TypeScript", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "Angular", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "Jest", "cluster": "Build and Test Automation", "via": "taxonomy"},
+            {"skill": "Docker", "cluster": "DevOps and CI/CD", "via": "taxonomy"},
+            {"skill": "Jenkins", "cluster": "DevOps and CI/CD", "via": "taxonomy"}
+          ],
+          "incomplete_reason": null
+        },
+        "evidence": {
+          "shared": [
+            {"skill": "JavaScript", "cluster": "Web Development"},
+            {"skill": "TypeScript", "cluster": "Web Development"},
+            {"skill": "Jest", "cluster": "Build and Test Automation"},
+            {"skill": "Docker", "cluster": "DevOps and CI/CD"}
+          ],
+          "related": [
+            {"cluster": "Web Development", "resume_skills": ["Angular"], "posting_skills": ["React", "CSS"]},
+            {"cluster": "DevOps and CI/CD", "resume_skills": ["Jenkins"], "posting_skills": ["Kubernetes"]}
+          ],
+          "gaps": [
+            {"skill": "Git", "cluster": "Build and Test Automation"},
+            {"skill": "Storybook", "cluster": "Other"}
+          ],
+          "level": {"resume": "Associate", "posting": "Mid-Senior level", "relation": "adjacent"},
+          "title_overlap": ["engineer"]
+        },
+        "display_name": "Marcus Webb"
+      },
+      {
+        "rank": 3,
+        "id": "r-103",
+        "score": 0.798,
+        "document": {
+          "id": "r-103",
+          "side": "resume",
+          "title": "Junior Front-end Developer",
+          "level": "Entry level",
+          "level_source": "years",
+          "years_experience": 1.0,
+          "skills": [
+            {"skill": "JavaScript", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "React", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "CSS", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "TypeScript", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "Git", "cluster": "Build and Test Automation", "via": "taxonomy"},
+            {"skill": "Jest", "cluster": "Build and Test Automation", "via": "taxonomy"},
+            {"skill": "Docker", "cluster": "DevOps and CI/CD", "via": "taxonomy"},
+            {"skill": "Helm", "cluster": "DevOps and CI/CD", "via": "taxonomy"}
+          ],
+          "incomplete_reason": null
+        },
+        "evidence": {
+          "shared": [
+            {"skill": "JavaScript", "cluster": "Web Development"},
+            {"skill": "React", "cluster": "Web Development"},
+            {"skill": "CSS", "cluster": "Web Development"},
+            {"skill": "TypeScript", "cluster": "Web Development"},
+            {"skill": "Git", "cluster": "Build and Test Automation"},
+            {"skill": "Jest", "cluster": "Build and Test Automation"},
+            {"skill": "Docker", "cluster": "DevOps and CI/CD"}
+          ],
+          "related": [{"cluster": "DevOps and CI/CD", "resume_skills": ["Helm"], "posting_skills": ["Kubernetes"]}],
+          "gaps": [{"skill": "Storybook", "cluster": "Other"}],
+          "level": {"resume": "Entry level", "posting": "Mid-Senior level", "relation": "different"},
+          "title_overlap": ["end", "front"]
+        },
+        "display_name": "Elena Rossi"
+      },
+      {
+        "rank": 4,
+        "id": "r-104",
+        "score": 0.771,
+        "document": {
+          "id": "r-104",
+          "side": "resume",
+          "title": "Web Designer",
+          "level": "Associate",
+          "level_source": "years",
+          "years_experience": 4.0,
+          "skills": [
+            {"skill": "HTML", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "jQuery", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "SQL", "cluster": "Database Management", "via": "taxonomy"}
+          ],
+          "incomplete_reason": null
+        },
+        "evidence": {
+          "shared": [],
+          "related": [
+            {
+              "cluster": "Web Development",
+              "resume_skills": ["HTML", "jQuery"],
+              "posting_skills": ["JavaScript", "React", "CSS", "TypeScript"]
+            }
+          ],
+          "gaps": [
+            {"skill": "Git", "cluster": "Build and Test Automation"},
+            {"skill": "Jest", "cluster": "Build and Test Automation"},
+            {"skill": "Docker", "cluster": "DevOps and CI/CD"},
+            {"skill": "Kubernetes", "cluster": "DevOps and CI/CD"},
+            {"skill": "Storybook", "cluster": "Other"}
+          ],
+          "level": {"resume": "Associate", "posting": "Mid-Senior level", "relation": "adjacent"},
+          "title_overlap": []
+        },
+        "display_name": "Tomas Novak"
+      }
+    ],
+    "notes": [],
+    "provenance": {
+      "alias_table_version": "sha256:000000000001",
+      "taxonomy_version": "sha256:000000000002",
+      "serialization_version": "ser_v1+summary",
+      "relabel_mode": "lookup_only",
+      "embedding": null,
+      "demo": false
+    },
+    "skill_difficulty": {
+      "version": "sha256:fixture00001",
+      "prompt_version": "difficulty_v1",
+      "model": "fixture-model",
+      "ratings": {
+        "JavaScript": "medium",
+        "React": "medium",
+        "CSS": "easy",
+        "TypeScript": "medium",
+        "Git": "easy",
+        "Jest": "easy",
+        "Docker": "medium",
+        "Kubernetes": "hard"
+      }
+    }
+  }
+}

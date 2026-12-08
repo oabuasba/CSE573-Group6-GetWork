@@ -35,6 +35,9 @@ export const NON_TEXT_PAIRS = [
   ["--focus-ring-on-dark", "--hero-bg", NON_TEXT],
   ["--btn-cta-bg", "--hero-bg", NON_TEXT],
   ["--btn-secondary-bg", "--hero-bg", NON_TEXT],
+  ["--dot-shared", "--surface", NON_TEXT],
+  ["--dot-related-border", "--surface", NON_TEXT],
+  ["--dot-missing", "--surface", NON_TEXT],
 ];
 
 // Combinations the brand guide forbids, as [foreground, background] color tokens.
