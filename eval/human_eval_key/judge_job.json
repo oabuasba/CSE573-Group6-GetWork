@@ -1,0 +1,40 @@
+{
+  "max_chars": 20000,
+  "models": [
+    {
+      "dir": "judge_run/gemma",
+      "family": "google",
+      "model": "gemma4-31b-it",
+      "name": "gemma"
+    },
+    {
+      "dir": "judge_run/llama",
+      "family": "meta",
+      "model": "llama4-maverick-17b",
+      "name": "llama"
+    },
+    {
+      "dir": "judge_run/granite",
+      "family": "ibm",
+      "model": "granite41-30b",
+      "name": "granite"
+    },
+    {
+      "dir": "judge_run/kimi",
+      "family": "moonshot",
+      "model": "kimi-k3-1-pro",
+      "name": "kimi"
+    },
+    {
+      "dir": "judge_run/mimo",
+      "family": "xiaomi",
+      "model": "mimo-v2-6-pro",
+      "name": "mimo"
+    }
+  ],
+  "n_pairs": 400,
+  "rubric_hash": "sha256:87ecca1b14a7",
+  "rubric_version": "judge_v1",
+  "schema": 1,
+  "slot": "judge-a"
+}

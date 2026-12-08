@@ -1,0 +1,64 @@
+{
+  "fresh_draw": {
+    "pool_equal": true,
+    "stages": {
+      "dev": {
+        "postings": {
+          "of": 10,
+          "same": 10
+        },
+        "resumes": {
+          "of": 10,
+          "same": 2
+        }
+      },
+      "human": {
+        "postings": {
+          "of": 10,
+          "same": 10
+        },
+        "resumes": {
+          "of": 10,
+          "same": 2
+        }
+      },
+      "test": {
+        "postings": {
+          "of": 30,
+          "same": 30
+        },
+        "resumes": {
+          "of": 30,
+          "same": 4
+        }
+      }
+    }
+  },
+  "judges": [
+    "gemma4-31b-it",
+    "granite41-30b"
+  ],
+  "queries_from": "eval/preliminary_results",
+  "rubric_hash": "sha256:87ecca1b14a7",
+  "rubric_version": "judge_v1",
+  "schema": 1,
+  "seed": 0,
+  "systems": {
+    "B1+": "B1+",
+    "B2": "B2 (record order)",
+    "Full": "Full (summary format)"
+  },
+  "tree": "artifacts_final",
+  "tree_stamps": {
+    "alias_table_version": "sha256:7be7479cb183",
+    "b2_order": "record",
+    "level_bands": [
+      2.0,
+      5.0
+    ],
+    "n_postings": 8416,
+    "n_resumes": 28779,
+    "serialization_version": "ser_v1+summary",
+    "taxonomy_version": "sha256:5b2b257c1e66"
+  }
+}
