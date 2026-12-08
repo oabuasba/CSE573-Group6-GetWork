@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { expect, test } from "vitest";
 import { mockResponse } from "../dev-mock.js";
+import candidates from "./fixtures/candidates_plot.json";
 import contract from "./fixtures/contract.json";
 
 test("serves fixture sections", () => {
@@ -17,4 +18,12 @@ test("unknown path gives a 404 error envelope", () => {
   expect(Object.keys(body)).toEqual(Object.keys(contract.error));
   expect(Object.keys(body.error)).toEqual(Object.keys(contract.error.error));
   expect(body.error.code).toBe("not_found");
+});
+
+test("serves the candidates plot fixture for candidate searches", () => {
+  const candidateSearch = mockResponse("POST", "/api/match", { direction: "posting_to_resume" });
+  expect(candidateSearch).toEqual({ status: 200, body: candidates.match });
+  const jobSearch = mockResponse("POST", "/api/match", { direction: "resume_to_posting" });
+  expect(jobSearch).toEqual({ status: 200, body: contract.match });
+  expect(mockResponse("POST", "/api/match", undefined)).toEqual({ status: 200, body: contract.match });
 });

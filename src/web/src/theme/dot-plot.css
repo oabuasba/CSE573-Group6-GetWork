@@ -1,0 +1,92 @@
+/* src/web/src/theme/dot-plot.css: skill dot plot on the Find candidates results (skill-dot-plot spec) */
+.dot-plot-scroll {
+  overflow-x: auto;
+  margin: var(--space-2) 0;
+}
+
+.dot-plot {
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+.dot-plot th,
+.dot-plot td {
+  padding: var(--space-1);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.dot-plot tbody th {
+  text-align: left;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.dot-plot-count {
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.dot-plot-skill {
+  vertical-align: bottom;
+}
+
+.dot-plot-skill span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.dot-plot tbody tr {
+  border-top: 1px solid var(--border);
+}
+
+.dot-plot .group-start {
+  border-left: 2px solid var(--border-strong);
+}
+
+.dot {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  vertical-align: middle;
+}
+
+.dot-shared {
+  background: var(--dot-shared);
+  border-color: var(--dot-shared);
+}
+
+.dot-related {
+  background: linear-gradient(90deg, var(--dot-related-fill) 50%, var(--surface) 50%);
+  border-color: var(--dot-related-border);
+}
+
+.dot-missing {
+  background: var(--surface);
+  border: 2px dashed var(--dot-missing);
+}
+
+.dot-legend {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-1) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.dot-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.dot-plot-note {
+  color: var(--text-secondary);
+  font-size: var(--text-small);
+}

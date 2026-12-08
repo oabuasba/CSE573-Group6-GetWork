@@ -60,6 +60,10 @@
   --chip-gap-fg: var(--color-gray-1);
   --chip-other-bg: var(--color-gray-6);
   --chip-other-fg: var(--color-gray-2);
+  --dot-shared: var(--color-maroon);
+  --dot-related-fill: var(--color-gold);
+  --dot-related-border: var(--color-maroon);
+  --dot-missing: var(--color-gray-3);
   --alert-info-rule: var(--color-blue);
   --alert-success-rule: var(--color-green);
   --alert-warning-rule: var(--color-orange);
