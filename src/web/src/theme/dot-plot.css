@@ -1,11 +1,15 @@
 /* src/web/src/theme/dot-plot.css: skill dot plot on the Find candidates results (skill-dot-plot spec) */
 /* Longest label drawn in full; longer ones end in an ellipsis (full name stays in the DOM text). */
+/* The 0.71 (sin 45deg) and 1.415 (1 / sin 45deg) factors below assume --skill-label-angle is -45deg. */
 .dot-plot-scroll {
   --skill-label-max: 10rem;
+  --skill-label-angle: -45deg;
+  --skill-row-height: calc(var(--skill-label-max) * 0.71 + var(--space-3));
+  --group-divider-width: 2px;
   overflow-x: auto;
   margin: var(--space-2) 0;
-  /* sin(45deg) of the label length: room for the last column's label to run past the table. */
-  padding-right: calc(var(--skill-label-max) * 0.71);
+  /* The last group's name sits one row height right of its columns, past the last label's reach. */
+  padding-right: calc(var(--skill-row-height) + var(--space-3));
 }
 
 .dot-plot {
@@ -31,17 +35,22 @@
   color: var(--text-secondary);
 }
 
+/* No vertical padding, so the row is exactly --skill-row-height and the slanted divider meets the
+   group row's vertical divider at its top. */
 .dot-plot-skill {
   position: relative;
   vertical-align: bottom;
-  height: calc(var(--skill-label-max) * 0.71 + var(--space-3));
+  padding-block: 0;
+  height: var(--skill-row-height);
 }
 
 /* rotate/translate rather than transform: the reduced-motion reset sets transform: none on every
    element, which would lay the labels flat on top of each other. A static angle is not motion. */
 .dot-plot-skill span {
   position: absolute;
-  left: 50%;
+  /* Shifted right as far as it is lifted, so its centre line still passes through the column centre
+     at the row bottom: halfway between the slanted dividers on either side. */
+  left: calc(50% + var(--space-1));
   bottom: var(--space-1);
   display: block;
   max-width: var(--skill-label-max);
@@ -54,15 +63,52 @@
   transform-origin: bottom left;
   /* Half the line box along the rotated "down" axis, so the text's midline starts at the column centre. */
   translate: 0.42em 0.42em;
-  rotate: -45deg;
+  rotate: var(--skill-label-angle);
+}
+
+/* Header half of a group divider, from the body border's top at the label angle to the row top.
+   A pseudo-element with rotate, not transform, for the same reduced-motion reason as the labels. */
+.dot-plot-skill.group-start::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--group-divider-width) / -2);
+  width: calc(var(--skill-row-height) * 1.415);
+  height: var(--group-divider-width);
+  background: var(--border-strong);
+  transform-origin: left center;
+  rotate: var(--skill-label-angle);
+  pointer-events: none;
+}
+
+/* At 45deg the slant runs as far right as it rises: one label row height. The group row's divider
+   and name move right by that run; position: relative leaves the column widths alone. */
+.dot-plot-group {
+  position: relative;
+}
+
+.dot-plot-group::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--skill-row-height) - var(--group-divider-width) / 2);
+  width: var(--group-divider-width);
+  background: var(--border-strong);
+}
+
+.dot-plot-group span {
+  position: relative;
+  left: var(--skill-row-height);
+  white-space: nowrap;
 }
 
 .dot-plot tbody tr {
   border-top: 1px solid var(--border);
 }
 
-.dot-plot .group-start {
-  border-left: 2px solid var(--border-strong);
+.dot-plot tbody .group-start {
+  border-left: var(--group-divider-width) solid var(--border-strong);
 }
 
 .dot {
