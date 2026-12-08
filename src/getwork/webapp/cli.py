@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from getwork.difficulty import index as difficulty_index
+from getwork.difficulty.index import DifficultyIndex
 from getwork.embed import factory as embed_factory
 from getwork.embed.client import EmbeddingClient
 from getwork.llm import client as llm_client_mod
@@ -297,6 +299,27 @@ def _loaded_root(args: argparse.Namespace, loaded: engine.Engine) -> Path:
     return Path(resolved if resolved else args.artifacts_dir)
 
 
+def _load_difficulty(args: argparse.Namespace, app_engine: engine.Engine) -> DifficultyIndex | None:
+    """Ratings of the resolved tree, or None; one line on stderr either way so check stdout stays JSON."""
+    if args.demo:
+        return None
+    taxonomy_version = app_engine.health().versions.taxonomy_version or ""
+    index, reason = difficulty_index.load_index(
+        root=_loaded_root(args, app_engine), taxonomy_version=taxonomy_version
+    )
+    if index is None:
+        print(
+            f"note: skill difficulty ratings not loaded ({reason}); "
+            "the candidates plot shows every skill as Unrated",
+            file=sys.stderr,
+        )
+        return None
+    print(
+        f"Difficulty ratings: {index.data.version} ({index.n_rated} rated skills)", file=sys.stderr
+    )
+    return index
+
+
 def _static_dir(args: argparse.Namespace) -> Path | None:
     if args.static_dir is not None:
         return Path(args.static_dir)
@@ -308,13 +331,14 @@ def _serve(
     app_engine: engine.Engine,
     run: Callable[..., None] | None,
     choice: AgentChoice,
+    difficulty: DifficultyIndex | None,
 ) -> int:
     agent = choice.parts
     static_dir = _static_dir(args)
     secrets: Sequence[str] = agent[1] if agent else ()
     app = api.create_app(
         app_engine, explain.TemplateExplainer(), static_dir=static_dir, secrets=secrets,
-        chat=choice.chat_info,
+        chat=choice.chat_info, difficulty=difficulty,
     )
     if agent:
         from getwork.agent.api import register_chat_routes
@@ -408,6 +432,7 @@ def main(
     except (ConfigError, RuntimeError, ValueError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    difficulty = _load_difficulty(args, app_engine)
     if args.command == "check":
         return _check(app_engine, choice)
-    return _serve(args, app_engine, run, choice)
+    return _serve(args, app_engine, run, choice, difficulty)

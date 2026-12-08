@@ -15,6 +15,7 @@ Side = Literal["resume", "posting"]
 Direction = Literal["resume_to_posting", "posting_to_resume"]
 SystemId = Literal["B1+", "B2", "Full"]  # CC-6 ids
 Via = Literal["taxonomy", "noise", "llm", "default"]
+Difficulty = Literal["easy", "medium", "hard"]
 
 DEFAULT_K: int = 10
 MAX_K: int = 50
@@ -153,6 +154,15 @@ class Provenance(BaseModel):
     demo: bool = False
 
 
+class SkillDifficulty(BaseModel):
+    """Difficulty ratings of the query posting's skills, posting_to_resume only (CC-22, ADR-43)."""
+
+    version: str  # RatingsFile.version
+    prompt_version: str
+    model: str
+    ratings: dict[str, Difficulty]  # key: a skill exactly as in MatchResponse.query.skills; unrated skills absent
+
+
 class MatchResponse(BaseModel):
     direction: Direction
     system: SystemId
@@ -163,6 +173,7 @@ class MatchResponse(BaseModel):
     matches: list[Match]
     notes: list[Note]
     provenance: Provenance
+    skill_difficulty: SkillDifficulty | None = None
 
 
 class Capability(BaseModel):
