@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GetWork — skill-dot-plot</title>
+<style>
+/* ---------- Tokens: rebrand by overriding the "Brand" group only ---------- */
+:root {
+  /* Brand */
+  --brand: #8C1D40;
+  --brand-dark: #6B1530;
+  --highlight: #FFC627;
+  --highlight-soft: #FFF8E1;
+  --success: #78BE20;
+  --info: #00A3E0;
+  --caution: #FF7F32;
+  --platform: #232F3E;
+
+  /* Neutrals */
+  --gray-1: #191919;
+  --gray-2: #484848;
+  --gray-3: #747474;
+  --gray-4: #BFBFBF;
+  --gray-5: #D0D0D0;
+  --gray-6: #E8E8E8;
+  --gray-7: #FAFAFA;
+
+  /* Semantic roles (components only reference these) */
+  --bg: var(--gray-7);
+  --surface: #FFFFFF;
+  --text: var(--gray-1);
+  --text-2: var(--gray-2);
+  --text-muted: var(--gray-3);
+  --border: var(--gray-6);
+  --on-dark: #FFFFFF;
+  --accent-text: var(--brand);
+  --link: var(--brand);
+  --link-hover: var(--brand-dark);
+  --hover: var(--highlight-soft);
+  --rule: var(--highlight);
+  --code-inline-bg: var(--gray-6);
+  --code-block-bg: var(--gray-1);
+  --code-block-fg: #E8E8E8;
+  --table-head-bg: var(--gray-1);
+  --zone-outer-fill: var(--gray-7);
+  --zone-outer-stroke: var(--gray-4);
+  --zone-inner-fill: var(--highlight-soft);
+  --zone-inner-stroke: var(--highlight);
+  --edge: var(--gray-3);
+  --arrow: var(--gray-4);
+
+  --severity-blocking: var(--brand);
+  --severity-warning: var(--highlight);
+  --severity-safe: var(--success);
+
+  /* Type, space, shape */
+  --font-stack: Arial, Helvetica, "Nimbus Sans L", "Liberation Sans", FreeSans, sans-serif;
+  --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+  --max-width: 68rem;
+  --sidebar-width: 13rem;
+  --radius: 6px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  color-scheme: light dark;
+}
+
+/* Dark tokens are duplicated so a data-theme attribute can force either mode. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121213;
+    --surface: #1C1C1E;
+    --text: #ECECEC;
+    --text-2: #C8C8C8;
+    --text-muted: #9A9A9A;
+    --border: #2E2E31;
+    --accent-text: #E98AA6;
+    --link: #E98AA6;
+    --link-hover: var(--highlight);
+    --hover: rgba(255,198,39,0.08);
+    --code-inline-bg: #2A2A2D;
+    --code-block-bg: #0B0B0C;
+    --table-head-bg: #2A2A2D;
+    --zone-outer-fill: #161618;
+    --zone-outer-stroke: #4A4A4E;
+    --zone-inner-fill: rgba(255,198,39,0.06);
+    --edge: #8A8A8E;
+    --arrow: #5A5A5E;
+    --platform: #3D5068;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.45);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.55);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121213;
+  --surface: #1C1C1E;
+  --text: #ECECEC;
+  --text-2: #C8C8C8;
+  --text-muted: #9A9A9A;
+  --border: #2E2E31;
+  --accent-text: #E98AA6;
+  --link: #E98AA6;
+  --link-hover: var(--highlight);
+  --hover: rgba(255,198,39,0.08);
+  --code-inline-bg: #2A2A2D;
+  --code-block-bg: #0B0B0C;
+  --table-head-bg: #2A2A2D;
+  --zone-outer-fill: #161618;
+  --zone-outer-stroke: #4A4A4E;
+  --zone-inner-fill: rgba(255,198,39,0.06);
+  --edge: #8A8A8E;
+  --arrow: #5A5A5E;
+  --platform: #3D5068;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.45);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.55);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-stack); font-size: 15px; line-height: 1.7; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+section { animation: fadeUp 0.4s ease-out both; scroll-margin-top: var(--space-lg); }
+section:nth-child(2) { animation-delay: 0.05s; }
+section:nth-child(3) { animation-delay: 0.1s; }
+section:nth-child(n+4) { animation-delay: 0.15s; }
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.25; }
+h2 { font-size: 1.4rem; font-weight: 900; color: var(--text); margin: var(--space-2xl) 0 var(--space-lg); padding-bottom: var(--space-sm); border-bottom: 3px solid var(--rule); }
+h3 { font-size: 1rem; font-weight: 700; color: var(--text-2); margin: var(--space-xl) 0 var(--space-sm); }
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
+
+/* ---------- Layout ---------- */
+.page { display: grid; grid-template-columns: var(--sidebar-width) 1fr; max-width: var(--max-width); margin: 0 auto; gap: var(--space-2xl); padding: var(--space-xl); }
+.main { min-width: 0; }
+.sidebar { position: sticky; top: var(--space-xl); align-self: start; max-height: calc(100vh - 3rem); overflow-y: auto; }
+.sidebar-inner { background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+.sidebar-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-text); margin-bottom: var(--space-md); }
+.sidebar a { display: block; padding: 0.35rem 0.6rem; margin: 0.15rem 0; color: var(--text-muted); text-decoration: none; font-size: 0.8rem; font-weight: 700; border-radius: var(--radius); transition: all 0.15s; }
+.sidebar a:hover { color: var(--accent-text); background: var(--hover); }
+
+/* ---------- Hero ---------- */
+.hero { background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%); border-radius: var(--radius-lg); padding: var(--space-3xl) var(--space-2xl); margin-bottom: var(--space-2xl); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 60%; height: 200%; background: radial-gradient(ellipse, rgba(255,198,39,0.08) 0%, transparent 70%); pointer-events: none; }
+.hero h1 { font-size: 2.2rem; font-weight: 900; color: var(--on-dark); margin: 0 0 var(--space-sm); line-height: 1.1; }
+.hero .subtitle { font-size: 0.95rem; color: rgba(255,255,255,0.7); margin: 0; }
+.hero .product-badge { display: inline-block; margin-top: var(--space-lg); padding: 0.3em 0.8em; background: var(--highlight); color: var(--gray-1); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; border-radius: var(--radius); }
+.hero .meta { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-top: var(--space-lg); font-size: 0.78rem; color: rgba(255,255,255,0.75); }
+.hero .meta strong { color: var(--on-dark); }
+
+/* ---------- Content blocks ---------- */
+.card { background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-xl); margin: var(--space-lg) 0; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+.card > :first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+.card-header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm); }
+.card-header h3 { margin: 0; }
+
+.constraints { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin: var(--space-lg) 0; }
+.constraint { padding: 0.5em 1em; background: var(--surface); border: 1px solid var(--border); border-radius: 2rem; font-size: 0.8rem; box-shadow: var(--shadow-sm); }
+.constraint strong { color: var(--accent-text); }
+
+.callout { margin: var(--space-lg) 0; padding: var(--space-md) var(--space-lg); background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--text-muted); border-radius: var(--radius); font-size: 0.9rem; box-shadow: var(--shadow-sm); }
+.callout > :first-child { margin-top: 0; }
+.callout > :last-child { margin-bottom: 0; }
+.callout-title { display: block; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--space-xs); }
+.callout.note { border-left-color: var(--info); }
+.callout.warn { border-left-color: var(--highlight); }
+.callout.danger { border-left-color: var(--brand); }
+.callout.ok { border-left-color: var(--success); }
+
+.table-wrap { overflow-x: auto; margin: var(--space-md) 0; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--surface); }
+th, td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 700; background: var(--table-head-bg); color: var(--on-dark); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--hover); }
+
+code, pre { font-family: var(--font-mono); font-size: 0.82em; }
+pre { background: var(--code-block-bg); color: var(--code-block-fg); border-radius: var(--radius); padding: var(--space-lg); overflow-x: auto; line-height: 1.5; box-shadow: var(--shadow-md); }
+code { background: var(--code-inline-bg); color: var(--accent-text); padding: 0.15em 0.4em; border-radius: 3px; font-weight: 700; }
+pre code { background: none; color: inherit; padding: 0; font-weight: 400; }
+
+details { margin: var(--space-sm) 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: box-shadow 0.2s; }
+details[open] { box-shadow: var(--shadow-sm); }
+details summary { cursor: pointer; font-weight: 700; padding: 0.75rem 1rem; font-size: 0.9rem; transition: background 0.15s; }
+details summary:hover { background: var(--hover); }
+details > :not(summary) { padding: 0 1rem 1rem; }
+details > :is(pre, .tree) { margin: 0 1rem 1rem; padding: var(--space-lg); }
+details > .table-wrap { margin: 0 1rem 1rem; padding: 0; }
+
+.badge { display: inline-block; padding: 0.2em 0.6em; border-radius: var(--radius); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: 0.1em; }
+.badge-blocking { background: var(--severity-blocking); color: var(--on-dark); }
+.badge-warning { background: var(--severity-warning); color: var(--gray-1); }
+.badge-info { background: var(--code-inline-bg); color: var(--text-2); }
+.badge-safe { background: var(--severity-safe); color: var(--gray-1); }
+
+ol.steps { list-style: none; counter-reset: step; padding: 0; margin: var(--space-lg) 0; }
+ol.steps > li { counter-increment: step; position: relative; padding: 0 0 var(--space-lg) 2.75rem; border-left: 2px solid var(--border); margin-left: 0.9rem; }
+ol.steps > li:last-child { border-left-color: transparent; padding-bottom: 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: -0.95rem; top: -0.1rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--brand); color: var(--on-dark); font-size: 0.8rem; font-weight: 700; display: grid; place-items: center; }
+ol.steps > li > strong:first-child { display: block; }
+
+/* ---------- Flow diagram (HTML, vertical) ---------- */
+.flow-diagram { display: flex; flex-direction: column; align-items: center; margin: var(--space-xl) 0; padding: var(--space-xl); background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-sm); overflow-x: auto; }
+.flow-node { padding: 0.6rem 1.4rem; border-radius: var(--radius); font-weight: 700; font-size: 0.82rem; text-align: center; min-width: 240px; position: relative; cursor: default; color: var(--on-dark); transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s; }
+.flow-node:hover, .flow-node:focus-visible { transform: scale(1.04); box-shadow: var(--shadow-lg); outline: none; }
+.flow-node.platform { background: var(--platform); }
+.flow-node.external { background: var(--gray-2); }
+.flow-node.compute { background: var(--brand); }
+.flow-node.storage { background: var(--info); }
+.flow-arrow { width: 2px; height: 20px; background: linear-gradient(to bottom, var(--gray-4), var(--gray-5)); position: relative; }
+.flow-arrow::after { content: '\25BE'; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); color: var(--arrow); font-size: 12px; }
+.flow-label { font-size: 0.68rem; color: var(--text-muted); margin: 2px 0; text-align: center; }
+.flow-split { display: flex; gap: var(--space-xl); align-items: flex-start; }
+.flow-branch { display: flex; flex-direction: column; align-items: center; }
+.tooltip { display: none; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--gray-1); color: var(--on-dark); padding: 0.5rem 0.8rem; border-radius: var(--radius); font-size: 0.72rem; font-weight: 400; width: max-content; max-width: 22rem; z-index: 10; pointer-events: none; box-shadow: var(--shadow-lg); }
+.tooltip::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: var(--gray-1); }
+.flow-node:hover .tooltip, .flow-node:focus-visible .tooltip { display: block; animation: fadeUp 0.15s ease-out; }
+
+/* ---------- Architecture diagram (inline SVG) ---------- */
+.arch-diagram { margin: var(--space-xl) 0 var(--space-md); padding: var(--space-lg); background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-sm); overflow-x: auto; }
+.arch-diagram svg { display: block; width: 100%; min-width: 640px; height: auto; font-family: var(--font-stack); }
+.arch-diagram .zone-outer { fill: var(--zone-outer-fill); stroke: var(--zone-outer-stroke); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.arch-diagram .zone-inner { fill: var(--zone-inner-fill); stroke: var(--zone-inner-stroke); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.arch-diagram .zone-label { font-size: 13px; font-weight: 700; fill: var(--text-2); }
+.arch-diagram .platform { fill: var(--platform); }
+.arch-diagram .compute { fill: var(--brand); }
+.arch-diagram .storage { fill: var(--info); }
+.arch-diagram .external { fill: var(--gray-2); }
+.arch-diagram .t1 { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+.arch-diagram .t2 { font-size: 12px; fill: rgba(255,255,255,0.85); }
+.arch-diagram .edge { fill: none; stroke: var(--edge); stroke-width: 1.5; marker-end: url(#arch-arrow); }
+.arch-diagram .edge.two-way { marker-start: url(#arch-arrow); }
+.arch-diagram .edge.dashed { stroke-dasharray: 5 4; }
+.arch-diagram .edge-label { font-size: 12px; fill: var(--text-2); }
+.arch-diagram .arrow-head { fill: var(--edge); }
+.arch-legend { display: flex; flex-wrap: wrap; gap: var(--space-md); margin: 0 0 var(--space-lg); font-size: 0.75rem; color: var(--text-muted); }
+.arch-legend span::before { content: ''; display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.35rem; border-radius: 3px; vertical-align: -0.1rem; background: var(--swatch); }
+
+/* ---------- File tree ---------- */
+.tree { font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.7; background: var(--code-block-bg); color: #CCCCCC; padding: var(--space-lg); border-radius: var(--radius); white-space: pre; box-shadow: var(--shadow-md); overflow-x: auto; }
+.tree .dir { color: var(--highlight); font-weight: 700; }
+.tree .file { color: #AAAAAA; }
+.tree .comment { color: #6E6E6E; }
+
+/* ---------- Footer ---------- */
+.footer { margin-top: var(--space-3xl); padding-top: var(--space-lg); border-top: 3px solid var(--rule); font-size: 0.72rem; color: var(--text-muted); text-align: center; }
+
+/* ---------- Responsive, motion, print ---------- */
+@media (max-width: 800px) {
+  .page { grid-template-columns: 1fr; padding: var(--space-md); gap: var(--space-lg); }
+  .sidebar { position: static; max-height: none; }
+  .hero { padding: var(--space-2xl) var(--space-lg); }
+  .hero h1 { font-size: 1.7rem; }
+  .card { padding: var(--space-lg); }
+  .flow-split { flex-direction: column; align-items: center; gap: var(--space-md); width: 100%; }
+  .flow-branch { width: 100%; }
+  .flow-node { min-width: 0; width: 100%; max-width: 280px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  body { background: #FFFFFF; font-size: 12px; }
+  .page { display: block; max-width: none; padding: 0; }
+  .sidebar { display: none; }
+  section { animation: none; break-inside: avoid-page; }
+  .card, .flow-diagram, .arch-diagram, pre, .tree, .table-wrap { box-shadow: none; break-inside: avoid; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="sidebar" aria-label="Contents">
+    <div class="sidebar-inner">
+      <div class="sidebar-title">Contents</div>
+      <a href="#goal">Goal</a>
+      <a href="#scope">Scope</a>
+      <a href="#design">Design</a>
+      <a href="#rating-step">Rating step (offline)</a>
+      <a href="#plot">Dot plot (front end)</a>
+      <a href="#interfaces">Interfaces</a>
+      <a href="#fixture">Fixture</a>
+      <a href="#acceptance">Acceptance criteria</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#runbook">Run order</a>
+      <a href="#edge-cases">Edge cases &amp; risks</a>
+      <a href="#open-questions">Open questions</a>
+    </div>
+  </nav>
+
+  <main class="main">
+    <header class="hero">
+      <h1>Skill dot plot for Find Candidates</h1>
+      <p class="subtitle">A dot plot on the Find Candidates results that shows, for every returned candidate in the system's own rank order, which of the posting's skills the resume shares, relates to through a cluster, or misses, with the skills grouped by an offline, LLM-rated difficulty.</p>
+      <div class="meta"><span><strong>Status:</strong> planning</span><span><strong>Updated:</strong> 2026-12-07</span><span><strong>Pipeline step:</strong> app (plus one offline, user-run rating step after step 4)</span><span><strong>Master:</strong> <a href="../architecture.html">architecture.html</a></span></div>
+      <span class="product-badge">skill-dot-plot</span>
+    </header>
+
+    <section id="goal">
+      <h2>Goal</h2>
+      <p>Recruiters who search from a posting (direction <code>posting_to_resume</code>) see a ranked list of candidate cards, but they cannot see at a glance why candidate 3 ranks below candidate 1. This feature adds one compact visual above the list: rows are the returned candidates in the system's rank order, columns are the posting's skills, and each cell is a dot that says shared (full match), related through a common cluster (partial match), or missing. The columns are grouped by difficulty (Easy, Medium, Hard, then Unrated), and the difficulty comes from a new offline step that rates the taxonomy's top-1,000 skills with an LLM, one call per cluster. The plot reuses the <code>Evidence</code> the match API already returns, so the only backend change is an optional field that carries the ratings of the query's skills. The plot also serves as a screenshot for the final report's "UI / Visualization Interface Designs" section, so it must be clean, legible and accessible.</p>
+    </section>
+
+    <section id="scope">
+      <h2>Scope</h2>
+      <h3>In scope</h3>
+      <ul>
+        <li>A new package <code>getwork.difficulty</code>: batches (one per cluster), a fixed rubric prompt <code>difficulty_v1</code>, validated JSON replies with retry feedback, a versioned ratings file in the artifacts tree, a lookup index, and a CSV export with a seeded spot-check sample.</li>
+        <li>A new console script <code>skill-difficulty</code> with <code>plan</code> (offline counts), <code>rate</code> (user-run, gated by <code>USER_RUN_VOYAGER=1</code>, never-overwritten console log in the tree) and <code>export</code>.</li>
+        <li>One optional field on <code>MatchResponse</code>, <code>skill_difficulty</code>, filled only for <code>posting_to_resume</code> when the tree has a valid ratings file; <code>webapp serve</code> and <code>webapp check</code> load the file and print one line about it.</li>
+        <li>A front-end component <code>SkillDotPlot</code> on the Find Candidates results, pure helper functions, a CSS file with three dot shapes, new theme tokens and contrast pairs, and axe tests.</li>
+        <li>A fixture response (<code>candidates_plot.json</code>) with fixture ratings, validated against the backend, so the plot is built and tested before the real rating run; the Vite dev mock serves it for candidate searches.</li>
+        <li>A hover tooltip per dot (native <code>title</code>) naming the matching resume skill, for example "TypeScript: related via Vue (Web Development)". <strong>This is task T-14 and AC-28 only, and is not yet confirmed by the user</strong> (see <a href="#open-questions">Open questions</a>).</li>
+      </ul>
+      <h3>Out of scope</h3>
+      <ul>
+        <li>Clicking a dot to show resume text or sentence-level evidence (decided with the user).</li>
+        <li>Re-sorting rows by match count, or any other order than the system's rank (decided with the user; see <a href="../architecture.html#ADR-43">ADR-43</a>).</li>
+        <li>The Find Jobs direction (<code>resume_to_posting</code>). The field stays <code>null</code> there and no plot is drawn.</li>
+        <li>Any change to <code>Evidence</code>, <code>build_evidence</code>, <code>DocumentView</code>, <code>DocSkill</code>, rankings, scores, serialization, embeddings, the agent, or the evaluation. Difficulty never feeds matching.</li>
+        <li>Rating skills outside the taxonomy's top 1,000 (they show as Unrated), rating at query time, and difficulty in the demo mode (demo data has no tree, so every skill is Unrated there).</li>
+        <li>Running the real rating. Agents never run <code>skill-difficulty rate</code> without the fake client, never read <code>.env</code>, and never call Voyager (<a href="../architecture.html#CC-10">CC-10</a>). The user runs it.</li>
+        <li>A code gate on the authors' spot-check. The check is a manual step with a CSV (see <a href="#rating-step">Rating step</a>).</li>
+      </ul>
+    </section>
+
+    <section id="design">
+      <h2>Design</h2>
+      <p>Two independent halves meet at one small contract. The offline half writes <code>&lt;tree&gt;/difficulty/skill_difficulty.json</code> (<a href="../architecture.html#CC-22">CC-22</a>). The web half reads it at start, and the match route attaches the ratings of the query posting's skills to the response. The front end draws the plot from <code>MatchResponse.matches[*].evidence</code> plus <code>MatchResponse.skill_difficulty</code>. Every front-end task works on the fixture, so nothing in the plot waits for the real run. Decisions are recorded in <a href="../architecture.html#ADR-43">ADR-43</a>; the feature follows <a href="../architecture.html#ADR-11">ADR-11</a> and <a href="../architecture.html#ADR-13">ADR-13</a> (client through <code>make_client</code>, model id never defaulted), <a href="../architecture.html#ADR-12">ADR-12</a> (artifact-driven CLI with offline tests), <a href="../architecture.html#ADR-16">ADR-16</a> (deterministic evidence), <a href="../architecture.html#ADR-17">ADR-17</a> and <a href="../architecture.html#ADR-18">ADR-18</a> (stack and theme), and the contracts <a href="../architecture.html#CC-10">CC-10</a>, <a href="../architecture.html#CC-11">CC-11</a>, <a href="../architecture.html#CC-12">CC-12</a>, <a href="../architecture.html#CC-14">CC-14</a>, <a href="../architecture.html#CC-18">CC-18</a>, <a href="../architecture.html#CC-21">CC-21</a>.</p>
+<pre><code>offline (user-run, once per tree)
+  taxonomy/taxonomy.json ──make_batches──&gt; 10 batches (one per cluster, member order)
+      └─ skill-difficulty plan     prints counts, sends nothing
+      └─ skill-difficulty rate     USER_RUN_VOYAGER=1; make_client; complete_validated per batch
+             ├─ difficulty/skill_difficulty.json        (CC-22, content-versioned, taxonomy-stamped)
+             └─ difficulty/rate_&lt;UTC&gt;.log              (new file every run, never overwritten)
+      └─ skill-difficulty export   difficulty/skill_difficulty.csv + difficulty/spotcheck.csv
+
+query time (webapp serve)
+  resolve_artifacts_root ─&gt; load_index(root, taxonomy_version) ─&gt; DifficultyIndex | None (+ one stderr line)
+  POST /api/match (posting_to_resume) ─&gt; MatchResponse.skill_difficulty = {version, prompt_version, model,
+                                          ratings: {query skill as written: "easy"|"medium"|"hard"}}
+  React FindPage ─&gt; SkillDotPlot(response) ─&gt; table: rows = matches (rank order), columns = posting skills
+                                               grouped Easy, Medium, Hard, Unrated; cells from evidence</code></pre>
+
+      <h3>Why there is a backend change at all</h3>
+      <p>The plot itself (shared, related, missing) needs no backend change: <code>Evidence</code> already partitions the posting's skills. The difficulty grouping does need one small change, for three reasons. (1) The ratings file lives in the artifacts tree, which the browser cannot read. (2) Skills match through <code>normalize_key</code> (<a href="../architecture.html#CC-2">CC-2</a>), which the front end does not have. (3) A ratings file made for another taxonomy must be ignored, and only the server knows the tree's taxonomy version. The change is additive: one optional field on <code>MatchResponse</code> (default <code>null</code>), one optional keyword on <code>create_app</code>. <code>DocumentView</code> and <code>DocSkill</code> are not touched, because they flow into <code>ExplainRequest</code> and <code>ChatRequest</code>.</p>
+
+      <h3>When the ratings file is absent: every column is Unrated</h3>
+      <p>Chosen over hiding the plot. The plot's main job (why each candidate ranks where it does) does not depend on difficulty. Hiding it would remove that value in the demo mode and on every tree before the user runs the rating, and would leave the front end untestable in its most common state. With no ratings, all columns fall into one "Unrated" group in the posting's order, and a note says "Difficulty ratings are not loaded on this server, so every skill is shown as Unrated." A malformed file or one made for another taxonomy is treated the same way (with a reason printed by the server).</p>
+
+      <h3>Columns, rows and cells</h3>
+      <ul>
+        <li><strong>Columns</strong> are the posting's distinct skills, taken from <code>matches[0].evidence</code> (the union of <code>shared[].skill</code>, <code>related[].posting_skills</code> and <code>gaps[].skill</code>). <code>build_evidence</code> deduplicates posting skills by key and keeps the first spelling, and that set is identical for every match of one response, so exact string comparison is safe in JavaScript and no normalization is needed there. Columns are grouped by level in the order Easy, Medium, Hard, Unrated (empty groups are left out), and within a group they keep the order of <code>response.query.skills</code>. A skill's level is <code>skill_difficulty.ratings[skill]</code>, or Unrated when the field is <code>null</code> or the key is absent (outside the 1,000 rated skills, or its batch failed).</li>
+        <li><strong>Rows</strong> are <code>response.matches</code> in array order, which is rank order. They are never re-sorted. Each row header reads <code>"{rank}. {display_name}"</code> (or <code>"{rank}. Unnamed candidate"</code>), and the next cell reads <code>"{shared}/{total} skills matched"</code>, plus <code>", {related} related"</code> when <code>related &gt; 0</code>. "Matched" counts exact (shared) skills only; related skills are counted separately (assumption A-2).</li>
+        <li><strong>Cells</strong>: a column skill is <em>shared</em> when it is a <code>shared[].skill</code> of that match, <em>related</em> when it is in some <code>related[].posting_skills</code> (the group gives the resume skills and cluster), and <em>missing</em> otherwise (it is then a <code>gaps[].skill</code>).</li>
+      </ul>
+
+      <h3>Accessibility: color is never the only cue</h3>
+      <ul>
+        <li>Three shapes as well as three colors: <strong>shared</strong> is a solid maroon disc, <strong>related</strong> is a maroon ring whose left half is filled with gold, <strong>missing</strong> is an empty dashed gray ring. In grayscale the three remain distinct (solid, half, empty and dashed).</li>
+        <li>Every dot is <code>aria-hidden</code> and followed by a visually hidden text label ("Shared", "Related", "Missing"), so screen readers announce the status with the row and column headers of a real <code>&lt;table&gt;</code>.</li>
+        <li>A legend repeats each shape with words. The labels follow the existing evidence chips (Shared, Related, Missing) and add the user's terms: "full match" and "partial match".</li>
+        <li>New tokens are semantic roles over palette values (<a href="../architecture.html#ADR-18">ADR-18</a>); the outline colors are registered as non-text contrast pairs (3:1 on <code>--surface</code>), and the gold fill always sits inside a maroon ring, so no gold-on-white pair is declared.</li>
+        <li>The table sits in a horizontally scrollable region that is keyboard focusable (<code>tabIndex=0</code>, <code>role="region"</code>, <code>aria-label</code>), since postings can have many skills (median 12, 90th percentile 26, maximum 154 in <code>artifacts_trial/v6</code>).</li>
+      </ul>
+
+      <h3>Within-cluster ratings: how the UI and the report say it</h3>
+      <p>Each skill is rated in one call next to the other skills of its cluster. This gives consistent ratings inside a cluster, but a "Hard" in one cluster is not guaranteed to be harder than a "Medium" in another. Two measures limit the problem and one discloses it. (1) The rubric uses absolute time bands, not ranks inside the list, and tells the model not to balance levels. (2) Every call carries the same calibration anchors (two skills per level, from different areas). (3) The plot always shows this note under the table when ratings are loaded: "Difficulty levels are estimates by a language model ({model}, prompt {prompt_version}). Each skill was rated next to the other skills in its skill group, so levels compare best within a group. Unrated skills are outside the rated skill list." The ratings file stores the same caveat as <code>scope_note</code>. Suggested report wording: "Difficulty levels were assigned by a language model (model <em>m</em>, prompt difficulty_v1, temperature 0) in one call per skill cluster, so each skill was judged against the other skills of its cluster. The rubric defines absolute time bands, but the levels are most reliable within a cluster; a Hard skill in one cluster is not necessarily harder than a Medium skill in another. The authors checked a seeded sample of <em>n</em> ratings (5 per cluster) and agreed with <em>p</em>% of them."</p>
+    </section>
+
+    <section id="rating-step">
+      <h2>Rating step (offline)</h2>
+      <h3>Definition of difficulty (the rubric)</h3>
+      <p>Difficulty is the typical time and effort an IT professional needs to reach <strong>working proficiency</strong> in a skill: using it without supervision for the routine tasks of a job that lists it. The assumed learner already works in one of the project's IT fields (software development, IT operations, networking, security, IT project management) and has general computing literacy, but has never used this skill. Bands: <strong>easy</strong> under about 1 month of regular practice, <strong>medium</strong> about 1 to 6 months, <strong>hard</strong> more than about 6 months. This definition is assumption A-1 (proposed by the planner).</p>
+      <h3>Prompt file <code>src/getwork/difficulty/prompts/difficulty_v1.md</code> (verbatim)</h3>
+<pre><code>You rate how long it takes to learn IT skills.
+
+Definition: the difficulty of a skill is the typical time and effort that an IT professional needs to reach working proficiency in it. Working proficiency means using the skill without supervision for the routine tasks of a job that lists it. Assume the person already works in software development, IT operations, networking, security or IT project management and has general computing literacy, but has never used this skill.
+
+Levels:
+- easy: less than about 1 month of regular practice. Typical for a single tool, application, file format or simple method with a small, stable feature set. For calibration: JIRA, Microsoft Excel.
+- medium: about 1 to 6 months. Typical for a programming language, framework, platform or method with a broad feature set that builds on common foundations. For calibration: SQL, Python.
+- hard: more than about 6 months. Typical for skills that need deep theory, a large ecosystem, distributed or low-level systems, or a certification with substantial prerequisites. For calibration: Kubernetes, Machine Learning.
+
+How to rate:
+- All listed skills come from one group of related skills. Compare them with each other so that ratings inside the group are consistent, but always apply the time bands above. Do not force any level to be used, and do not try to balance the levels.
+- Rate each skill as it is named. If a name is broad or ambiguous, rate its most common meaning in IT job postings.
+- Rate a version or edition of a product like the product itself.
+- Rate every listed skill exactly once, spelled exactly as listed. Do not add skills.
+
+Reply with only this JSON object and no other text:
+{"ratings": [{"skill": "&lt;skill as listed&gt;", "difficulty": "easy"}, ...]}
+where "difficulty" is one of "easy", "medium" or "hard".</code></pre>
+      <h3>User message (one per batch)</h3>
+<pre><code>GROUP: Web Development
+SKILLS (146):
+- React
+- JavaScript
+- ...</code></pre>
+      <p>For a batch of noise skills (only taxonomies with noise; the k-means trees have none) the first line is <code>GROUP: none (these skills fit no group)</code>. Skills are listed in taxonomy member order, one per line, each exactly once.</p>
+      <h3>Batching, settings and validation</h3>
+      <ul>
+        <li><strong>One call per cluster</strong>, clusters in id order. A cluster with more than <code>max_skills</code> (default 200) members is cut into consecutive parts of at most 200 (ids <code>c3-p1</code>, <code>c3-p2</code>); otherwise the id is <code>c3</code>. Noise skills form batches <code>noise</code> (or <code>noise-p1</code>, ...). The trees in use have 10 clusters of 31 to 167 skills and no noise, so the plan is exactly 10 calls.</li>
+        <li><strong>Request</strong>: system = the prompt file, user = the batch message, <code>temperature=0</code>, <code>max_tokens=8192</code>, <code>reasoning_effort="none"</code> on Voyager and omitted on a local server (same rule as <code>taxonomy name</code>), <code>response_schema=None</code>. Calls are sequential.</li>
+        <li><strong>Validation</strong> (<code>parse_ratings</code>, run inside <code>complete_validated</code>, at most 3 attempts per batch; transient errors and 429s are retried by <code>call_with_retry</code> as everywhere else): the reply must be a JSON object with a list <code>"ratings"</code>; each item is an object with string <code>"skill"</code> and <code>"difficulty"</code>; the difficulty, trimmed and case-folded, is one of <code>easy</code>, <code>medium</code>, <code>hard</code>; skills match the batch by <code>normalize_key</code>. Every listed skill must appear exactly once.</li>
+        <li><strong>Missing skill</strong>: the reply is rejected and the model is asked again with <code>"missing ratings for N skills: A, B, ..."</code> appended (the standard feedback of <code>build_feedback</code>). <strong>Extra skill</strong> (not in the list): rejected with <code>"not in the list, rate only the listed skills: X, ..."</code>. Both parts appear together when both apply (a renamed skill is both). <strong>Repeated skill</strong>: rejected with <code>"rate each skill once; repeated: A, ..."</code>. No partial reply is ever accepted, so a batch is always rated as one set.</li>
+        <li><strong>Batch failure</strong>: after 3 rejected replies (<code>ValidationExhausted</code>), exhausted transient retries (<code>RetriesExhausted</code>) or a refused request (<code>PermanentLLMError</code>), the batch is recorded as <code>failed</code> with that reason, its skills are written with <code>difficulty: null</code> (Unrated in the UI), the other batches continue, and the command exits 1. A <code>FatalLLMError</code> (401, 403, 404, 410) stops the run with exit 3 and no ratings file. To redo a run, the user passes <code>--force</code>; with about 10 calls this is cheap.</li>
+      </ul>
+      <h3>Plan, gate and log</h3>
+      <ul>
+        <li><code>skill-difficulty plan</code> reads only the taxonomy, makes no client, reads no <code>.env</code>, writes nothing, and prints the batches, the number of calls (one per batch) and the upper bound with validation retries (calls x 3). This is the project's plan pattern (<code>final_run.sh plan</code>, <code>judge_human_pairs.sh plan</code>).</li>
+        <li><code>skill-difficulty rate</code> refuses (exit 2) unless the environment has <code>USER_RUN_VOYAGER=1</code>, the same gate variable the eval scripts use. The order is arguments, gate, client and config (exit 2 on error), then inputs (<a href="../architecture.html#CC-10">CC-10</a>). It writes the plan as the first log line before the first call.</li>
+        <li>The console log goes to <code>&lt;tree&gt;/difficulty/rate_&lt;YYYYMMDDTHHMMSSZ&gt;.log</code> (UTC). If that name exists the next free <code>_2</code>, <code>_3</code>, ... suffix is used, and the file is opened in exclusive-create mode, so a log is never overwritten. Every line goes to stderr and to the file, redacted with the bundle's secrets.</li>
+      </ul>
+      <h3>Authors' spot-check before use</h3>
+      <p><code>skill-difficulty export</code> writes <code>difficulty/skill_difficulty.csv</code> (every rating) and <code>difficulty/spotcheck.csv</code>: a seeded sample of up to 5 rated skills per cluster (50 rows on a 10-cluster tree) with empty columns <code>agree_author_1</code>, <code>agree_author_2</code> (y or n) and <code>note</code>. Each author marks every row independently. The proposed rule (assumption A-4): the ratings are used in the UI screenshot and the report only if both authors mark at least 80% of the rows <code>y</code>; otherwise the rubric is revised as <code>difficulty_v2</code> and the rating is rerun. The report states the agreement share. <code>export</code> never overwrites an existing <code>spotcheck.csv</code> (it may hold answers) unless <code>--force</code> is given.</p>
+    </section>
+
+    <section id="plot">
+      <h2>Dot plot (front end)</h2>
+      <p>The plot is a <code>&lt;section className="card"&gt;</code> inside <code>Results</code> of <code>FindPage.jsx</code>, placed after the notes and before the <code>&lt;ol className="result-list"&gt;</code>, rendered only when <code>direction === "posting_to_resume"</code> and there is at least one match and at least one column. Structure (class names are part of the contract with <code>dot-plot.css</code>):</p>
+<pre><code>&lt;section class="card" aria-labelledby="{id}"&gt;
+  &lt;h3 id="{id}"&gt;Why candidates rank where they do&lt;/h3&gt;
+  &lt;p&gt;{PLOT_INTRO}&lt;/p&gt;
+  &lt;ul class="dot-legend" aria-label="Legend"&gt;
+    &lt;li&gt;&lt;span class="dot dot-shared" aria-hidden="true"&gt;&lt;/span&gt; {LEGEND.shared}&lt;/li&gt;   (same for related, missing)
+  &lt;/ul&gt;
+  &lt;div class="dot-plot-scroll" role="region" aria-label="Skill match plot" tabindex="0"&gt;
+    &lt;table class="dot-plot"&gt;
+      &lt;caption class="sr-only"&gt;{PLOT_CAPTION}&lt;/caption&gt;
+      &lt;colgroup span="2"&gt;&lt;/colgroup&gt;  &lt;colgroup span="{group.count}"&gt;&lt;/colgroup&gt; ... (one per group)
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th scope="col" rowspan="2"&gt;Candidate&lt;/th&gt;
+          &lt;th scope="col" rowspan="2"&gt;Skills matched&lt;/th&gt;
+          &lt;th scope="colgroup" colspan="{count}" class="group-start" data-level="easy"&gt;Easy&lt;/th&gt; ...
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;th scope="col" class="dot-plot-skill [group-start]" data-level="easy"&gt;&lt;span&gt;CSS&lt;/span&gt;&lt;/th&gt; ...
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr data-candidate-row="r-101"&gt;
+          &lt;th scope="row"&gt;1. Priya Nair&lt;/th&gt;
+          &lt;td class="dot-plot-count"&gt;4/9 skills matched, 2 related&lt;/td&gt;
+          &lt;td class="dot-cell [group-start]" data-status="shared"&gt;
+            &lt;span class="dot dot-shared" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="sr-only"&gt;Shared&lt;/span&gt;
+          &lt;/td&gt; ...
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+  &lt;p class="dot-plot-note"&gt;{difficultyNote(response.skill_difficulty)}&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+      <p><code>group-start</code> marks the first column of each difficulty group (on the group header, the skill header and every cell of that column) and draws a vertical separator. Copy constants are fixed in <a href="#I-9">I-9</a>.</p>
+    </section>
+
+    <section id="interfaces">
+      <h2>Interfaces</h2>
+      <p>Every shape that crosses a task boundary. Task sections copy the parts they use verbatim.</p>
+
+      <h3 id="I-1">I-1 · <code>getwork.paths</code> (one new helper)</h3>
+<pre><code>def difficulty_dir(root: Path) -&gt; Path:
+    return root / "difficulty"</code></pre>
+
+      <h3 id="I-2">I-2 · <code>src/getwork/difficulty/store.py</code> (new; no LLM imports)</h3>
+<pre><code>"""Skill difficulty ratings file (CC-22): shape, content version, write and validated read."""
+Difficulty = Literal["easy", "medium", "hard"]
+BatchStatus = Literal["ok", "failed"]
+DIFFICULTY_LEVELS: tuple[str, ...] = ("easy", "medium", "hard")
+FILE_FORMAT: str = "skill_difficulty_v1"
+RATINGS_FILE: str = "skill_difficulty.json"
+SCOPE_NOTE: str = (
+    "Each skill was rated next to the other skills of its cluster, "
+    "so levels are most comparable within a cluster."
+)
+
+@dataclass(frozen=True)
+class Rating:
+    skill: str                     # taxonomy spelling
+    cluster_id: int | None         # None for a noise skill
+    cluster: str                   # cluster name, or "Other" for a noise skill
+    difficulty: Difficulty | None  # None when the skill's batch failed
+    batch_id: str
+
+@dataclass(frozen=True)
+class BatchOutcome:
+    batch_id: str
+    cluster_id: int | None
+    cluster: str
+    n_skills: int
+    status: BatchStatus
+    calls: int        # model calls made for this batch, retries included
+    reason: str       # "" when ok; else "replies rejected" | "retries exhausted" | "request refused"
+    last_error: str   # "" unless a reply was rejected; the last rejection reason, at most 300 characters
+
+@dataclass(frozen=True)
+class RatingsFile:
+    version: str
+    taxonomy_version: str
+    alias_table_version: str
+    prompt_version: str
+    prompt_sha256: str
+    model: str
+    backend: str
+    temperature: float
+    reasoning_effort: str | None
+    batches: tuple[BatchOutcome, ...]
+    ratings: tuple[Rating, ...]
+
+def ratings_version(*, prompt_version: str, taxonomy_version: str, ratings: Sequence[Rating]) -&gt; str:
+    """"sha256:" + the first 12 hex characters of sha256 over the UTF-8 bytes of
+    json.dumps({"prompt_version": prompt_version, "taxonomy_version": taxonomy_version,
+                "ratings": [[r.skill, r.difficulty] for r in sorted(ratings, key=lambda r: r.skill)]},
+               ensure_ascii=False)."""
+
+def make_ratings_file(*, taxonomy_version: str, alias_table_version: str, prompt_version: str,
+                      prompt_sha256: str, model: str, backend: str, temperature: float,
+                      reasoning_effort: str | None, batches: Sequence[BatchOutcome],
+                      ratings: Sequence[Rating]) -&gt; RatingsFile:
+    """Validate, then return the file with version = ratings_version(...). ValueError when: a
+    difficulty is neither None nor in DIFFICULTY_LEVELS; two ratings share a normalize_key; batch
+    ids repeat; a rating's batch_id names no batch; a batch's n_skills differs from its number of
+    ratings; a failed batch has a rating whose difficulty is not None; an ok batch has a rating
+    whose difficulty is None."""
+
+def level_counts(ratings: Sequence[Rating]) -&gt; dict[str, int]:
+    """{"easy": n, "medium": n, "hard": n, "unrated": n}; unrated counts difficulty None."""
+
+def write_ratings(path: Path, data: RatingsFile) -&gt; None:
+    """fileio.write_json_atomic(path, shape S-1)."""
+
+def read_ratings(path: Path) -&gt; RatingsFile:
+    """FileNotFoundError passes through unchanged. ValueError(f"ratings file {path} is malformed: {detail}")
+    when format != FILE_FORMAT, a key is missing or has the wrong type, or make_ratings_file rejects
+    the content. ValueError(f"ratings file {path} version {stored} does not match {recomputed}") when
+    the stored version is not the recomputed one. Derived keys (format, scope_note, n_skills, counts)
+    are not trusted on read."""</code></pre>
+      <p id="S-1"><strong>S-1 · the ratings file</strong> (<code>&lt;tree&gt;/difficulty/skill_difficulty.json</code>; keys are written sorted by <code>write_json_atomic</code>; ratings and batches keep their order: batches in batch order, ratings in batch order then member order):</p>
+<pre><code>{
+  "format": "skill_difficulty_v1",
+  "version": "sha256:0123456789ab",
+  "taxonomy_version": "sha256:...",
+  "alias_table_version": "sha256:...",
+  "prompt_version": "difficulty_v1",
+  "prompt_sha256": "&lt;64 hex characters&gt;",
+  "model": "&lt;model id&gt;",
+  "backend": "voyager",
+  "temperature": 0.0,
+  "reasoning_effort": "none",
+  "scope_note": "Each skill was rated next to the other skills of its cluster, so levels are most comparable within a cluster.",
+  "n_skills": 1000,
+  "counts": {"easy": 310, "medium": 520, "hard": 170, "unrated": 0},
+  "batches": [
+    {"batch_id": "c0", "cluster_id": 0, "cluster": "Build and Test Automation", "n_skills": 95,
+     "status": "ok", "calls": 1, "reason": "", "last_error": ""}
+  ],
+  "ratings": [
+    {"skill": "Jenkins", "cluster_id": 0, "cluster": "Build and Test Automation", "difficulty": "medium", "batch_id": "c0"}
+  ]
+}</code></pre>
+
+      <h3 id="I-3">I-3 · <code>src/getwork/difficulty/batches.py</code> (new)</h3>
+<pre><code>PROMPT_VERSION: str = "difficulty_v1"
+MAX_BATCH_SKILLS: int = 200
+NOISE_BATCH: str = "noise"
+NOISE_GROUP_LINE: str = "GROUP: none (these skills fit no group)"
+MAX_LISTED_NAMES: int = 10
+
+@dataclass(frozen=True)
+class Batch:
+    batch_id: str               # "c{id}", "c{id}-p{part}", "noise" or "noise-p{part}" (part from 1)
+    cluster_id: int | None      # None for noise
+    cluster: str                # cluster name, or "Other" for noise
+    skills: tuple[str, ...]     # taxonomy member order
+
+def make_batches(tax: Taxonomy, max_skills: int = MAX_BATCH_SKILLS) -&gt; list[Batch]:
+    """Clusters in id order, each cut into consecutive parts of at most max_skills (suffix -p{part}
+    only when there is more than one part); then noise skills (if any) cut the same way.
+    ValueError when max_skills &lt; 1."""
+
+def load_prompt(version: str = PROMPT_VERSION) -&gt; str:
+    """Text of prompts/{version}.md next to this module (functools.cache)."""
+
+def prompt_sha256(version: str = PROMPT_VERSION) -&gt; str:
+    """hashlib.sha256 hex digest of load_prompt(version).encode("utf-8")."""
+
+def build_user_message(batch: Batch) -&gt; str:
+    """f"GROUP: {batch.cluster}" (NOISE_GROUP_LINE for noise), then f"SKILLS ({n}):", then one
+    "- {skill}" line per skill, joined with "\n"."""
+
+def parse_ratings(text: str, batch: Batch) -&gt; dict[str, Difficulty]:
+    """{skill as written in batch.skills: level}. Raises ValueError (its text is fed back to the
+    model) in this order: parse_json_object errors; '"ratings" must be a list'; 'each rating must be
+    an object with string "skill" and "difficulty"'; f'{skill!r} has difficulty {value!r}; use easy,
+    medium or hard'; f"rate each skill once; repeated: {names}"; and, when skills are missing or extra,
+    the parts f"missing ratings for {n} skills: {names}" and f"not in the list, rate only the listed
+    skills: {names}" joined with "; " (missing first). names = the first MAX_LISTED_NAMES names
+    joined with ", ", plus f" and {k} more" when more remain. Difficulty values are compared after
+    .strip().casefold(); skills by normalize_key."""</code></pre>
+
+      <h3 id="I-4">I-4 · <code>src/getwork/difficulty/index.py</code> (new; no LLM imports)</h3>
+<pre><code>class DifficultyIndex:
+    def __init__(self, data: RatingsFile) -&gt; None: ...
+    @property
+    def data(self) -&gt; RatingsFile: ...
+    @property
+    def n_rated(self) -&gt; int:            # ratings whose difficulty is not None
+    def lookup(self, skill: str) -&gt; Difficulty | None:
+        """By normalize_key; None for an unknown skill or one whose batch failed."""
+    def for_skills(self, skills: Iterable[str]) -&gt; dict[str, Difficulty]:
+        """{skill exactly as given: level} for the rated ones only; unrated skills are left out."""
+
+def load_index(root: Path, taxonomy_version: str) -&gt; tuple[DifficultyIndex | None, str]:
+    """(index, "") when paths.difficulty_dir(root) / RATINGS_FILE reads and its taxonomy_version
+    equals taxonomy_version. Otherwise (None, reason), reason exactly one of:
+      f"no ratings file at {path}"                                   (file missing)
+      f"{exc}"                                                       (ValueError or OSError from read_ratings)
+      f"ratings file {path} is for taxonomy {file_version}, this tree has {taxonomy_version}"
+    Never raises for a bad file."""</code></pre>
+
+      <h3 id="I-5">I-5 · <code>src/getwork/difficulty/rate.py</code> (new)</h3>
+<pre><code>TEMPERATURE: float = 0.0
+DEFAULT_MAX_TOKENS: int = 8192
+FAILURE_REASONS: dict[type[Exception], str] = {
+    ValidationExhausted: "replies rejected",
+    RetriesExhausted: "retries exhausted",
+    PermanentLLMError: "request refused",
+}
+
+@dataclass(frozen=True)
+class RateConfig:
+    model: str
+    backend: str = "voyager"
+    max_tokens: int = DEFAULT_MAX_TOKENS
+    reasoning_effort: str | None = "none"
+    max_validation_attempts: int = 3
+    extra_body: Mapping[str, object] | None = None
+    retry: RetryConfig = RetryConfig()
+
+@dataclass
+class RateResult:
+    ratings: list[Rating]          # one per batch skill, batch order then member order
+    outcomes: list[BatchOutcome]   # one per batch, batch order
+    stats: CallStats               # summed over batches
+
+def build_request(cfg: RateConfig, batch: Batch) -&gt; LLMRequest:
+    """LLMRequest(system=load_prompt(), user=build_user_message(batch), model=cfg.model,
+    temperature=TEMPERATURE, max_tokens=cfg.max_tokens, reasoning_effort=cfg.reasoning_effort,
+    response_schema=None, extra_body=cfg.extra_body)."""
+
+def rate_batches(client: LLMClient, cfg: RateConfig, batches: Sequence[Batch], *,
+                 sleep: Callable[[float], None] = time.sleep,
+                 log: Callable[[str], None] | None = None) -&gt; RateResult:
+    """Sequential, one complete_validated per batch (shared Throttle, per-batch CallStats).
+    FatalLLMError propagates. Log lines (exact):
+      f"rejected batch {batch_id} attempt {k}: {reason}"     one per rejected reply, reason = short_reason
+      f"rated {done}/{total}: batch {batch_id} {json.dumps(cluster)} {n} skills (easy {e}, medium {m}, hard {h}; calls {c})"
+      f"failed {done}/{total}: batch {batch_id} ({reason}, calls {c})" """</code></pre>
+      <p><code>short_reason</code> is <code>getwork.taxonomy.naming.short_reason</code> (whitespace collapsed, at most 200 characters); reuse it, do not copy it.</p>
+
+      <h3 id="I-6">I-6 · <code>src/getwork/difficulty/runner.py</code> (new)</h3>
+<pre><code>LOG_PREFIX: str = "rate_"
+
+def open_log(directory: Path, now: datetime) -&gt; tuple[Path, TextIO]:
+    """mkdir -p directory; open f"rate_{now:%Y%m%dT%H%M%SZ}.log" with mode "x" (UTF-8); when it
+    exists try "..._2.log", "..._3.log", ... ; never truncates an existing file."""
+
+def make_plan(tax: Taxonomy, *, root: Path, max_batch: int, model: str | None,
+              max_attempts: int = 3) -&gt; dict:
+    """Offline. Returns (keys exactly):
+    {"artifacts_dir": str(root), "taxonomy_version": tax.version, "n_skills": int, "n_clusters": int,
+     "n_noise": int, "max_batch": max_batch, "calls": len(batches), "max_calls": len(batches) * max_attempts,
+     "model": model, "prompt_version": PROMPT_VERSION,
+     "batches": [{"batch_id": str, "cluster": str, "n_skills": int}, ...],
+     "output": str(difficulty_dir(root) / RATINGS_FILE), "output_exists": bool}"""
+
+def rate_tree(*, root: Path, tax: Taxonomy, client: LLMClient, cfg: RateConfig, secrets: Sequence[str],
+              max_batch: int, force: bool, now: datetime,
+              sleep: Callable[[float], None] = time.sleep) -&gt; tuple[int, dict]:
+    """1. Output exists and not force: ValueError(f"{path} already exists; delete it or pass --force
+          to replace it") before any file is created.
+       2. open_log(difficulty_dir(root), now); print f"log: {log_path}" to stderr.
+       3. log f"plan: {json.dumps(make_plan(...), ensure_ascii=False)}", then
+          f"model: {cfg.model} backend: {cfg.backend} prompt: {PROMPT_VERSION} temperature: 0".
+       4. rate_batches(..., log=log). On FatalLLMError: log f"fatal: {redacted message}", close the
+          log, re-raise (no ratings file).
+       5. make_ratings_file(...) with tax.version, tax.alias_table_version, PROMPT_VERSION,
+          prompt_sha256(), cfg.model, cfg.backend, TEMPERATURE, cfg.reasoning_effort; write_ratings.
+       6. log f"wrote {path} version {version}: {n_rated}/{n_skills} rated, {n_failed} failed batches".
+       Returns (1 if any batch failed else 0, summary) with summary keys exactly:
+       {"ratings_file", "version", "n_skills", "n_rated", "n_failed_batches", "counts", "calls",
+        "retries", "log_file"}. Every log line goes to stderr and the log file, passed through
+       redact_secrets(line, secrets)."""</code></pre>
+
+      <h3 id="I-7">I-7 · <code>src/getwork/difficulty/export.py</code> (new)</h3>
+<pre><code>RATINGS_CSV: str = "skill_difficulty.csv"
+SPOTCHECK_CSV: str = "spotcheck.csv"
+RATINGS_COLUMNS: list[str] = ["skill", "cluster_id", "cluster", "difficulty", "batch_id"]
+SPOTCHECK_COLUMNS: list[str] = ["cluster_id", "cluster", "skill", "difficulty",
+                                "agree_author_1", "agree_author_2", "note"]
+DEFAULT_PER_CLUSTER: int = 5
+DEFAULT_SEED: int = 0
+
+def spotcheck_sample(data: RatingsFile, *, per_cluster: int, seed: int) -&gt; list[Rating]:
+    """Rated ratings only (difficulty not None), grouped by cluster_id in first-appearance order.
+    Per group: rng = random.Random(f"{seed}:{cluster_id if cluster_id is not None else 'noise'}");
+    picked = sorted(rng.sample(range(len(group)), min(per_cluster, len(group)))); keep group[i] for i
+    in picked. Groups concatenated in order. ValueError when per_cluster &lt; 1."""
+
+def export_files(root: Path, *, per_cluster: int = DEFAULT_PER_CLUSTER, seed: int = DEFAULT_SEED,
+                 force: bool = False) -&gt; dict:
+    """Reads difficulty_dir(root) / RATINGS_FILE (FileNotFoundError becomes ValueError(f"no ratings
+    file at {path}; run skill-difficulty rate first")). Refuses with ValueError(f"{spot} already
+    exists and may hold your answers; pass --force to replace it") when spotcheck.csv exists and not
+    force, before writing anything. Writes RATINGS_CSV (all ratings, file order; difficulty "" when
+    None; cluster_id "" when None) and SPOTCHECK_CSV (sample rows, the last three columns empty)
+    with fileio.write_csv_atomic. Returns {"ratings_csv": str, "spotcheck_csv": str,
+    "n_ratings": int, "n_sample": int}."""</code></pre>
+
+      <h3 id="I-8">I-8 · <code>src/getwork/difficulty/cli.py</code> (new) and the console script</h3>
+<pre><code># pyproject.toml [project.scripts]
+skill-difficulty = "getwork.difficulty.cli:main"
+
+EXIT_OK, EXIT_FAILED_BATCHES, EXIT_USAGE, EXIT_FATAL = 0, 1, 2, 3
+USER_RUN_VAR: str = "USER_RUN_VOYAGER"
+TAXONOMY_FILE: str = "taxonomy.json"
+REASONING_CHOICES: list[str] = ["none", "low", "medium", "high", "omit"]
+GATE_MESSAGE: str = ("skill-difficulty rate makes real model calls and is user-run only; "
+                     "set USER_RUN_VOYAGER=1 yourself (run skill-difficulty plan first)")
+
+# skill-difficulty plan   [--artifacts-dir DIR] [--max-batch N] [--model M]
+# skill-difficulty rate   [--artifacts-dir DIR] [--max-batch N] [--max-tokens N]
+#                         [--reasoning-effort {none,low,medium,high,omit}] [--force]
+#                         [--backend B] [--model M] [--env-file F] [--extra-body JSON]   (llm_factory.add_llm_args)
+# skill-difficulty export [--artifacts-dir DIR] [--per-cluster N] [--seed S] [--force]
+# --artifacts-dir defaults to paths.DEFAULT_ARTIFACTS_DIR and must be the run folder itself
+# (for example artifacts_trial/v6); --max-batch defaults to MAX_BATCH_SKILLS.
+
+def main(argv: list[str] | None = None, *, llm_client: LLMClient | None = None,
+         environ: Mapping[str, str] | None = None, sleep: Callable[[float], None] = time.sleep,
+         now: Callable[[], datetime] | None = None) -&gt; int:
+    """Exit codes: 0 ok; 1 rate finished with failed batches (file written); 2 usage, gate, config
+    or input error ("error: ..." on stderr, redacted); 3 fatal LLM error. plan prints the make_plan
+    dict as one JSON line on stdout and one line on stderr:
+      f"plan: {calls} model calls (one per batch), at most {max_calls} with validation retries, {n_skills} skills; no call was made"
+    rate prints the rate_tree summary as one JSON line on stdout; export prints the export_files dict.
+    now defaults to datetime.now(timezone.utc)."""</code></pre>
+
+      <h3 id="I-9">I-9 · Web API field and front-end modules</h3>
+<pre><code># src/getwork/webapp/models.py (additions)
+Difficulty = Literal["easy", "medium", "hard"]
+
+class SkillDifficulty(BaseModel):
+    """Difficulty ratings of the query posting's skills, posting_to_resume only (CC-22, ADR-43)."""
+    version: str                      # RatingsFile.version
+    prompt_version: str
+    model: str
+    ratings: dict[str, Difficulty]    # key: a skill exactly as in MatchResponse.query.skills; unrated skills absent
+
+class MatchResponse(BaseModel):
+    ...                                               # existing fields unchanged
+    skill_difficulty: SkillDifficulty | None = None   # last field
+
+# src/getwork/webapp/api.py
+def create_app(engine, explainer, *, static_dir=None, secrets=(), chat=None,
+               difficulty: DifficultyIndex | None = None) -&gt; FastAPI
+# /api/match sets skill_difficulty only when difficulty is not None and request.direction ==
+# "posting_to_resume": SkillDifficulty(version=d.data.version, prompt_version=d.data.prompt_version,
+#   model=d.data.model, ratings=d.for_skills(s.skill for s in result.query.skills))</code></pre>
+<pre><code>// src/web/src/skillPlot.js (new; pure functions, no React)
+export const LEVELS = ["easy", "medium", "hard", "unrated"];
+export const LEVEL_LABELS = { easy: "Easy", medium: "Medium", hard: "Hard", unrated: "Unrated" };
+export const STATUS_LABELS = { shared: "Shared", related: "Related", missing: "Missing" };
+export const LEGEND = {
+  shared: "Shared: the resume lists this skill (full match)",
+  related: "Related: the resume lists a skill from the same skill group (partial match)",
+  missing: "Missing: no shared or related skill",
+};
+export const PLOT_HEADING = "Why candidates rank where they do";
+export const PLOT_INTRO =
+  "Each row is a candidate, in the order the system ranked them; rows are not sorted by the number of matched skills. Each column is a skill the posting asks for, grouped by difficulty.";
+export const PLOT_CAPTION = "Skills the posting asks for, by candidate";
+export const NO_RATINGS_NOTE =
+  "Difficulty ratings are not loaded on this server, so every skill is shown as Unrated.";
+
+// [{ skill, level }] : distinct posting skills of matches[0].evidence, grouped in LEVELS order,
+// within a group in the order of response.query.skills (skills not found there go last, in evidence order).
+// [] when there are no matches.
+export function plotColumns(response) {}
+// [{ level, label, count }] : non-empty groups only, LEVELS order.
+export function columnGroups(columns) {}
+// { status: "shared" | "related" | "missing", via: string[], cluster: string | null }
+// related: via = the group's resume_skills, cluster = the group's cluster; otherwise via [] and cluster null.
+export function cellStatus(evidence, skill) {}
+// { shared, related, total, text }; text = `${shared}/${total} skills matched` + (related &gt; 0 ? `, ${related} related` : "")
+export function rowSummary(evidence, columns) {}
+// `${match.rank}. ${display_name}` or `${match.rank}. Unnamed candidate` (UNNAMED_CANDIDATE from candidateCopy.js)
+export function candidateLabel(match) {}
+// null or undefined: NO_RATINGS_NOTE; else
+// `Difficulty levels are estimates by a language model (${sd.model}, prompt ${sd.prompt_version}). Each skill was rated next to the other skills in its skill group, so levels compare best within a group. Unrated skills are outside the rated skill list.`
+export function difficultyNote(skillDifficulty) {}
+
+// Added by T-14 (tooltip), not before:
+// shared: `${skill}: shared`; related: `${skill}: related via ${cell.via.join(", ")} (${cell.cluster})`; missing: `${skill}: missing`
+export function cellDetail(skill, cell) {}
+
+// src/web/src/components/SkillDotPlot.jsx (new)
+export default function SkillDotPlot({ response }) {}   // null unless posting_to_resume, &gt;= 1 match, &gt;= 1 column</code></pre>
+<pre><code>/* tokens.css additions (semantic roles, after --chip-other-fg) */
+  --dot-shared: var(--color-maroon);
+  --dot-related-fill: var(--color-gold);
+  --dot-related-border: var(--color-maroon);
+  --dot-missing: var(--color-gray-3);
+
+// pairs.js NON_TEXT_PAIRS additions
+  ["--dot-shared", "--surface", NON_TEXT],
+  ["--dot-related-border", "--surface", NON_TEXT],
+  ["--dot-missing", "--surface", NON_TEXT],</code></pre>
+
+      <h3>Files</h3>
+<div class="tree"><span class="dir">src/getwork/</span>
+├── <span class="file">paths.py</span>                       <span class="comment"># modified: difficulty_dir (T-1)</span>
+├── <span class="dir">difficulty/</span>                    <span class="comment"># new package</span>
+│   ├── <span class="file">__init__.py</span>                <span class="comment"># new, empty (T-1)</span>
+│   ├── <span class="file">store.py</span>                   <span class="comment"># new (T-1)</span>
+│   ├── <span class="file">batches.py</span>                 <span class="comment"># new (T-5)</span>
+│   ├── <span class="dir">prompts/</span><span class="file">difficulty_v1.md</span>      <span class="comment"># new (T-5)</span>
+│   ├── <span class="file">index.py</span>                   <span class="comment"># new (T-6)</span>
+│   ├── <span class="file">rate.py</span>                    <span class="comment"># new (T-8)</span>
+│   ├── <span class="file">runner.py</span>                  <span class="comment"># new (T-10)</span>
+│   ├── <span class="file">export.py</span>                  <span class="comment"># new (T-12)</span>
+│   ├── <span class="file">cli.py</span>                     <span class="comment"># new (T-13)</span>
+│   └── <span class="file">README.md</span>                  <span class="comment"># new runbook (T-13)</span>
+└── <span class="dir">webapp/</span>
+    ├── <span class="file">models.py</span>                  <span class="comment"># modified (T-7)</span>
+    ├── <span class="file">api.py</span>                     <span class="comment"># modified (T-7)</span>
+    └── <span class="file">cli.py</span>                     <span class="comment"># modified (T-7)</span>
+<span class="dir">src/tests/difficulty/</span>               <span class="comment"># new: test_difficulty_{store,batches,index,rate,runner,export,cli}.py</span>
+<span class="dir">src/tests/webapp/</span><span class="file">test_webapp_difficulty.py</span>  <span class="comment"># new (T-7)</span>
+<span class="dir">src/web/</span>
+├── <span class="file">dev-mock.js</span>                    <span class="comment"># modified (T-2)</span>
+└── <span class="dir">src/</span>
+    ├── <span class="file">dev-mock.test.js</span>           <span class="comment"># modified (T-2)</span>
+    ├── <span class="dir">fixtures/</span><span class="file">candidates_plot.json</span>  <span class="comment"># new (T-2)</span>
+    ├── <span class="file">skillPlot.js</span>, <span class="file">skillPlot.test.js</span>  <span class="comment"># new (T-4), extended (T-14)</span>
+    ├── <span class="dir">components/</span><span class="file">SkillDotPlot.jsx</span>, <span class="file">SkillDotPlot.test.jsx</span>  <span class="comment"># new (T-9), extended (T-14)</span>
+    ├── <span class="dir">pages/</span><span class="file">FindPage.jsx</span>, <span class="file">FindPage.test.jsx</span>  <span class="comment"># modified (T-11)</span>
+    ├── <span class="file">a11y.test.jsx</span>              <span class="comment"># modified (T-11)</span>
+    └── <span class="dir">theme/</span><span class="file">dot-plot.css</span>, <span class="file">dot-plot-css.test.js</span> (new), <span class="file">tokens.css</span>, <span class="file">pairs.js</span> (modified)  <span class="comment"># T-3</span>
+<span class="file">pyproject.toml</span>                      <span class="comment"># modified: skill-difficulty script (T-13)</span></div>
+      <p>Python test files carry the <code>test_difficulty_</code> prefix because test folders have no <code>__init__.py</code> and basenames must be unique. Every Python test module starts with <code>pytestmark = pytest.mark.usefixtures("offline")</code> (sockets blocked, cwd is <code>tmp_path</code>), uses <code>FakeLLMClient</code> for any model call, and builds taxonomies with <code>getwork.taxonomy.model.make_taxonomy</code>. No new module under <code>src/getwork/</code> may contain the strings <code>display_name</code> or <code>pseudonym</code> (<a href="../architecture.html#CC-21">CC-21</a> source scan). No new file name may contain "asu" (guardrail test).</p>
+    </section>
+
+    <section id="fixture">
+      <h2>Fixture: <code>src/web/src/fixtures/candidates_plot.json</code> (verbatim)</h2>
+      <p>Generated with the real <code>build_evidence</code> and validated against <code>MatchResponse</code> by the planner. Copy it exactly (T-2). It is data, so it does not count toward T-2's size budget. Candidate 3 has the most matched skills but stays third: the plot must show that.</p>
+      <details>
+        <summary>candidates_plot.json (218 lines)</summary>
+<pre><code>{
+  "match": {
+    "direction": "posting_to_resume",
+    "system": "Full",
+    "query_kind": "corpus",
+    "k": 10,
+    "k_effective": 4,
+    "query": {
+      "id": "j-900",
+      "side": "posting",
+      "title": "Front-end Engineer",
+      "level": "Mid-Senior level",
+      "level_source": "listed",
+      "years_experience": null,
+      "skills": [
+        {"skill": "JavaScript", "cluster": "Web Development", "via": "taxonomy"},
+        {"skill": "React", "cluster": "Web Development", "via": "taxonomy"},
+        {"skill": "CSS", "cluster": "Web Development", "via": "taxonomy"},
+        {"skill": "TypeScript", "cluster": "Web Development", "via": "taxonomy"},
+        {"skill": "Git", "cluster": "Build and Test Automation", "via": "taxonomy"},
+        {"skill": "Jest", "cluster": "Build and Test Automation", "via": "taxonomy"},
+        {"skill": "Docker", "cluster": "DevOps and CI/CD", "via": "taxonomy"},
+        {"skill": "Kubernetes", "cluster": "DevOps and CI/CD", "via": "taxonomy"},
+        {"skill": "Storybook", "cluster": "Other", "via": "default"}
+      ],
+      "incomplete_reason": null
+    },
+    "matches": [
+      {
+        "rank": 1,
+        "id": "r-101",
+        "score": 0.842,
+        "document": {
+          "id": "r-101",
+          "side": "resume",
+          "title": "Front-end Developer",
+          "level": "Mid-Senior level",
+          "level_source": "years",
+          "years_experience": 6.0,
+          "skills": [
+            {"skill": "JavaScript", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "React", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "CSS", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "Vue", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "Git", "cluster": "Build and Test Automation", "via": "taxonomy"},
+            {"skill": "Mocha", "cluster": "Build and Test Automation", "via": "taxonomy"},
+            {"skill": "Python", "cluster": "Core Development Stack", "via": "taxonomy"}
+          ],
+          "incomplete_reason": null
+        },
+        "evidence": {
+          "shared": [
+            {"skill": "JavaScript", "cluster": "Web Development"},
+            {"skill": "React", "cluster": "Web Development"},
+            {"skill": "CSS", "cluster": "Web Development"},
+            {"skill": "Git", "cluster": "Build and Test Automation"}
+          ],
+          "related": [
+            {"cluster": "Web Development", "resume_skills": ["Vue"], "posting_skills": ["TypeScript"]},
+            {"cluster": "Build and Test Automation", "resume_skills": ["Mocha"], "posting_skills": ["Jest"]}
+          ],
+          "gaps": [
+            {"skill": "Docker", "cluster": "DevOps and CI/CD"},
+            {"skill": "Kubernetes", "cluster": "DevOps and CI/CD"},
+            {"skill": "Storybook", "cluster": "Other"}
+          ],
+          "level": {"resume": "Mid-Senior level", "posting": "Mid-Senior level", "relation": "same"},
+          "title_overlap": ["end", "front"]
+        },
+        "display_name": "Priya Nair"
+      },
+      {
+        "rank": 2,
+        "id": "r-102",
+        "score": 0.815,
+        "document": {
+          "id": "r-102",
+          "side": "resume",
+          "title": "Full Stack Engineer",
+          "level": "Associate",
+          "level_source": "years",
+          "years_experience": 3.0,
+          "skills": [
+            {"skill": "JavaScript", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "TypeScript", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "Angular", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "Jest", "cluster": "Build and Test Automation", "via": "taxonomy"},
+            {"skill": "Docker", "cluster": "DevOps and CI/CD", "via": "taxonomy"},
+            {"skill": "Jenkins", "cluster": "DevOps and CI/CD", "via": "taxonomy"}
+          ],
+          "incomplete_reason": null
+        },
+        "evidence": {
+          "shared": [
+            {"skill": "JavaScript", "cluster": "Web Development"},
+            {"skill": "TypeScript", "cluster": "Web Development"},
+            {"skill": "Jest", "cluster": "Build and Test Automation"},
+            {"skill": "Docker", "cluster": "DevOps and CI/CD"}
+          ],
+          "related": [
+            {"cluster": "Web Development", "resume_skills": ["Angular"], "posting_skills": ["React", "CSS"]},
+            {"cluster": "DevOps and CI/CD", "resume_skills": ["Jenkins"], "posting_skills": ["Kubernetes"]}
+          ],
+          "gaps": [
+            {"skill": "Git", "cluster": "Build and Test Automation"},
+            {"skill": "Storybook", "cluster": "Other"}
+          ],
+          "level": {"resume": "Associate", "posting": "Mid-Senior level", "relation": "adjacent"},
+          "title_overlap": ["engineer"]
+        },
+        "display_name": "Marcus Webb"
+      },
+      {
+        "rank": 3,
+        "id": "r-103",
+        "score": 0.798,
+        "document": {
+          "id": "r-103",
+          "side": "resume",
+          "title": "Junior Front-end Developer",
+          "level": "Entry level",
+          "level_source": "years",
+          "years_experience": 1.0,
+          "skills": [
+            {"skill": "JavaScript", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "React", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "CSS", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "TypeScript", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "Git", "cluster": "Build and Test Automation", "via": "taxonomy"},
+            {"skill": "Jest", "cluster": "Build and Test Automation", "via": "taxonomy"},
+            {"skill": "Docker", "cluster": "DevOps and CI/CD", "via": "taxonomy"},
+            {"skill": "Helm", "cluster": "DevOps and CI/CD", "via": "taxonomy"}
+          ],
+          "incomplete_reason": null
+        },
+        "evidence": {
+          "shared": [
+            {"skill": "JavaScript", "cluster": "Web Development"},
+            {"skill": "React", "cluster": "Web Development"},
+            {"skill": "CSS", "cluster": "Web Development"},
+            {"skill": "TypeScript", "cluster": "Web Development"},
+            {"skill": "Git", "cluster": "Build and Test Automation"},
+            {"skill": "Jest", "cluster": "Build and Test Automation"},
+            {"skill": "Docker", "cluster": "DevOps and CI/CD"}
+          ],
+          "related": [{"cluster": "DevOps and CI/CD", "resume_skills": ["Helm"], "posting_skills": ["Kubernetes"]}],
+          "gaps": [{"skill": "Storybook", "cluster": "Other"}],
+          "level": {"resume": "Entry level", "posting": "Mid-Senior level", "relation": "different"},
+          "title_overlap": ["end", "front"]
+        },
+        "display_name": "Elena Rossi"
+      },
+      {
+        "rank": 4,
+        "id": "r-104",
+        "score": 0.771,
+        "document": {
+          "id": "r-104",
+          "side": "resume",
+          "title": "Web Designer",
+          "level": "Associate",
+          "level_source": "years",
+          "years_experience": 4.0,
+          "skills": [
+            {"skill": "HTML", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "jQuery", "cluster": "Web Development", "via": "taxonomy"},
+            {"skill": "SQL", "cluster": "Database Management", "via": "taxonomy"}
+          ],
+          "incomplete_reason": null
+        },
+        "evidence": {
+          "shared": [],
+          "related": [
+            {
+              "cluster": "Web Development",
+              "resume_skills": ["HTML", "jQuery"],
+              "posting_skills": ["JavaScript", "React", "CSS", "TypeScript"]
+            }
+          ],
+          "gaps": [
+            {"skill": "Git", "cluster": "Build and Test Automation"},
+            {"skill": "Jest", "cluster": "Build and Test Automation"},
+            {"skill": "Docker", "cluster": "DevOps and CI/CD"},
+            {"skill": "Kubernetes", "cluster": "DevOps and CI/CD"},
+            {"skill": "Storybook", "cluster": "Other"}
+          ],
+          "level": {"resume": "Associate", "posting": "Mid-Senior level", "relation": "adjacent"},
+          "title_overlap": []
+        },
+        "display_name": "Tomas Novak"
+      }
+    ],
+    "notes": [],
+    "provenance": {
+      "alias_table_version": "sha256:000000000001",
+      "taxonomy_version": "sha256:000000000002",
+      "serialization_version": "ser_v1+summary",
+      "relabel_mode": "lookup_only",
+      "embedding": null,
+      "demo": false
+    },
+    "skill_difficulty": {
+      "version": "sha256:fixture00001",
+      "prompt_version": "difficulty_v1",
+      "model": "fixture-model",
+      "ratings": {
+        "JavaScript": "medium",
+        "React": "medium",
+        "CSS": "easy",
+        "TypeScript": "medium",
+        "Git": "easy",
+        "Jest": "easy",
+        "Docker": "medium",
+        "Kubernetes": "hard"
+      }
+    }
+  }
+}</code></pre>
+      </details>
+      <p id="expected"><strong>Expected plot for this fixture</strong> (used by AC-21 to AC-23, AC-28):</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Row</th><th>Count text</th><th>Easy: CSS, Git, Jest</th><th>Medium: JavaScript, React, TypeScript, Docker</th><th>Hard: Kubernetes</th><th>Unrated: Storybook</th></tr></thead>
+          <tbody>
+            <tr><td>1. Priya Nair</td><td>4/9 skills matched, 2 related</td><td>shared, shared, related (Mocha)</td><td>shared, shared, related (Vue), missing</td><td>missing</td><td>missing</td></tr>
+            <tr><td>2. Marcus Webb</td><td>4/9 skills matched, 3 related</td><td>related (Angular), missing, shared</td><td>shared, related (Angular), shared, shared</td><td>related (Jenkins)</td><td>missing</td></tr>
+            <tr><td>3. Elena Rossi</td><td>7/9 skills matched, 1 related</td><td>shared, shared, shared</td><td>shared, shared, shared, shared</td><td>related (Helm)</td><td>missing</td></tr>
+            <tr><td>4. Tomas Novak</td><td>0/9 skills matched, 4 related</td><td>related (HTML, jQuery), missing, missing</td><td>related (HTML, jQuery), related (HTML, jQuery), related (HTML, jQuery), missing</td><td>missing</td><td>missing</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>With <code>skill_difficulty: null</code> the columns are one Unrated group in query order: JavaScript, React, CSS, TypeScript, Git, Jest, Docker, Kubernetes, Storybook.</p>
+    </section>
+
+    <section id="acceptance">
+      <h2>Acceptance criteria</h2>
+      <p>Each criterion states an observable behavior and the test that proves it. Python paths are under <code>src/tests/</code>; front-end paths under <code>src/web/src/</code>. Ids are stable: append new ones, and mark removed ones with <code>&lt;del&gt;</code> instead of renumbering.</p>
+      <ol>
+        <li id="AC-1"><strong>AC-1</strong>: <code>make_batches</code> returns one batch per cluster in id order with the member order kept and ids <code>c{id}</code>; a cluster larger than <code>max_skills</code> is cut into consecutive parts <code>c{id}-p1</code>, <code>c{id}-p2</code>, ...; noise skills form <code>noise</code> batches with <code>cluster_id=None</code> and cluster <code>"Other"</code>; every taxonomy skill is in exactly one batch; <code>max_skills=0</code> raises <code>ValueError</code>. <em>Test:</em> <code>difficulty/test_difficulty_batches.py::test_make_batches_one_per_cluster</code>, <code>::test_make_batches_splits_and_noise</code></li>
+        <li id="AC-2"><strong>AC-2</strong>: the prompt <code>difficulty_v1</code> is the verbatim text of this spec (it contains "working proficiency", "less than about 1 month", "about 1 to 6 months", "more than about 6 months", "exactly once"); <code>prompt_sha256</code> is the SHA-256 of that text; <code>build_user_message</code> gives the group line, the count line and each skill once in order, and the noise group line for noise. <em>Test:</em> <code>difficulty/test_difficulty_batches.py::test_prompt_defines_rubric</code>, <code>::test_user_message_lists_every_skill</code></li>
+        <li id="AC-3"><strong>AC-3</strong>: <code>parse_ratings</code> accepts a reply that rates each listed skill once (skill matched by <code>normalize_key</code>, so <code>"react "</code> matches <code>React</code>; level <code>" Hard"</code> becomes <code>"hard"</code>; a fenced or think-prefixed reply is accepted) and returns the batch's own spellings as keys. <em>Test:</em> <code>difficulty/test_difficulty_batches.py::test_parse_accepts_exact_set</code></li>
+        <li id="AC-4"><strong>AC-4</strong>: <code>parse_ratings</code> raises <code>ValueError</code> with the I-3 messages for: a missing skill, an extra skill, both (one message, missing part first), a repeated skill, a level outside easy, medium, hard, a non-object item, a non-list <code>ratings</code>, and non-JSON; a list of 12 missing skills names 10 and says "and 2 more". <em>Test:</em> <code>difficulty/test_difficulty_batches.py::test_parse_rejects_missing_and_extra</code>, <code>::test_parse_rejects_duplicate_and_bad_level</code>, <code>::test_parse_rejects_bad_shape</code></li>
+        <li id="AC-5"><strong>AC-5</strong>: with valid replies <code>rate_batches</code> makes exactly one call per batch, each request has the prompt as <code>system</code>, the batch message as <code>user</code>, <code>temperature == 0</code>, <code>response_schema is None</code>, and the configured model, <code>max_tokens</code> and <code>reasoning_effort</code>; the result has one <code>Rating</code> per skill in batch then member order and an ok <code>BatchOutcome</code> per batch with <code>calls == 1</code>; the "rated" log line has the I-5 format. <em>Test:</em> <code>difficulty/test_difficulty_rate.py::test_one_call_per_batch_at_temperature_zero</code></li>
+        <li id="AC-6"><strong>AC-6</strong>: a reply missing a skill is retried with the rejection text appended to the user message, and the second, valid reply is used (<code>calls == 2</code>, one "rejected batch" log line); three rejected replies mark the batch failed with reason <code>"replies rejected"</code>, <code>last_error</code> set, and its skills at <code>difficulty=None</code> while the next batch is still rated; a <code>FatalLLMError</code> propagates. <em>Test:</em> <code>difficulty/test_difficulty_rate.py::test_retry_with_feedback_then_success</code>, <code>::test_failed_batch_after_three_rejections</code>, <code>::test_fatal_error_propagates</code></li>
+        <li id="AC-7"><strong>AC-7</strong>: <code>write_ratings</code> then <code>read_ratings</code> returns an equal <code>RatingsFile</code>; the JSON has the S-1 keys including <code>format</code>, <code>scope_note</code>, <code>n_skills</code> and <code>counts</code>; the version is stable across calls and changes when one difficulty changes; a hand-edited difficulty (version left as is) raises the version-mismatch <code>ValueError</code>; a wrong <code>format</code> or a missing key raises the malformed <code>ValueError</code>; every inconsistency listed for <code>make_ratings_file</code> raises <code>ValueError</code>. <em>Test:</em> <code>difficulty/test_difficulty_store.py::test_round_trip_and_version</code>, <code>::test_read_rejects_tampered_or_malformed</code>, <code>::test_make_rejects_inconsistent_content</code></li>
+        <li id="AC-8"><strong>AC-8</strong>: <code>make_plan</code> on a 3-cluster taxonomy gives <code>calls == 3</code>, <code>max_calls == 9</code> and the I-6 keys exactly; <code>open_log</code> called twice with the same time returns <code>rate_..._2.log</code> the second time and leaves the first file's content unchanged. <em>Test:</em> <code>difficulty/test_difficulty_runner.py::test_make_plan_counts</code>, <code>::test_open_log_never_overwrites</code></li>
+        <li id="AC-9"><strong>AC-9</strong>: <code>rate_tree</code> with a fake client writes <code>difficulty/skill_difficulty.json</code> (taxonomy and alias versions from the taxonomy, <code>prompt_version</code>, <code>prompt_sha256</code>, model, backend, temperature 0) and a log whose first line starts with <code>plan: </code> and was written before the first model call (the fake's handler reads the log file); an existing output without <code>force</code> raises <code>ValueError</code> and creates no log; a failed batch still writes the file and returns code 1; a <code>FatalLLMError</code> leaves no ratings file, a <code>fatal: </code> log line, and propagates. <em>Test:</em> <code>difficulty/test_difficulty_runner.py::test_rate_tree_writes_file_and_log</code>, <code>::test_rate_tree_refuses_existing_output</code>, <code>::test_rate_tree_failure_modes</code></li>
+        <li id="AC-10"><strong>AC-10</strong>: <code>skill-difficulty plan</code> with <code>environ={}</code> and an <code>llm_client</code> that fails the test if called exits 0, prints the plan JSON on stdout and the I-8 plan line on stderr, and creates no file or directory under the tree. <em>Test:</em> <code>difficulty/test_difficulty_cli.py::test_plan_is_offline</code></li>
+        <li id="AC-11"><strong>AC-11</strong>: <code>skill-difficulty rate</code> without <code>USER_RUN_VOYAGER=1</code> in <code>environ</code> exits 2, prints <code>GATE_MESSAGE</code> on stderr, makes no call, and creates no <code>difficulty/</code> folder. <em>Test:</em> <code>difficulty/test_difficulty_cli.py::test_rate_requires_user_run_gate</code></li>
+        <li id="AC-12"><strong>AC-12</strong>: with the gate and a fake client, <code>rate --model m</code> exits 0 and prints the summary JSON; a second run exits 2 without <code>--force</code> and 0 with it, leaving two log files; a run whose fake rejects one batch three times exits 1; a fake raising <code>FatalLLMError</code> exits 3; a missing taxonomy exits 2 with a message naming the path; no <code>--model</code> and no model in <code>environ</code> exits 2. <em>Test:</em> <code>difficulty/test_difficulty_cli.py::test_rate_end_to_end_with_fake</code>, <code>::test_rate_exit_codes</code></li>
+        <li id="AC-13"><strong>AC-13</strong>: <code>export_files</code> writes <code>skill_difficulty.csv</code> with one row per rating and the I-7 columns, and <code>spotcheck.csv</code> with at most <code>per_cluster</code> rated skills per cluster, unrated skills never sampled, empty answer columns, and the same rows for the same seed (a different seed gives a different sample on a 20-skill cluster); an existing <code>spotcheck.csv</code> without <code>force</code> raises <code>ValueError</code> and is left unchanged; no ratings file raises the "run skill-difficulty rate first" <code>ValueError</code>. <em>Test:</em> <code>difficulty/test_difficulty_export.py::test_export_writes_csvs</code>, <code>::test_spotcheck_is_seeded_per_cluster</code>, <code>::test_spotcheck_not_overwritten</code></li>
+        <li id="AC-14"><strong>AC-14</strong>: <code>pyproject.toml</code> maps <code>skill-difficulty</code> to <code>getwork.difficulty.cli:main</code>; <code>skill-difficulty export</code> through <code>main</code> exits 0 and prints the export JSON (and exits 2 on an existing spot-check file); <code>src/getwork/difficulty/README.md</code> names <code>skill-difficulty plan</code>, <code>USER_RUN_VOYAGER=1</code>, <code>skill-difficulty export</code>, <code>spotcheck.csv</code> and the 80% rule. <em>Test:</em> <code>difficulty/test_difficulty_cli.py::test_script_export_and_readme</code></li>
+        <li id="AC-15"><strong>AC-15</strong>: <code>DifficultyIndex.lookup</code> matches by <code>normalize_key</code> (<code>"kubernetes "</code> finds <code>Kubernetes</code>), returns <code>None</code> for an unknown skill and for a skill of a failed batch; <code>for_skills</code> keys by the strings as given and leaves out unrated ones; <code>n_rated</code> counts rated skills. <em>Test:</em> <code>difficulty/test_difficulty_index.py::test_lookup_and_for_skills</code></li>
+        <li id="AC-16"><strong>AC-16</strong>: <code>load_index</code> returns <code>(None, "no ratings file at ...")</code> for a missing file, <code>(None, &lt;malformed message&gt;)</code> for a broken file, <code>(None, "ratings file ... is for taxonomy ..., this tree has ...")</code> for another taxonomy version, and an index with <code>""</code> otherwise; it never raises. <em>Test:</em> <code>difficulty/test_difficulty_index.py::test_load_index_reasons</code></li>
+        <li id="AC-17"><strong>AC-17</strong>: with <code>create_app(..., difficulty=index)</code>, <code>POST /api/match</code> for <code>posting_to_resume</code> returns <code>skill_difficulty</code> with the file's version, prompt version and model, and ratings for exactly the rated query skills keyed by their query spelling; for <code>resume_to_posting</code>, and for any request without an index, the JSON has <code>"skill_difficulty": null</code>; the existing <code>contract.json</code> match still validates. <em>Test:</em> <code>webapp/test_webapp_difficulty.py::test_match_carries_difficulty_for_candidates</code>, <code>::test_no_difficulty_for_jobs_or_without_index</code></li>
+        <li id="AC-18"><strong>AC-18</strong>: <code>webapp serve --artifacts-dir &lt;tree&gt;</code> (fake run callable) loads <code>&lt;resolved root&gt;/difficulty/skill_difficulty.json</code> when its taxonomy version matches and prints <code>Difficulty ratings: &lt;version&gt; (&lt;n&gt; rated skills)</code> on stderr; with no file or a file for another taxonomy it prints one line starting <code>note: skill difficulty ratings not loaded (</code> on stderr, still serves (exit 0), and candidate matches carry <code>null</code>; <code>--demo</code> prints neither line. <em>Test:</em> <code>webapp/test_webapp_difficulty.py::test_serve_loads_ratings_from_tree</code>, <code>::test_serve_notes_missing_or_stale_ratings</code></li>
+        <li id="AC-19"><strong>AC-19</strong>: <code>src/web/src/fixtures/candidates_plot.json</code> key <code>match</code> validates as <code>MatchResponse</code>, has direction <code>posting_to_resume</code> and at least 4 matches, every match's <code>evidence</code> equals <code>build_evidence("posting_to_resume", query, document).model_dump()</code>, its ratings use all three levels, at least one query skill has no rating, and the matches together contain shared, related and gap skills. <em>Test:</em> <code>webapp/test_webapp_difficulty.py::test_candidates_plot_fixture_matches_backend</code></li>
+        <li id="AC-20"><strong>AC-20</strong>: the dev mock answers <code>POST /api/match</code> with <code>candidates_plot.match</code> when the request body has <code>direction: "posting_to_resume"</code>, and with <code>contract.match</code> otherwise (including no body); the existing dev-mock tests still pass. <em>Test:</em> <code>dev-mock.test.js</code> "serves the candidates plot fixture for candidate searches"</li>
+        <li id="AC-21"><strong>AC-21</strong>: on the fixture, <code>plotColumns</code> gives CSS, Git, Jest (easy), JavaScript, React, TypeScript, Docker (medium), Kubernetes (hard), Storybook (unrated) and <code>columnGroups</code> gives Easy 3, Medium 4, Hard 1, Unrated 1; with <code>skill_difficulty: null</code> every column is unrated in query order and there is one group; with no matches it returns <code>[]</code>. <em>Test:</em> <code>skillPlot.test.js</code> "columns are grouped by difficulty in posting order", "without ratings every column is unrated"</li>
+        <li id="AC-22"><strong>AC-22</strong>: on the fixture, <code>cellStatus</code> gives the statuses of the <a href="#expected">expected table</a> (with <code>via</code> and <code>cluster</code> for related cells), and <code>rowSummary(...).text</code> gives the four count texts; <code>candidateLabel</code> gives <code>"1. Priya Nair"</code>, and <code>"5. Unnamed candidate"</code> for a match with rank 5 and no name. <em>Test:</em> <code>skillPlot.test.js</code> "cell status comes from the evidence", "row summary counts shared and related"</li>
+        <li id="AC-23"><strong>AC-23</strong>: <code>SkillDotPlot</code> on the fixture renders a table whose body rows are, in order, "1. Priya Nair", "2. Marcus Webb", "3. Elena Rossi", "4. Tomas Novak" (the row with 7 matched skills stays third), each with its count text; the header has group cells Easy, Medium, Hard, Unrated with <code>colSpan</code> 3, 4, 1, 1 and nine skill headers in the AC-21 order; every dot cell has <code>data-status</code>, a span with class <code>dot dot-{status}</code> and <code>aria-hidden="true"</code>, and a <code>.sr-only</code> label from <code>STATUS_LABELS</code>; the first column of each group has <code>group-start</code>; it renders nothing for <code>resume_to_posting</code>, for no matches, and for a query with no skills. <em>Test:</em> <code>components/SkillDotPlot.test.jsx</code> "rows keep the system ranking", "columns are grouped under difficulty headers", "each cell has a shape and a text label", "renders nothing outside candidate results"</li>
+        <li id="AC-24"><strong>AC-24</strong>: <code>dot-plot.css</code> gives the three statuses different shapes, not only different colors: <code>.dot</code> has <code>border-radius: 50%</code>; <code>.dot-shared</code> fills with <code>var(--dot-shared)</code>; <code>.dot-related</code> uses a <code>linear-gradient</code> with a 50% stop and <code>border-color: var(--dot-related-border)</code>; <code>.dot-missing</code> has a <code>dashed</code> border in <code>var(--dot-missing)</code> and a <code>var(--surface)</code> background; the four tokens resolve to <code>#8C1D40</code>, <code>#FFC627</code>, <code>#8C1D40</code>, <code>#747474</code>; the three outline tokens are in <code>NON_TEXT_PAIRS</code> on <code>--surface</code>, and the existing contrast and forbidden-pair tests pass; no rule uses <code>transform</code>. <em>Test:</em> <code>theme/dot-plot-css.test.js</code> "dot shapes differ without color", "dot tokens are paired for contrast"; <code>theme/theme.test.js</code> (existing)</li>
+        <li id="AC-25"><strong>AC-25</strong>: <code>SkillDotPlot</code> shows the heading <code>PLOT_HEADING</code>, the intro, a legend list labelled "Legend" with the three <code>LEGEND</code> texts each after its dot shape, a scroll region with <code>role="region"</code>, <code>aria-label="Skill match plot"</code> and <code>tabIndex 0</code>, and under the table the <code>difficultyNote</code> text: with the fixture it names <code>fixture-model</code> and <code>difficulty_v1</code> and contains "so levels compare best within a group"; with <code>skill_difficulty: null</code> it is <code>NO_RATINGS_NOTE</code>. <em>Test:</em> <code>components/SkillDotPlot.test.jsx</code> "legend and within-group caveat", "notes when ratings are missing"</li>
+        <li id="AC-26"><strong>AC-26</strong>: on the Find Candidates page, a form search answered with <code>candidates_plot.match</code> shows the plot heading after the "What we understood" card and before the first candidate card; a Find Jobs search with <code>contract.match</code> and a candidate search with zero matches show no plot. <em>Test:</em> <code>pages/FindPage.test.jsx</code> "candidate results show the skill dot plot before the cards", "no dot plot for job results or empty results"</li>
+        <li id="AC-27"><strong>AC-27</strong>: axe (color-contrast disabled, as in the existing tests) finds no violations on candidate results with the plot, both with the fixture ratings and with <code>skill_difficulty: null</code>. <em>Test:</em> <code>a11y.test.jsx</code> "no axe violations with the candidates dot plot"</li>
+        <li id="AC-28"><strong>AC-28</strong> (tooltip; pending user confirmation): every dot cell has a <code>title</code> equal to <code>cellDetail(skill, cell)</code>, for example row 1, TypeScript: <code>"TypeScript: related via Vue (Web Development)"</code>, row 4, CSS: <code>"CSS: related via HTML, jQuery (Web Development)"</code>, row 1, CSS: <code>"CSS: shared"</code>, row 2, Git: <code>"Git: missing"</code>; the <code>.sr-only</code> label of a related cell becomes <code>"Related via Vue (Web Development)"</code> (shared and missing labels unchanged). <em>Test:</em> <code>skillPlot.test.js</code> "cell detail names the resume skill"; <code>components/SkillDotPlot.test.jsx</code> "hover text names the matching resume skill"</li>
+        <li id="AC-29"><strong>AC-29</strong>: the whole suites pass: <code>uv run --offline --frozen pytest -q</code> and <code>npm --prefix src/web test</code>, including the existing guardrail, display-name isolation, contract, theme and style-rule tests. <em>Test:</em> run both commands (checked at the end of T-11 and T-13).</li>
+      </ol>
+    </section>
+
+    <section id="tasks">
+      <h2>Tasks</h2>
+      <p>Each task is at most about 200 changed lines including tests, touches at most about 4 files, and has one concern. Tasks that touch the same file are sequenced. Batches run in order; tasks inside a batch can run in parallel. No task needs the real Voyager run.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Batch</th><th>Task</th><th>Summary</th><th>Depends on</th><th>ACs</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><a href="#T-1">T-1</a></td><td>Ratings file store and <code>paths.difficulty_dir</code></td><td>none</td><td>AC-7</td></tr>
+            <tr><td>1</td><td><a href="#T-2">T-2</a></td><td>Plot fixture and dev-mock route</td><td>none</td><td>AC-20</td></tr>
+            <tr><td>1</td><td><a href="#T-3">T-3</a></td><td>Dot CSS, tokens, contrast pairs</td><td>none</td><td>AC-24</td></tr>
+            <tr><td>2</td><td><a href="#T-4">T-4</a></td><td>Pure plot helpers <code>skillPlot.js</code></td><td>T-2</td><td>AC-21, AC-22</td></tr>
+            <tr><td>2</td><td><a href="#T-5">T-5</a></td><td>Batches, prompt, reply validation</td><td>T-1</td><td>AC-1 to AC-4</td></tr>
+            <tr><td>2</td><td><a href="#T-6">T-6</a></td><td>Lookup index and <code>load_index</code></td><td>T-1</td><td>AC-15, AC-16</td></tr>
+            <tr><td>3</td><td><a href="#T-7">T-7</a></td><td>Web API field and loading in <code>webapp</code></td><td>T-2, T-6</td><td>AC-17 to AC-19</td></tr>
+            <tr><td>3</td><td><a href="#T-8">T-8</a></td><td>Rating loop <code>rate_batches</code></td><td>T-1, T-5</td><td>AC-5, AC-6</td></tr>
+            <tr><td>3</td><td><a href="#T-9">T-9</a></td><td><code>SkillDotPlot</code> component</td><td>T-3, T-4</td><td>AC-23, AC-25</td></tr>
+            <tr><td>4</td><td><a href="#T-10">T-10</a></td><td>Runner: plan, log, write</td><td>T-1, T-5, T-8</td><td>AC-8, AC-9</td></tr>
+            <tr><td>4</td><td><a href="#T-11">T-11</a></td><td>FindPage integration and axe test</td><td>T-9</td><td>AC-26, AC-27, AC-29</td></tr>
+            <tr><td>4</td><td><a href="#T-12">T-12</a></td><td>CSV export and spot-check sample</td><td>T-1</td><td>AC-13</td></tr>
+            <tr><td>5</td><td><a href="#T-13">T-13</a></td><td><code>skill-difficulty</code> CLI, script entry, README</td><td>T-5, T-10, T-12</td><td>AC-10, AC-11, AC-12, AC-14, AC-29</td></tr>
+            <tr><td>5</td><td><a href="#T-14">T-14</a></td><td>Hover tooltip (pending confirmation)</td><td>T-9</td><td>AC-28</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section id="T-1" class="card">
+        <div class="card-header"><span class="badge badge-info">T-1</span><h3>Ratings file store</h3></div>
+        <p><strong>Files:</strong> <code>src/getwork/paths.py</code> (modify), <code>src/getwork/difficulty/__init__.py</code> (new, empty), <code>src/getwork/difficulty/store.py</code> (new), <code>src/tests/difficulty/test_difficulty_store.py</code> (new).</p>
+        <p><strong>Depends on:</strong> none. <strong>Satisfies:</strong> AC-7. <strong>Cites:</strong> <a href="../architecture.html#CC-11">CC-11</a>, <a href="../architecture.html#CC-12">CC-12</a>, <a href="../architecture.html#CC-22">CC-22</a>, <a href="../architecture.html#ADR-43">ADR-43</a>.</p>
+        <p><strong>Interfaces (verbatim from Design):</strong> I-1 and I-2 in full, and S-1.</p>
+<pre><code>def difficulty_dir(root: Path) -&gt; Path:
+    return root / "difficulty"
+
+Difficulty = Literal["easy", "medium", "hard"]
+BatchStatus = Literal["ok", "failed"]
+DIFFICULTY_LEVELS: tuple[str, ...] = ("easy", "medium", "hard")
+FILE_FORMAT: str = "skill_difficulty_v1"
+RATINGS_FILE: str = "skill_difficulty.json"
+SCOPE_NOTE: str = (
+    "Each skill was rated next to the other skills of its cluster, "
+    "so levels are most comparable within a cluster."
+)
+# Rating, BatchOutcome, RatingsFile, ratings_version, make_ratings_file, level_counts,
+# write_ratings, read_ratings: exactly as in I-2.</code></pre>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li>Add <code>difficulty_dir</code> to <code>getwork/paths.py</code> after <code>retrieval_dir</code>.</li>
+          <li>Write <code>store.py</code> per I-2. Imports: stdlib, <code>getwork.fileio</code>, <code>getwork.alias.normalize</code>; nothing from <code>getwork.llm</code>, <code>getwork.webapp</code> or third parties. Use <code>fileio.write_json_atomic</code> and <code>fileio.read_json</code>.</li>
+          <li>JSON mapping: dataclass fields map one to one to the S-1 keys; tuples become lists; <code>write_ratings</code> adds <code>format=FILE_FORMAT</code>, <code>scope_note=SCOPE_NOTE</code>, <code>n_skills=len(ratings)</code> and <code>counts=level_counts(ratings)</code>.</li>
+          <li><code>read_ratings</code>: check that the top level is an object, <code>format</code> equals <code>FILE_FORMAT</code>, every required key exists with the right JSON type (strings, ints or null for <code>cluster_id</code>, float or int for <code>temperature</code>, string or null for <code>reasoning_effort</code> and <code>difficulty</code>), wrap <code>KeyError</code>, <code>TypeError</code> and <code>ValueError</code> from the rebuild in the malformed message, then compare the stored <code>version</code> with the recomputed one.</li>
+          <li>Tests (AC-7): build two batches (one ok with 3 skills, one failed with 2 skills at <code>difficulty=None</code>), write to <code>tmp_path</code>, read back, compare; check <code>counts</code> in the raw JSON; edit one difficulty in the raw JSON and expect the version error; set <code>format</code> to <code>"x"</code> and delete <code>ratings</code> for the malformed error; call <code>make_ratings_file</code> with each inconsistency (bad level, duplicate key differing only by case, unknown batch id, repeated batch id, wrong <code>n_skills</code>, rated skill in a failed batch, unrated skill in an ok batch).</li>
+        </ol>
+      </section>
+
+      <section id="T-2" class="card">
+        <div class="card-header"><span class="badge badge-info">T-2</span><h3>Plot fixture and dev-mock route</h3></div>
+        <p><strong>Files:</strong> <code>src/web/src/fixtures/candidates_plot.json</code> (new), <code>src/web/dev-mock.js</code> (modify), <code>src/web/src/dev-mock.test.js</code> (modify).</p>
+        <p><strong>Depends on:</strong> none. <strong>Satisfies:</strong> AC-20. <strong>Cites:</strong> <a href="../architecture.html#ADR-17">ADR-17</a>, <a href="../architecture.html#CC-18">CC-18</a>.</p>
+        <p><strong>Interfaces:</strong> the <a href="#fixture">fixture</a> verbatim; <code>MatchResponse.skill_difficulty</code> from I-9 (the fixture already carries it).</p>
+<pre><code>// dev-mock.js
+export function mockResponse(method, url, body) {}   // body: the parsed JSON request body, or undefined</code></pre>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li>Copy the fixture exactly (it is validated against the backend later by T-7; do not edit values).</li>
+          <li>In <code>dev-mock.js</code>, read the new fixture like <code>contract.json</code>. <code>mockResponse(method, url, body)</code>: for <code>POST /api/match</code> return <code>{ status: 200, body: candidates.match }</code> when <code>body?.direction === "posting_to_resume"</code>, else the existing <code>contract.match</code>; all other routes unchanged. In <code>mockApiPlugin</code>, collect the request body for <code>POST</code> requests (<code>req.on("data")</code> / <code>req.on("end")</code>), parse it as JSON inside <code>try</code> (invalid JSON gives <code>undefined</code>), then call <code>mockResponse</code>. Update the header comment.</li>
+          <li>Test (AC-20) in <code>dev-mock.test.js</code>: "serves the candidates plot fixture for candidate searches" checks both bodies; the existing tests stay unchanged and pass (they call <code>mockResponse</code> with two arguments).</li>
+        </ol>
+      </section>
+
+      <section id="T-3" class="card">
+        <div class="card-header"><span class="badge badge-info">T-3</span><h3>Dot CSS, tokens, contrast pairs</h3></div>
+        <p><strong>Files:</strong> <code>src/web/src/theme/dot-plot.css</code> (new), <code>src/web/src/theme/tokens.css</code> (modify), <code>src/web/src/theme/pairs.js</code> (modify), <code>src/web/src/theme/dot-plot-css.test.js</code> (new).</p>
+        <p><strong>Depends on:</strong> none. <strong>Satisfies:</strong> AC-24. <strong>Cites:</strong> <a href="../architecture.html#ADR-18">ADR-18</a>.</p>
+        <p><strong>Interfaces (verbatim):</strong></p>
+<pre><code>/* tokens.css additions (semantic roles, after --chip-other-fg) */
+  --dot-shared: var(--color-maroon);
+  --dot-related-fill: var(--color-gold);
+  --dot-related-border: var(--color-maroon);
+  --dot-missing: var(--color-gray-3);
+
+// pairs.js NON_TEXT_PAIRS additions
+  ["--dot-shared", "--surface", NON_TEXT],
+  ["--dot-related-border", "--surface", NON_TEXT],
+  ["--dot-missing", "--surface", NON_TEXT],</code></pre>
+        <p><strong>dot-plot.css (verbatim):</strong></p>
+<pre><code>/* src/web/src/theme/dot-plot.css: skill dot plot on the Find candidates results (skill-dot-plot spec) */
+.dot-plot-scroll {
+  overflow-x: auto;
+  margin: var(--space-2) 0;
+}
+
+.dot-plot {
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+.dot-plot th,
+.dot-plot td {
+  padding: var(--space-1);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.dot-plot tbody th {
+  text-align: left;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.dot-plot-count {
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.dot-plot-skill {
+  vertical-align: bottom;
+}
+
+.dot-plot-skill span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.dot-plot tbody tr {
+  border-top: 1px solid var(--border);
+}
+
+.dot-plot .group-start {
+  border-left: 2px solid var(--border-strong);
+}
+
+.dot {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  vertical-align: middle;
+}
+
+.dot-shared {
+  background: var(--dot-shared);
+  border-color: var(--dot-shared);
+}
+
+.dot-related {
+  background: linear-gradient(90deg, var(--dot-related-fill) 50%, var(--surface) 50%);
+  border-color: var(--dot-related-border);
+}
+
+.dot-missing {
+  background: var(--surface);
+  border: 2px dashed var(--dot-missing);
+}
+
+.dot-legend {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-1) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.dot-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.dot-plot-note {
+  color: var(--text-secondary);
+  font-size: var(--text-small);
+}</code></pre>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li>Add the tokens and pairs exactly. Do not add a pair with <code>--dot-related-fill</code> (gold on white is a forbidden pair; the gold sits inside a maroon ring). No <code>transform</code> anywhere: the global reduced-motion rule sets <code>transform: none</code>, which would undo a rotation, so the vertical headers use <code>writing-mode</code> only.</li>
+          <li>Test (AC-24) in <code>dot-plot-css.test.js</code>, following <code>home-css.test.js</code> (read and parse the CSS, resolve tokens through <code>var()</code>): "dot shapes differ without color" checks the four rule bodies of AC-24 and that no rule declares <code>transform</code>; "dot tokens are paired for contrast" checks the four resolved hex values and the three <code>NON_TEXT_PAIRS</code> entries. Run <code>npm --prefix src/web test</code>: <code>theme.test.js</code> and <code>style-rules.test.js</code> must still pass.</li>
+        </ol>
+      </section>
+
+      <section id="T-4" class="card">
+        <div class="card-header"><span class="badge badge-info">T-4</span><h3>Pure plot helpers</h3></div>
+        <p><strong>Files:</strong> <code>src/web/src/skillPlot.js</code> (new), <code>src/web/src/skillPlot.test.js</code> (new).</p>
+        <p><strong>Depends on:</strong> T-2 (fixture). <strong>Satisfies:</strong> AC-21, AC-22. <strong>Cites:</strong> <a href="../architecture.html#ADR-43">ADR-43</a>, <a href="../architecture.html#CC-18">CC-18</a>.</p>
+        <p><strong>Interfaces (verbatim from I-9):</strong></p>
+<pre><code>export const LEVELS = ["easy", "medium", "hard", "unrated"];
+export const LEVEL_LABELS = { easy: "Easy", medium: "Medium", hard: "Hard", unrated: "Unrated" };
+export const STATUS_LABELS = { shared: "Shared", related: "Related", missing: "Missing" };
+export const LEGEND = {
+  shared: "Shared: the resume lists this skill (full match)",
+  related: "Related: the resume lists a skill from the same skill group (partial match)",
+  missing: "Missing: no shared or related skill",
+};
+export const PLOT_HEADING = "Why candidates rank where they do";
+export const PLOT_INTRO =
+  "Each row is a candidate, in the order the system ranked them; rows are not sorted by the number of matched skills. Each column is a skill the posting asks for, grouped by difficulty.";
+export const PLOT_CAPTION = "Skills the posting asks for, by candidate";
+export const NO_RATINGS_NOTE =
+  "Difficulty ratings are not loaded on this server, so every skill is shown as Unrated.";
+
+export function plotColumns(response) {}      // [{ skill, level }]
+export function columnGroups(columns) {}       // [{ level, label, count }]
+export function cellStatus(evidence, skill) {} // { status, via, cluster }
+export function rowSummary(evidence, columns) {} // { shared, related, total, text }
+export function candidateLabel(match) {}
+export function difficultyNote(skillDifficulty) {}</code></pre>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li>Implement each function as specified in I-9 and in <a href="#design">Design, Columns, rows and cells</a>. Column skills come from <code>response.matches[0].evidence</code> in this order before grouping: shared, then each related group's <code>posting_skills</code>, then gaps; then sort stably by the first index of the exact string in <code>response.query.skills.map(s =&gt; s.skill)</code> (not found = after all found), then group by level. Use <code>UNNAMED_CANDIDATE</code> from <code>candidateCopy.js</code>; treat a blank <code>display_name</code> like a missing one, as <code>MatchCard</code> does.</li>
+          <li><code>rowSummary</code>: <code>shared</code> = columns whose status is shared, <code>related</code> = columns whose status is related, <code>total = columns.length</code>.</li>
+          <li><code>difficultyNote</code>: <code>skill_difficulty</code> may be <code>null</code> or missing (older session snapshots); both give <code>NO_RATINGS_NOTE</code>.</li>
+          <li>Tests (AC-21, AC-22) against <code>fixtures/candidates_plot.json</code> and the <a href="#expected">expected table</a>, plus a copy with <code>skill_difficulty: null</code>, one with <code>matches: []</code>, and a match with rank 5 and no name.</li>
+        </ol>
+      </section>
+
+      <section id="T-5" class="card">
+        <div class="card-header"><span class="badge badge-info">T-5</span><h3>Batches, prompt, reply validation</h3></div>
+        <p><strong>Files:</strong> <code>src/getwork/difficulty/batches.py</code> (new), <code>src/getwork/difficulty/prompts/difficulty_v1.md</code> (new), <code>src/tests/difficulty/test_difficulty_batches.py</code> (new).</p>
+        <p><strong>Depends on:</strong> T-1 (<code>Difficulty</code>, <code>DIFFICULTY_LEVELS</code>). <strong>Satisfies:</strong> AC-1, AC-2, AC-3, AC-4. <strong>Cites:</strong> <a href="../architecture.html#CC-10">CC-10</a>, <a href="../architecture.html#CC-14">CC-14</a>, <a href="../architecture.html#ADR-43">ADR-43</a>.</p>
+        <p><strong>Interfaces (verbatim from I-3):</strong></p>
+<pre><code>PROMPT_VERSION: str = "difficulty_v1"
+MAX_BATCH_SKILLS: int = 200
+NOISE_BATCH: str = "noise"
+NOISE_GROUP_LINE: str = "GROUP: none (these skills fit no group)"
+MAX_LISTED_NAMES: int = 10
+
+@dataclass(frozen=True)
+class Batch:
+    batch_id: str               # "c{id}", "c{id}-p{part}", "noise" or "noise-p{part}" (part from 1)
+    cluster_id: int | None      # None for noise
+    cluster: str                # cluster name, or "Other" for noise
+    skills: tuple[str, ...]     # taxonomy member order
+
+def make_batches(tax: Taxonomy, max_skills: int = MAX_BATCH_SKILLS) -&gt; list[Batch]
+def load_prompt(version: str = PROMPT_VERSION) -&gt; str
+def prompt_sha256(version: str = PROMPT_VERSION) -&gt; str
+def build_user_message(batch: Batch) -&gt; str
+def parse_ratings(text: str, batch: Batch) -&gt; dict[str, Difficulty]
+# Behavior, messages and check order: exactly as the I-3 docstrings.</code></pre>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li>Write the prompt file with the exact text of <a href="#rating-step">Rating step</a> (keep line breaks; end with a newline).</li>
+          <li><code>parse_ratings</code> starts with <code>getwork.llm.validated.parse_json_object</code> (which strips think blocks and code fences). Match by <code>getwork.alias.normalize.normalize_key</code>. Names in messages use the reply's spelling for extra and repeated skills and the batch's spelling for missing skills.</li>
+          <li>Tests: taxonomies from <code>make_taxonomy</code> (three clusters, one with 5 skills cut by <code>max_skills=2</code> into 3 parts, plus two noise skills). For AC-4 build replies with <code>json.dumps</code>.</li>
+        </ol>
+      </section>
+
+      <section id="T-6" class="card">
+        <div class="card-header"><span class="badge badge-info">T-6</span><h3>Lookup index and load_index</h3></div>
+        <p><strong>Files:</strong> <code>src/getwork/difficulty/index.py</code> (new), <code>src/tests/difficulty/test_difficulty_index.py</code> (new).</p>
+        <p><strong>Depends on:</strong> T-1. <strong>Satisfies:</strong> AC-15, AC-16. <strong>Cites:</strong> <a href="../architecture.html#CC-2">CC-2</a>, <a href="../architecture.html#CC-12">CC-12</a>, <a href="../architecture.html#CC-22">CC-22</a>.</p>
+        <p><strong>Interfaces (verbatim from I-4):</strong></p>
+<pre><code>class DifficultyIndex:
+    def __init__(self, data: RatingsFile) -&gt; None: ...
+    @property
+    def data(self) -&gt; RatingsFile: ...
+    @property
+    def n_rated(self) -&gt; int:            # ratings whose difficulty is not None
+    def lookup(self, skill: str) -&gt; Difficulty | None:
+        """By normalize_key; None for an unknown skill or one whose batch failed."""
+    def for_skills(self, skills: Iterable[str]) -&gt; dict[str, Difficulty]:
+        """{skill exactly as given: level} for the rated ones only; unrated skills are left out."""
+
+def load_index(root: Path, taxonomy_version: str) -&gt; tuple[DifficultyIndex | None, str]:
+    """(index, "") when paths.difficulty_dir(root) / RATINGS_FILE reads and its taxonomy_version
+    equals taxonomy_version. Otherwise (None, reason), reason exactly one of:
+      f"no ratings file at {path}"                                   (file missing)
+      f"{exc}"                                                       (ValueError or OSError from read_ratings)
+      f"ratings file {path} is for taxonomy {file_version}, this tree has {taxonomy_version}"
+    Never raises for a bad file."""</code></pre>
+        <p><strong>Instructions:</strong> no imports from <code>getwork.llm</code>, <code>getwork.webapp</code> or <code>openai</code> (the web app imports this module). Tests write files with <code>store.write_ratings</code> under <code>tmp_path / "difficulty"</code>, and a broken file as plain text <code>"{"</code>.</p>
+      </section>
+
+      <section id="T-7" class="card">
+        <div class="card-header"><span class="badge badge-info">T-7</span><h3>Web API field and loading in webapp</h3></div>
+        <p><strong>Files:</strong> <code>src/getwork/webapp/models.py</code>, <code>src/getwork/webapp/api.py</code>, <code>src/getwork/webapp/cli.py</code> (modify), <code>src/tests/webapp/test_webapp_difficulty.py</code> (new).</p>
+        <p><strong>Depends on:</strong> T-2 (fixture), T-6 (index). <strong>Satisfies:</strong> AC-17, AC-18, AC-19. <strong>Cites:</strong> <a href="../architecture.html#CC-18">CC-18</a>, <a href="../architecture.html#CC-21">CC-21</a>, <a href="../architecture.html#CC-22">CC-22</a>, <a href="../architecture.html#ADR-28">ADR-28</a>, <a href="../architecture.html#ADR-43">ADR-43</a>.</p>
+        <p><strong>Interfaces (verbatim from I-9 and I-4):</strong></p>
+<pre><code># models.py
+Difficulty = Literal["easy", "medium", "hard"]
+
+class SkillDifficulty(BaseModel):
+    """Difficulty ratings of the query posting's skills, posting_to_resume only (CC-22, ADR-43)."""
+    version: str                      # RatingsFile.version
+    prompt_version: str
+    model: str
+    ratings: dict[str, Difficulty]    # key: a skill exactly as in MatchResponse.query.skills; unrated skills absent
+
+class MatchResponse(BaseModel):
+    ...                                               # existing fields unchanged
+    skill_difficulty: SkillDifficulty | None = None   # last field
+
+# api.py
+def create_app(engine, explainer, *, static_dir=None, secrets=(), chat=None,
+               difficulty: DifficultyIndex | None = None) -&gt; FastAPI
+
+# from getwork.difficulty.index
+def load_index(root: Path, taxonomy_version: str) -&gt; tuple[DifficultyIndex | None, str]</code></pre>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li><code>models.py</code>: add <code>Difficulty</code> and <code>SkillDifficulty</code> and the last field on <code>MatchResponse</code>. Do not import <code>getwork.difficulty</code> here. Do not touch <code>DocumentView</code>, <code>DocSkill</code> or <code>Evidence</code>.</li>
+          <li><code>api.py</code>: pass <code>difficulty</code> to <code>_install_api_routes</code>; in <code>match()</code> set <code>skill_difficulty</code> as in I-9 (a small helper <code>_skill_difficulty(index, query)</code> is fine).</li>
+          <li><code>cli.py</code>: add <code>_load_difficulty(args, app_engine) -&gt; DifficultyIndex | None</code>: <code>None</code> for <code>--demo</code> (prints nothing); otherwise <code>load_index(_loaded_root(args, app_engine), app_engine.health().versions.taxonomy_version or "")</code>; on <code>None</code> print <code>f"note: skill difficulty ratings not loaded ({reason}); the candidates plot shows every skill as Unrated"</code> to stderr; on success print <code>f"Difficulty ratings: {index.data.version} ({index.n_rated} rated skills)"</code> to stderr (stderr in both cases so <code>webapp check</code> stdout stays pure JSON). Call it in <code>main</code> after <code>_choose_agent</code> for both commands, and pass the result to <code>_serve</code>, which passes it to <code>create_app(..., difficulty=...)</code>.</li>
+          <li>Neither new code nor tests may contain <code>display_name</code> or <code>pseudonym</code> in a <code>src/getwork</code> module other than the three allowed ones (CC-21 scan); the API tests may read <code>display_name</code> from responses.</li>
+          <li>Tests: AC-17 with <code>create_app(DemoEngine(), TemplateExplainer(), difficulty=index)</code> where the index is built from a <code>RatingsFile</code> rating demo skills (read the demo posting's skills from <code>GET /api/examples?side=posting</code> and rate all but one), plus a request with direction <code>resume_to_posting</code> and one app without an index. AC-18 with <code>build_artifacts(root)</code> from <code>artifact_helpers</code>, a ratings file written for the returned taxonomy's version (or a wrong version), <code>cli.main(["serve", "--artifacts-dir", str(root)], environ={}, run=RecordingRun())</code> as in <code>test_webapp_cli.py</code>, then a <code>TestClient</code> <code>posting_to_resume</code> corpus query on posting <code>p-1</code>. AC-19 loads the fixture, validates it, and compares each <code>evidence</code> with <code>explain.build_evidence(...).model_dump()</code>.</li>
+        </ol>
+      </section>
+
+      <section id="T-8" class="card">
+        <div class="card-header"><span class="badge badge-info">T-8</span><h3>Rating loop</h3></div>
+        <p><strong>Files:</strong> <code>src/getwork/difficulty/rate.py</code> (new), <code>src/tests/difficulty/test_difficulty_rate.py</code> (new).</p>
+        <p><strong>Depends on:</strong> T-1, T-5. <strong>Satisfies:</strong> AC-5, AC-6. <strong>Cites:</strong> <a href="../architecture.html#CC-10">CC-10</a>, <a href="../architecture.html#ADR-11">ADR-11</a>, <a href="../architecture.html#ADR-13">ADR-13</a>.</p>
+        <p><strong>Interfaces (verbatim from I-5):</strong></p>
+<pre><code>TEMPERATURE: float = 0.0
+DEFAULT_MAX_TOKENS: int = 8192
+FAILURE_REASONS: dict[type[Exception], str] = {
+    ValidationExhausted: "replies rejected",
+    RetriesExhausted: "retries exhausted",
+    PermanentLLMError: "request refused",
+}
+
+@dataclass(frozen=True)
+class RateConfig:
+    model: str
+    backend: str = "voyager"
+    max_tokens: int = DEFAULT_MAX_TOKENS
+    reasoning_effort: str | None = "none"
+    max_validation_attempts: int = 3
+    extra_body: Mapping[str, object] | None = None
+    retry: RetryConfig = RetryConfig()
+
+@dataclass
+class RateResult:
+    ratings: list[Rating]          # one per batch skill, batch order then member order
+    outcomes: list[BatchOutcome]   # one per batch, batch order
+    stats: CallStats               # summed over batches
+
+def build_request(cfg: RateConfig, batch: Batch) -&gt; LLMRequest
+def rate_batches(client: LLMClient, cfg: RateConfig, batches: Sequence[Batch], *,
+                 sleep: Callable[[float], None] = time.sleep,
+                 log: Callable[[str], None] | None = None) -&gt; RateResult
+# Log line formats: exactly as the I-5 docstring.</code></pre>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li>Per batch call <code>getwork.llm.validated.complete_validated(client, build_request(cfg, batch), recording_parse, cfg=cfg.retry, throttle=throttle, sleep=sleep, stats=batch_stats, max_attempts=cfg.max_validation_attempts)</code> where <code>recording_parse</code> wraps <code>parse_ratings(text, batch)</code> and records <code>short_reason(exc)</code> of each rejection (same pattern as <code>getwork.taxonomy.naming.ask_validated</code>; do not import <code>NameConfig</code>). One <code>Throttle()</code> for the whole run.</li>
+          <li>Catch only the three <code>FAILURE_REASONS</code> types; <code>last_error</code> = <code>ValidationExhausted.last_error</code> for rejected replies, else the last recorded rejection or <code>""</code>. Build <code>Rating</code> rows from the batch (cluster id and name from the batch).</li>
+          <li>Tests use <code>FakeLLMClient(handler=...)</code> that answers by reading the skills back from <code>request.user</code>; pass <code>sleep=lambda s: None</code>. For AC-6 the handler omits one skill on its first answer and checks that the second request's <code>user</code> contains <code>"Your previous reply was rejected"</code>.</li>
+        </ol>
+      </section>
+
+      <section id="T-9" class="card">
+        <div class="card-header"><span class="badge badge-info">T-9</span><h3>SkillDotPlot component</h3></div>
+        <p><strong>Files:</strong> <code>src/web/src/components/SkillDotPlot.jsx</code> (new), <code>src/web/src/components/SkillDotPlot.test.jsx</code> (new).</p>
+        <p><strong>Depends on:</strong> T-3 (CSS file and classes), T-4 (helpers). <strong>Satisfies:</strong> AC-23, AC-25. <strong>Cites:</strong> <a href="../architecture.html#ADR-17">ADR-17</a>, <a href="../architecture.html#ADR-18">ADR-18</a>, <a href="../architecture.html#ADR-43">ADR-43</a>.</p>
+        <p><strong>Interfaces (verbatim):</strong> the <code>skillPlot.js</code> exports listed in T-4, the markup of <a href="#plot">Dot plot (front end)</a>, and</p>
+<pre><code>export default function SkillDotPlot({ response }) {}   // null unless posting_to_resume, &gt;= 1 match, &gt;= 1 column</code></pre>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li><code>import "../theme/dot-plot.css";</code> at the top (as <code>ChatThread.jsx</code> imports <code>chat.css</code>). Build the markup exactly as in <a href="#plot">Dot plot</a>; use <code>useId()</code> for the heading id; keys: <code>match.id</code> for rows, <code>skill</code> for columns.</li>
+          <li>Return <code>null</code> when <code>response.direction !== "posting_to_resume"</code>, when there are no matches, or when <code>plotColumns(response)</code> is empty.</li>
+          <li>Each dot cell: <code>&lt;td className={"dot-cell" + (groupStart ? " group-start" : "")} data-status={status}&gt;</code> with the aria-hidden dot span and a <code>&lt;span className="sr-only"&gt;{STATUS_LABELS[status]}&lt;/span&gt;</code>. Each body row: <code>&lt;tr data-candidate-row={match.id}&gt;</code>.</li>
+          <li>Tests on the fixture, a copy with <code>skill_difficulty: null</code>, a copy with <code>direction: "resume_to_posting"</code>, one with <code>matches: []</code>, and one whose query has <code>skills: []</code> and whose matches have empty <code>shared</code>, <code>related</code> and <code>gaps</code>.</li>
+        </ol>
+      </section>
+
+      <section id="T-10" class="card">
+        <div class="card-header"><span class="badge badge-info">T-10</span><h3>Runner: plan, log, write</h3></div>
+        <p><strong>Files:</strong> <code>src/getwork/difficulty/runner.py</code> (new), <code>src/tests/difficulty/test_difficulty_runner.py</code> (new).</p>
+        <p><strong>Depends on:</strong> T-1, T-5, T-8. <strong>Satisfies:</strong> AC-8, AC-9. <strong>Cites:</strong> <a href="../architecture.html#CC-10">CC-10</a>, <a href="../architecture.html#CC-11">CC-11</a>, <a href="../architecture.html#CC-22">CC-22</a>, <a href="../architecture.html#ADR-43">ADR-43</a>.</p>
+        <p><strong>Interfaces (verbatim from I-6):</strong></p>
+<pre><code>LOG_PREFIX: str = "rate_"
+
+def open_log(directory: Path, now: datetime) -&gt; tuple[Path, TextIO]
+def make_plan(tax: Taxonomy, *, root: Path, max_batch: int, model: str | None,
+              max_attempts: int = 3) -&gt; dict
+def rate_tree(*, root: Path, tax: Taxonomy, client: LLMClient, cfg: RateConfig, secrets: Sequence[str],
+              max_batch: int, force: bool, now: datetime,
+              sleep: Callable[[float], None] = time.sleep) -&gt; tuple[int, dict]
+# Behavior, plan keys, log lines and summary keys: exactly as the I-6 docstrings.</code></pre>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li><code>open_log</code> loops over suffixes and opens with <code>open(path, "x", encoding="utf-8")</code>, catching <code>FileExistsError</code>. Flush after every line so a crash leaves a complete log.</li>
+          <li>The log function writes <code>redact_secrets(line, secrets)</code> (from <code>getwork.llm.client</code>) to stderr and to the file. Use <code>try/finally</code> to close the file.</li>
+          <li>Tests (AC-8, AC-9): taxonomy from <code>make_taxonomy</code> saved nowhere (pass it in); fixed <code>now</code>; fake handler as in T-8. For "plan before the first call", the handler opens the log directory and asserts that a <code>rate_*.log</code> exists whose first line starts with <code>"plan: "</code>.</li>
+        </ol>
+      </section>
+
+      <section id="T-11" class="card">
+        <div class="card-header"><span class="badge badge-info">T-11</span><h3>FindPage integration and axe test</h3></div>
+        <p><strong>Files:</strong> <code>src/web/src/pages/FindPage.jsx</code>, <code>src/web/src/pages/FindPage.test.jsx</code>, <code>src/web/src/a11y.test.jsx</code> (modify).</p>
+        <p><strong>Depends on:</strong> T-9. <strong>Satisfies:</strong> AC-26, AC-27, AC-29 (front-end suite). <strong>Cites:</strong> <a href="../architecture.html#ADR-17">ADR-17</a>, <a href="../architecture.html#ADR-43">ADR-43</a>.</p>
+        <p><strong>Interfaces (verbatim):</strong></p>
+<pre><code>export default function SkillDotPlot({ response }) {}   // null unless posting_to_resume, &gt;= 1 match, &gt;= 1 column</code></pre>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li>In <code>Results</code>, render <code>&lt;SkillDotPlot response={response} /&gt;</code> inside the non-empty branch, directly before <code>&lt;ol className="result-list"&gt;</code> (wrap both in a fragment). No other change to <code>FindPage</code>.</li>
+          <li>FindPage tests: use the existing <code>routedFetch</code> and <code>searchCandidates</code> helpers with <code>candidates.match</code> imported from <code>../fixtures/candidates_plot.json</code>; check heading order with <code>compareDocumentPosition</code> against the "What we understood" heading and the first <code>[data-candidate]</code> card.</li>
+          <li>a11y test: render <code>FindPage direction="posting_to_resume"</code>, fill the form, click "Find candidates", wait for "Results", run axe with the existing <code>AXE_OPTIONS</code>; repeat with <code>{ ...candidates.match, skill_difficulty: null }</code>.</li>
+          <li>Run <code>npm --prefix src/web test</code>; all tests pass (AC-29).</li>
+        </ol>
+      </section>
+
+      <section id="T-12" class="card">
+        <div class="card-header"><span class="badge badge-info">T-12</span><h3>CSV export and spot-check sample</h3></div>
+        <p><strong>Files:</strong> <code>src/getwork/difficulty/export.py</code> (new), <code>src/tests/difficulty/test_difficulty_export.py</code> (new).</p>
+        <p><strong>Depends on:</strong> T-1. <strong>Satisfies:</strong> AC-13. <strong>Cites:</strong> <a href="../architecture.html#CC-11">CC-11</a>, <a href="../architecture.html#CC-22">CC-22</a>.</p>
+        <p><strong>Interfaces (verbatim from I-7):</strong></p>
+<pre><code>RATINGS_CSV: str = "skill_difficulty.csv"
+SPOTCHECK_CSV: str = "spotcheck.csv"
+RATINGS_COLUMNS: list[str] = ["skill", "cluster_id", "cluster", "difficulty", "batch_id"]
+SPOTCHECK_COLUMNS: list[str] = ["cluster_id", "cluster", "skill", "difficulty",
+                                "agree_author_1", "agree_author_2", "note"]
+DEFAULT_PER_CLUSTER: int = 5
+DEFAULT_SEED: int = 0
+
+def spotcheck_sample(data: RatingsFile, *, per_cluster: int, seed: int) -&gt; list[Rating]
+def export_files(root: Path, *, per_cluster: int = DEFAULT_PER_CLUSTER, seed: int = DEFAULT_SEED,
+                 force: bool = False) -&gt; dict
+# Sampling algorithm, errors and return keys: exactly as the I-7 docstrings.</code></pre>
+        <p><strong>Instructions:</strong> use <code>fileio.write_csv_atomic</code>; write nothing before the spot-check refusal check. Tests build a <code>RatingsFile</code> with a 20-skill cluster, a 3-skill cluster and one failed batch.</p>
+      </section>
+
+      <section id="T-13" class="card">
+        <div class="card-header"><span class="badge badge-info">T-13</span><h3>skill-difficulty CLI, script entry, README</h3></div>
+        <p><strong>Files:</strong> <code>src/getwork/difficulty/cli.py</code> (new), <code>src/getwork/difficulty/README.md</code> (new), <code>pyproject.toml</code> (modify), <code>src/tests/difficulty/test_difficulty_cli.py</code> (new).</p>
+        <p><strong>Depends on:</strong> T-5, T-10, T-12. <strong>Satisfies:</strong> AC-10, AC-11, AC-12, AC-14, AC-29 (Python suite). <strong>Cites:</strong> <a href="../architecture.html#CC-10">CC-10</a>, <a href="../architecture.html#CC-11">CC-11</a>, <a href="../architecture.html#ADR-11">ADR-11</a>, <a href="../architecture.html#ADR-12">ADR-12</a>, <a href="../architecture.html#ADR-13">ADR-13</a>, <a href="../architecture.html#ADR-43">ADR-43</a>.</p>
+        <p><strong>Interfaces (verbatim from I-8):</strong></p>
+<pre><code># pyproject.toml [project.scripts]
+skill-difficulty = "getwork.difficulty.cli:main"
+
+EXIT_OK, EXIT_FAILED_BATCHES, EXIT_USAGE, EXIT_FATAL = 0, 1, 2, 3
+USER_RUN_VAR: str = "USER_RUN_VOYAGER"
+TAXONOMY_FILE: str = "taxonomy.json"
+REASONING_CHOICES: list[str] = ["none", "low", "medium", "high", "omit"]
+GATE_MESSAGE: str = ("skill-difficulty rate makes real model calls and is user-run only; "
+                     "set USER_RUN_VOYAGER=1 yourself (run skill-difficulty plan first)")
+
+def main(argv: list[str] | None = None, *, llm_client: LLMClient | None = None,
+         environ: Mapping[str, str] | None = None, sleep: Callable[[float], None] = time.sleep,
+         now: Callable[[], datetime] | None = None) -&gt; int
+# Subcommands, options, exit codes and printed lines: exactly as I-8.</code></pre>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li>Parser: subcommands <code>plan</code>, <code>rate</code>, <code>export</code>, each with <code>--artifacts-dir</code> (<code>Path</code>, default <code>paths.DEFAULT_ARTIFACTS_DIR</code>); <code>plan</code> and <code>rate</code> take <code>--max-batch</code> (positive int, default <code>MAX_BATCH_SKILLS</code>); <code>plan</code> takes <code>--model</code> (only echoed); <code>rate</code> takes <code>--max-tokens</code> (default <code>DEFAULT_MAX_TOKENS</code>), <code>--reasoning-effort</code>, <code>--force</code> and <code>llm_factory.add_llm_args</code>; <code>export</code> takes <code>--per-cluster</code>, <code>--seed</code>, <code>--force</code>. Use <code>cli_common.positive_int</code> from <code>getwork.taxonomy</code> or an equivalent local helper.</li>
+          <li><code>rate</code> order: gate (<code>environ.get(USER_RUN_VAR) != "1"</code> prints <code>f"error: {GATE_MESSAGE}"</code>, exit 2) before anything else; then <code>parse_extra_body</code> and <code>make_client(backend=..., model=..., env_file=Path(args.env_file), environ=environ, client=llm_client)</code> (<code>ConfigError</code> exits 2); reasoning effort as in <code>taxonomy name</code> (explicit value, <code>omit</code> means <code>None</code>, default <code>"none"</code> for Voyager and <code>None</code> for local); then load <code>paths.taxonomy_dir(root) / TAXONOMY_FILE</code> with <code>load_taxonomy</code> (a missing file exits 2 with <code>f"taxonomy file not found: {path} (pass the run folder itself, for example artifacts_trial/v6)"</code>); then <code>rate_tree</code>. <code>FatalLLMError</code> exits 3 with the redacted message.</li>
+          <li><code>plan</code> never calls <code>make_client</code> and never reads <code>environ</code> or an env file. <code>export</code> calls <code>export_files</code>; its <code>ValueError</code> exits 2.</li>
+          <li>Error handling as in <code>getwork.taxonomy.cli.main</code>: <code>ConfigError</code>, <code>OSError</code>, <code>ValueError</code> and <code>KeyError</code> print <code>error: ...</code> redacted with <code>environ.get("VOYAGER_API_KEY", "")</code> and exit 2.</li>
+          <li>README runbook: the <a href="#runbook">Run order</a> below, the spot-check procedure and the 80% rule, the exit codes, and the files written.</li>
+          <li>Tests: build a tree in <code>tmp_path</code> by saving a <code>make_taxonomy</code> result with <code>save_taxonomy</code> to <code>tmp_path / "tree" / "taxonomy" / "taxonomy.json"</code>; pass <code>environ={"USER_RUN_VOYAGER": "1"}</code>, a fake client, <code>sleep=lambda s: None</code> and a fixed <code>now</code>. For AC-10 pass a client whose handler raises <code>AssertionError</code>. Then run the whole suite: <code>uv run --offline --frozen pytest -q</code> (AC-29).</li>
+        </ol>
+      </section>
+
+      <section id="T-14" class="card">
+        <div class="card-header"><span class="badge badge-warning">T-14</span><h3>Hover tooltip (pending user confirmation)</h3></div>
+        <p><strong>Build only after the orchestrator confirms the tooltip with the user.</strong> If it is declined, mark AC-28 removed and skip this task; nothing else depends on it.</p>
+        <p><strong>Files:</strong> <code>src/web/src/skillPlot.js</code>, <code>src/web/src/skillPlot.test.js</code>, <code>src/web/src/components/SkillDotPlot.jsx</code>, <code>src/web/src/components/SkillDotPlot.test.jsx</code> (modify).</p>
+        <p><strong>Depends on:</strong> T-9 (and T-4 through it). <strong>Satisfies:</strong> AC-28. <strong>Cites:</strong> <a href="../architecture.html#ADR-43">ADR-43</a>.</p>
+        <p><strong>Interfaces (verbatim from I-9):</strong></p>
+<pre><code>// shared: `${skill}: shared`; related: `${skill}: related via ${cell.via.join(", ")} (${cell.cluster})`; missing: `${skill}: missing`
+export function cellDetail(skill, cell) {}</code></pre>
+        <p><strong>Instructions:</strong> add <code>cellDetail</code>; in <code>SkillDotPlot</code> set <code>title={cellDetail(skill, cell)}</code> on each dot <code>&lt;td&gt;</code>, and for related cells change the sr-only text to <code>`Related via ${cell.via.join(", ")} (${cell.cluster})`</code>. The native <code>title</code> is chosen because it adds no tab stops and no focus or dismissal handling (the browser owns WCAG 1.4.13 behavior for it); keyboard and screen-reader users get the same information from the sr-only text and from the existing "Why this match?" chips.</p>
+      </section>
+    </section>
+
+    <section id="runbook">
+      <h2>Run order (user)</h2>
+      <ol class="steps">
+        <li><strong>Plan (offline)</strong><code>uv run skill-difficulty plan --artifacts-dir artifacts_trial/v6</code>. Check the call count (10 on the k=10 trees) and that <code>output_exists</code> is false.</li>
+        <li><strong>Rate (user-run, real calls)</strong><code>USER_RUN_VOYAGER=1 uv run skill-difficulty rate --artifacts-dir artifacts_trial/v6 --model &lt;model id&gt;</code>. The log is <code>artifacts_trial/v6/difficulty/rate_&lt;UTC&gt;.log</code>. Exit 1 means some batches failed; rerun with <code>--force</code> (about 10 calls).</li>
+        <li><strong>Export and spot-check</strong><code>uv run skill-difficulty export --artifacts-dir artifacts_trial/v6</code>. Both authors fill <code>agree_author_1</code> and <code>agree_author_2</code> in <code>spotcheck.csv</code>. Use the ratings only if both mark at least 80% of rows <code>y</code>; otherwise write <code>difficulty_v2</code> and rerun.</li>
+        <li><strong>Serve</strong><code>uv run webapp serve --artifacts-dir artifacts_trial/v6</code> prints <code>Difficulty ratings: ...</code>. Before the run, <code>npm --prefix src/web run dev</code> shows the plot on the fixture (dev mock).</li>
+      </ol>
+    </section>
+
+    <section id="edge-cases">
+      <h2>Edge cases &amp; risks</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Case</th><th>Required behavior</th><th>Covered by</th></tr></thead>
+          <tbody>
+            <tr><td>No ratings file, a malformed one, or one for another taxonomy (tree rebuilt after rating)</td><td>Server starts, prints the reason once on stderr, sends <code>skill_difficulty: null</code>; plot shows one Unrated group and <code>NO_RATINGS_NOTE</code>.</td><td>AC-16, AC-18, AC-21, AC-25</td></tr>
+            <tr><td>Demo mode</td><td>No tree, so no ratings and no message; plot works with all skills Unrated.</td><td>AC-18</td></tr>
+            <tr><td>Posting skill outside the top 1,000 (text query skills, rare skills) or in a failed batch</td><td>Absent from <code>ratings</code>, shown under Unrated.</td><td>AC-15, AC-21</td></tr>
+            <tr><td>Model renames a skill (<code>NodeJS</code> for <code>Node.js</code>), adds one, repeats one, or drops one</td><td>Reply rejected with a message naming the skills, retried up to 3 calls; then the batch fails and its skills stay unrated. Case and spacing differences are accepted.</td><td>AC-3, AC-4, AC-6</td></tr>
+            <tr><td>Reply cut by <code>max_tokens</code> on a large cluster (up to 167 skills)</td><td>Invalid JSON is rejected and retried; if it keeps failing the batch fails. Mitigation for the user: <code>--max-tokens</code> higher or <code>--max-batch</code> lower (the plan shows the effect).</td><td>AC-6, AC-8</td></tr>
+            <tr><td>Voyager 429 or 5xx</td><td>Handled by <code>call_with_retry</code> and the shared <code>Throttle</code>; counted in <code>stats.retries</code>.</td><td>AC-5</td></tr>
+            <tr><td>Bad key or unknown model (401, 403, 404)</td><td>Exit 3, <code>fatal:</code> in the log, no ratings file.</td><td>AC-9, AC-12</td></tr>
+            <tr><td>Agent or test runs <code>rate</code> without the gate</td><td>Exit 2 before any client, file or folder.</td><td>AC-11</td></tr>
+            <tr><td>Rerun on the same tree</td><td>Refused without <code>--force</code>; with it, the file is replaced and a new log file is created next to the old one.</td><td>AC-9, AC-12</td></tr>
+            <tr><td>Spot-check already filled</td><td><code>export</code> refuses to overwrite <code>spotcheck.csv</code> without <code>--force</code>.</td><td>AC-13</td></tr>
+            <tr><td>Taxonomy with noise skills (DBSCAN or HDBSCAN trees)</td><td>Rated in <code>noise</code> batches with the "none" group line.</td><td>AC-1, AC-2</td></tr>
+            <tr><td>Posting with many skills (up to 154)</td><td>The table scrolls horizontally inside a focusable region; headers are vertical text.</td><td>AC-23, AC-25, AC-27</td></tr>
+            <tr><td>Many candidates (k up to 50)</td><td>One row each, in rank order.</td><td>AC-23</td></tr>
+            <tr><td>Query with no skills</td><td>No plot (the existing <code>no_skills</code> note explains).</td><td>AC-23</td></tr>
+            <tr><td>Session snapshot saved before this feature (no <code>skill_difficulty</code> key)</td><td>Treated as <code>null</code>.</td><td>AC-21, AC-25</td></tr>
+            <tr><td>Reader compares levels across clusters</td><td>Note under the plot and <code>scope_note</code> in the file state the within-group limit; report wording in Design.</td><td>AC-25</td></tr>
+            <tr><td>Reduced-motion users</td><td>No transforms in the plot CSS, so the global <code>transform: none</code> rule changes nothing.</td><td>AC-24</td></tr>
+            <tr><td>Secrets in logs</td><td>Every log line passes through <code>redact_secrets</code>; the gate and plan never read a key.</td><td>AC-9, AC-10</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="open-questions">
+      <h2>Open questions</h2>
+      <div class="callout warn"><span class="callout-title">Needs user confirmation</span>
+        <p><strong>Q-1 · Hover tooltip.</strong> The user agreed to the overall proposal but did not explicitly confirm the tooltip. It is isolated as T-14 and AC-28 (native <code>title</code>, about 30 lines). If declined, AC-28 is marked removed and T-14 is skipped.</p>
+      </div>
+      <div class="callout warn"><span class="callout-title">Assumptions</span>
+        <ul>
+          <li><strong>A-1 · Definition of difficulty</strong>: time and effort for an IT professional (in the project's fields, new to the skill) to reach working proficiency, with bands under 1 month, 1 to 6 months, over 6 months, and two fixed calibration anchors per level. Alternative not taken: "conceptual complexity" without time bands, which is harder to calibrate across clusters.</li>
+          <li><strong>A-2 · Count text</strong>: "matched" counts exact (shared) skills only, and related skills are shown separately (<code>"4/9 skills matched, 2 related"</code>). Alternative: count related as matched, which overstates partial credit.</li>
+          <li><strong>A-3 · Absent ratings</strong>: every column is Unrated with a note, instead of hiding the plot (reasons in Design).</li>
+          <li><strong>A-4 · Spot-check</strong>: 5 rated skills per cluster (50 on a 10-cluster tree), both authors mark agree or disagree, use only if both agree on at least 80%; a manual rule, not enforced in code.</li>
+          <li><strong>A-5 · Within a difficulty group</strong>, columns keep the posting's skill order (not sorted by cluster or name).</li>
+          <li><strong>A-6 · Failed batches</strong> are written as unrated (exit 1) rather than discarding the run; a full rerun with <code>--force</code> is the retry path, since a run is about 10 calls. No per-batch resume.</li>
+          <li><strong>A-7 · Model</strong>: no default (ADR-11); the user picks it at run time and it is recorded in the file and shown in the plot's note. It may be the pipeline model, since ratings are not part of the evaluation.</li>
+          <li><strong>A-8 · Legend wording</strong> keeps the existing chip names (Shared, Related, Missing) and adds "full match" and "partial match".</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">GetWork · skill-dot-plot · see <a href="../architecture.html">architecture.html</a> · Updated 2026-12-07</footer>
+  </main>
+</div>
+</body>
+</html>

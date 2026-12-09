@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GetWork — Feature spec: final-run</title>
+<style>
+/* ---------- Tokens: rebrand by overriding the "Brand" group only ---------- */
+:root {
+  /* Brand */
+  --brand: #8C1D40;
+  --brand-dark: #6B1530;
+  --highlight: #FFC627;
+  --highlight-soft: #FFF8E1;
+  --success: #78BE20;
+  --info: #00A3E0;
+  --caution: #FF7F32;
+  --platform: #232F3E;
+
+  /* Neutrals */
+  --gray-1: #191919;
+  --gray-2: #484848;
+  --gray-3: #747474;
+  --gray-4: #BFBFBF;
+  --gray-5: #D0D0D0;
+  --gray-6: #E8E8E8;
+  --gray-7: #FAFAFA;
+
+  /* Semantic roles (components only reference these) */
+  --bg: var(--gray-7);
+  --surface: #FFFFFF;
+  --text: var(--gray-1);
+  --text-2: var(--gray-2);
+  --text-muted: var(--gray-3);
+  --border: var(--gray-6);
+  --on-dark: #FFFFFF;
+  --accent-text: var(--brand);
+  --link: var(--brand);
+  --link-hover: var(--brand-dark);
+  --hover: var(--highlight-soft);
+  --rule: var(--highlight);
+  --code-inline-bg: var(--gray-6);
+  --code-block-bg: var(--gray-1);
+  --code-block-fg: #E8E8E8;
+  --table-head-bg: var(--gray-1);
+  --zone-outer-fill: var(--gray-7);
+  --zone-outer-stroke: var(--gray-4);
+  --zone-inner-fill: var(--highlight-soft);
+  --zone-inner-stroke: var(--highlight);
+  --edge: var(--gray-3);
+  --arrow: var(--gray-4);
+
+  --severity-blocking: var(--brand);
+  --severity-warning: var(--highlight);
+  --severity-safe: var(--success);
+
+  /* Type, space, shape */
+  --font-stack: Arial, Helvetica, "Nimbus Sans L", "Liberation Sans", FreeSans, sans-serif;
+  --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+  --max-width: 68rem;
+  --sidebar-width: 13rem;
+  --radius: 6px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  color-scheme: light dark;
+}
+
+/* Dark tokens are duplicated so a data-theme attribute can force either mode. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121213;
+    --surface: #1C1C1E;
+    --text: #ECECEC;
+    --text-2: #C8C8C8;
+    --text-muted: #9A9A9A;
+    --border: #2E2E31;
+    --accent-text: #E98AA6;
+    --link: #E98AA6;
+    --link-hover: var(--highlight);
+    --hover: rgba(255,198,39,0.08);
+    --code-inline-bg: #2A2A2D;
+    --code-block-bg: #0B0B0C;
+    --table-head-bg: #2A2A2D;
+    --zone-outer-fill: #161618;
+    --zone-outer-stroke: #4A4A4E;
+    --zone-inner-fill: rgba(255,198,39,0.06);
+    --edge: #8A8A8E;
+    --arrow: #5A5A5E;
+    --platform: #3D5068;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.45);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.55);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121213;
+  --surface: #1C1C1E;
+  --text: #ECECEC;
+  --text-2: #C8C8C8;
+  --text-muted: #9A9A9A;
+  --border: #2E2E31;
+  --accent-text: #E98AA6;
+  --link: #E98AA6;
+  --link-hover: var(--highlight);
+  --hover: rgba(255,198,39,0.08);
+  --code-inline-bg: #2A2A2D;
+  --code-block-bg: #0B0B0C;
+  --table-head-bg: #2A2A2D;
+  --zone-outer-fill: #161618;
+  --zone-outer-stroke: #4A4A4E;
+  --zone-inner-fill: rgba(255,198,39,0.06);
+  --edge: #8A8A8E;
+  --arrow: #5A5A5E;
+  --platform: #3D5068;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.45);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.55);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-stack); font-size: 15px; line-height: 1.7; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+section { animation: fadeUp 0.4s ease-out both; scroll-margin-top: var(--space-lg); }
+section:nth-child(2) { animation-delay: 0.05s; }
+section:nth-child(3) { animation-delay: 0.1s; }
+section:nth-child(n+4) { animation-delay: 0.15s; }
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.25; }
+h2 { font-size: 1.4rem; font-weight: 900; color: var(--text); margin: var(--space-2xl) 0 var(--space-lg); padding-bottom: var(--space-sm); border-bottom: 3px solid var(--rule); }
+h3 { font-size: 1rem; font-weight: 700; color: var(--text-2); margin: var(--space-xl) 0 var(--space-sm); }
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
+
+/* ---------- Layout ---------- */
+.page { display: grid; grid-template-columns: var(--sidebar-width) 1fr; max-width: var(--max-width); margin: 0 auto; gap: var(--space-2xl); padding: var(--space-xl); }
+.main { min-width: 0; }
+.sidebar { position: sticky; top: var(--space-xl); align-self: start; max-height: calc(100vh - 3rem); overflow-y: auto; }
+.sidebar-inner { background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+.sidebar-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-text); margin-bottom: var(--space-md); }
+.sidebar a { display: block; padding: 0.35rem 0.6rem; margin: 0.15rem 0; color: var(--text-muted); text-decoration: none; font-size: 0.8rem; font-weight: 700; border-radius: var(--radius); transition: all 0.15s; }
+.sidebar a:hover { color: var(--accent-text); background: var(--hover); }
+
+/* ---------- Hero ---------- */
+.hero { background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%); border-radius: var(--radius-lg); padding: var(--space-3xl) var(--space-2xl); margin-bottom: var(--space-2xl); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 60%; height: 200%; background: radial-gradient(ellipse, rgba(255,198,39,0.08) 0%, transparent 70%); pointer-events: none; }
+.hero h1 { font-size: 2.2rem; font-weight: 900; color: var(--on-dark); margin: 0 0 var(--space-sm); line-height: 1.1; }
+.hero .subtitle { font-size: 0.95rem; color: rgba(255,255,255,0.7); margin: 0; }
+.hero .product-badge { display: inline-block; margin-top: var(--space-lg); padding: 0.3em 0.8em; background: var(--highlight); color: var(--gray-1); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; border-radius: var(--radius); }
+.hero .meta { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-top: var(--space-lg); font-size: 0.78rem; color: rgba(255,255,255,0.75); }
+.hero .meta strong { color: var(--on-dark); }
+
+/* ---------- Content blocks ---------- */
+.card { background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-xl); margin: var(--space-lg) 0; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+.card > :first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+.card-header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm); }
+.card-header h3 { margin: 0; }
+
+.constraints { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin: var(--space-lg) 0; }
+.constraint { padding: 0.5em 1em; background: var(--surface); border: 1px solid var(--border); border-radius: 2rem; font-size: 0.8rem; box-shadow: var(--shadow-sm); }
+.constraint strong { color: var(--accent-text); }
+
+.callout { margin: var(--space-lg) 0; padding: var(--space-md) var(--space-lg); background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--text-muted); border-radius: var(--radius); font-size: 0.9rem; box-shadow: var(--shadow-sm); }
+.callout > :first-child { margin-top: 0; }
+.callout > :last-child { margin-bottom: 0; }
+.callout-title { display: block; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--space-xs); }
+.callout.note { border-left-color: var(--info); }
+.callout.warn { border-left-color: var(--highlight); }
+.callout.danger { border-left-color: var(--brand); }
+.callout.ok { border-left-color: var(--success); }
+
+.table-wrap { overflow-x: auto; margin: var(--space-md) 0; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--surface); }
+th, td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 700; background: var(--table-head-bg); color: var(--on-dark); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--hover); }
+
+code, pre { font-family: var(--font-mono); font-size: 0.82em; }
+pre { background: var(--code-block-bg); color: var(--code-block-fg); border-radius: var(--radius); padding: var(--space-lg); overflow-x: auto; line-height: 1.5; box-shadow: var(--shadow-md); }
+code { background: var(--code-inline-bg); color: var(--accent-text); padding: 0.15em 0.4em; border-radius: 3px; font-weight: 700; }
+pre code { background: none; color: inherit; padding: 0; font-weight: 400; }
+
+details { margin: var(--space-sm) 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: box-shadow 0.2s; }
+details[open] { box-shadow: var(--shadow-sm); }
+details summary { cursor: pointer; font-weight: 700; padding: 0.75rem 1rem; font-size: 0.9rem; transition: background 0.15s; }
+details summary:hover { background: var(--hover); }
+details > :not(summary) { padding: 0 1rem 1rem; }
+details > :is(pre, .tree) { margin: 0 1rem 1rem; padding: var(--space-lg); }
+details > .table-wrap { margin: 0 1rem 1rem; padding: 0; }
+
+.badge { display: inline-block; padding: 0.2em 0.6em; border-radius: var(--radius); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: 0.1em; }
+.badge-blocking { background: var(--severity-blocking); color: var(--on-dark); }
+.badge-warning { background: var(--severity-warning); color: var(--gray-1); }
+.badge-info { background: var(--code-inline-bg); color: var(--text-2); }
+.badge-safe { background: var(--severity-safe); color: var(--gray-1); }
+
+ol.steps { list-style: none; counter-reset: step; padding: 0; margin: var(--space-lg) 0; }
+ol.steps > li { counter-increment: step; position: relative; padding: 0 0 var(--space-lg) 2.75rem; border-left: 2px solid var(--border); margin-left: 0.9rem; }
+ol.steps > li:last-child { border-left-color: transparent; padding-bottom: 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: -0.95rem; top: -0.1rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--brand); color: var(--on-dark); font-size: 0.8rem; font-weight: 700; display: grid; place-items: center; }
+ol.steps > li > strong:first-child { display: block; }
+
+/* ---------- Flow diagram (HTML, vertical) ---------- */
+.flow-diagram { display: flex; flex-direction: column; align-items: center; margin: var(--space-xl) 0; padding: var(--space-xl); background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-sm); overflow-x: auto; }
+.flow-node { padding: 0.6rem 1.4rem; border-radius: var(--radius); font-weight: 700; font-size: 0.82rem; text-align: center; min-width: 240px; position: relative; cursor: default; color: var(--on-dark); transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s; }
+.flow-node:hover, .flow-node:focus-visible { transform: scale(1.04); box-shadow: var(--shadow-lg); outline: none; }
+.flow-node.platform { background: var(--platform); }
+.flow-node.external { background: var(--gray-2); }
+.flow-node.compute { background: var(--brand); }
+.flow-node.storage { background: var(--info); }
+.flow-arrow { width: 2px; height: 20px; background: linear-gradient(to bottom, var(--gray-4), var(--gray-5)); position: relative; }
+.flow-arrow::after { content: '\25BE'; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); color: var(--arrow); font-size: 12px; }
+.flow-label { font-size: 0.68rem; color: var(--text-muted); margin: 2px 0; text-align: center; }
+.flow-split { display: flex; gap: var(--space-xl); align-items: flex-start; }
+.flow-branch { display: flex; flex-direction: column; align-items: center; }
+.tooltip { display: none; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--gray-1); color: var(--on-dark); padding: 0.5rem 0.8rem; border-radius: var(--radius); font-size: 0.72rem; font-weight: 400; width: max-content; max-width: 22rem; z-index: 10; pointer-events: none; box-shadow: var(--shadow-lg); }
+.tooltip::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: var(--gray-1); }
+.flow-node:hover .tooltip, .flow-node:focus-visible .tooltip { display: block; animation: fadeUp 0.15s ease-out; }
+
+/* ---------- Architecture diagram (inline SVG) ---------- */
+.arch-diagram { margin: var(--space-xl) 0 var(--space-md); padding: var(--space-lg); background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-sm); overflow-x: auto; }
+.arch-diagram svg { display: block; width: 100%; min-width: 640px; height: auto; font-family: var(--font-stack); }
+.arch-diagram .zone-outer { fill: var(--zone-outer-fill); stroke: var(--zone-outer-stroke); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.arch-diagram .zone-inner { fill: var(--zone-inner-fill); stroke: var(--zone-inner-stroke); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.arch-diagram .zone-label { font-size: 13px; font-weight: 700; fill: var(--text-2); }
+.arch-diagram .platform { fill: var(--platform); }
+.arch-diagram .compute { fill: var(--brand); }
+.arch-diagram .storage { fill: var(--info); }
+.arch-diagram .external { fill: var(--gray-2); }
+.arch-diagram .t1 { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+.arch-diagram .t2 { font-size: 12px; fill: rgba(255,255,255,0.85); }
+.arch-diagram .edge { fill: none; stroke: var(--edge); stroke-width: 1.5; marker-end: url(#arch-arrow); }
+.arch-diagram .edge.two-way { marker-start: url(#arch-arrow); }
+.arch-diagram .edge.dashed { stroke-dasharray: 5 4; }
+.arch-diagram .edge-label { font-size: 12px; fill: var(--text-2); }
+.arch-diagram .arrow-head { fill: var(--edge); }
+.arch-legend { display: flex; flex-wrap: wrap; gap: var(--space-md); margin: 0 0 var(--space-lg); font-size: 0.75rem; color: var(--text-muted); }
+.arch-legend span::before { content: ''; display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.35rem; border-radius: 3px; vertical-align: -0.1rem; background: var(--swatch); }
+
+/* ---------- File tree ---------- */
+.tree { font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.7; background: var(--code-block-bg); color: #CCCCCC; padding: var(--space-lg); border-radius: var(--radius); white-space: pre; box-shadow: var(--shadow-md); overflow-x: auto; }
+.tree .dir { color: var(--highlight); font-weight: 700; }
+.tree .file { color: #AAAAAA; }
+.tree .comment { color: #6E6E6E; }
+
+/* ---------- Footer ---------- */
+.footer { margin-top: var(--space-3xl); padding-top: var(--space-lg); border-top: 3px solid var(--rule); font-size: 0.72rem; color: var(--text-muted); text-align: center; }
+
+/* ---------- Responsive, motion, print ---------- */
+@media (max-width: 800px) {
+  .page { grid-template-columns: 1fr; padding: var(--space-md); gap: var(--space-lg); }
+  .sidebar { position: static; max-height: none; }
+  .hero { padding: var(--space-2xl) var(--space-lg); }
+  .hero h1 { font-size: 1.7rem; }
+  .card { padding: var(--space-lg); }
+  .flow-split { flex-direction: column; align-items: center; gap: var(--space-md); width: 100%; }
+  .flow-branch { width: 100%; }
+  .flow-node { min-width: 0; width: 100%; max-width: 280px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  body { background: #FFFFFF; font-size: 12px; }
+  .page { display: block; max-width: none; padding: 0; }
+  .sidebar { display: none; }
+  section { animation: none; break-inside: avoid-page; }
+  .card, .flow-diagram, .arch-diagram, pre, .tree, .table-wrap { box-shadow: none; break-inside: avoid; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="sidebar" aria-label="Contents">
+    <div class="sidebar-inner">
+      <div class="sidebar-title">Contents</div>
+      <a href="#goal">Goal</a>
+      <a href="#scope">Scope</a>
+      <a href="#design">Design</a>
+      <a href="#acceptance">Acceptance criteria</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#runbook">Run order</a>
+      <a href="#edge-cases">Edge cases &amp; risks</a>
+      <a href="#open-questions">Open questions</a>
+    </div>
+  </nav>
+
+  <main class="main">
+    <header class="hero">
+      <h1>Final run: one tree, one evaluation</h1>
+      <p class="subtitle">Rebuild every artifact after structuring, from scratch, on all 37,195 structured records, with B2 in record order and Full in the <code>summary</code> format as the pipeline's own output (no rewrite step). Then re-run the 60 test queries on that tree with the frozen judge_v1 rubric and the final judge pair, paying only for pairs nobody has labeled.</p>
+      <div class="meta"><span><strong>Status:</strong> draft</span><span><strong>Updated:</strong> 2026-12-06</span><span><strong>Pipeline step:</strong> 2 to 7 (rebuild), eval</span><span><strong>Master:</strong> <a href="../architecture.html">architecture.html</a></span></div>
+      <span class="product-badge">final-run</span>
+    </header>
+
+    <section id="goal">
+      <h2>Goal</h2>
+      <p>Today the final system exists only as a composite: the v7 tree (<code>data/pipeline_run_v7</code>, 10,567 resumes, B2 in Full's grouped order, Full with cluster headers), a second tree with B2 in record order (<code>artifacts_trial/v7_b2record</code>) and a third whose Full text was rewritten after the fact by <code>scripts/python/eval_plus/reserialize.py</code> (<code>v7_ser_summary</code>). The user decided to regenerate the final artifacts from scratch on all structured data (<code>data/structured</code>: 28,779 resumes and 8,416 postings, left untouched) with the v7 taxonomy <em>settings</em> (top 1,000 skills, k=10, <code>kmeans-01</code>) and the final design: <strong>B1+, B2 in record order, Full in the <code>summary</code> format</strong> (<code>eval/plus/README.md</code>, section 0). This feature delivers (1) a pipeline that builds that tree directly, so no embedding is spent on a text that is later thrown away (<a href="../architecture.html#ADR-42">ADR-42</a>); (2) one command driver, <code>scripts/bash/final_run.sh</code>, that plans the cost offline, builds the tree in the next unused <code>artifacts_trial/vN</code> with every console log saved, and re-runs the evaluation on the same 60 test queries as the confirmation run, judging only pairs without a label; and (3) a stable output folder, <code>eval/final/</code>, which <a href="human-eval.html">human-eval</a> reads. Every call to Voyager (embeddings, cluster naming, judging) is user-run and gated; the planner and developers only build and test offline with fake clients and fixtures.</p>
+    </section>
+
+    <section id="scope">
+      <h2>Scope</h2>
+      <h3>In scope</h3>
+      <ul>
+        <li>A <code>summary</code> Full format and a version helper in <code>getwork.docembed.serialize</code>, a <code>full_format</code> parameter through <code>documents</code> and a <code>--full-format</code> option on <code>doc-embed build</code>; the web app builds its query-time documents in the tree's own format.</li>
+        <li><code>scripts/bash/run_pipeline.sh</code> defaults <code>B2_ORDER=record</code> and a new <code>FULL_FORMAT=summary</code>; <code>scripts/bash/eval_plus/build_topn.sh</code> keeps its documented behaviour by passing <code>FULL_FORMAT=headers</code>.</li>
+        <li>New offline tools under <code>scripts/python/final_run/</code>: <code>pin_queries.py</code> (writes the evaluation folder), <code>plan_tree.py</code> (cost counts), <code>check_final.py</code> (readiness check and comparison with the confirmation run).</li>
+        <li>The driver <code>scripts/bash/final_run.sh</code> (actions <code>next plan tree embed-plan embed queries eval-plan eval eval-batch check</code>), with guards, dry-run and never-overwrite logs.</li>
+        <li>The runbook <code>docs/final-run.md</code> and the doc updates listed in the tasks.</li>
+      </ul>
+      <h3>Out of scope</h3>
+      <ul>
+        <li>Re-running the structurer (<code>data/structured</code> stays as it is), re-drawing queries with <code>evaluate sample</code>, new rubric or judges, other Full formats, other top-N or k, and LLM relabeling (the relabel step stays <code>lookup_only</code>, as in v7).</li>
+        <li>Changing the defaults of the <code>doc-embed</code> command or the library functions (<code>serialize_full</code>, <code>serialize_b2</code>, <code>build_document</code>), which keep the v7 behaviour (<a href="../architecture.html#ADR-42">ADR-42</a>).</li>
+        <li>Changing <code>scripts/python/eval_plus/reserialize.py</code>, <code>experiment.py</code>, <code>batch_judge.py</code> or <code>batch_tasks.py</code>: the final run reuses them as they are.</li>
+        <li>Making any real call. Nobody but the user runs <code>tree</code>, <code>embed</code>, <code>eval</code> or <code>eval-batch</code>; no agent reads <code>.env</code>.</li>
+        <li>Committing the tree (about a gigabyte of vectors; <code>artifacts_trial/</code> is git-ignored). <code>eval/final/</code> is small and is committed.</li>
+        <li>The human labels and the human-eval script (<a href="human-eval.html">human-eval</a> consumes the output of this feature).</li>
+      </ul>
+    </section>
+
+    <section id="design">
+      <h2>Design</h2>
+      <p>Cites <a href="../architecture.html#CC-4">CC-4</a> (serialization, amended here), <a href="../architecture.html#CC-6">CC-6</a> (system ids), <a href="../architecture.html#CC-11">CC-11</a> and <a href="../architecture.html#CC-12">CC-12</a> (paths and version stamps), <a href="../architecture.html#CC-16">CC-16</a> (documents and vectors), <a href="../architecture.html#CC-20">CC-20</a> (pair ids, judge rows), <a href="../architecture.html#CC-10">CC-10</a> (offline tests, no secrets), <a href="../architecture.html#ADR-5">ADR-5</a>, <a href="../architecture.html#ADR-36">ADR-36</a> to <a href="../architecture.html#ADR-39">ADR-39</a> and adds <a href="../architecture.html#ADR-42">ADR-42</a>.</p>
+
+      <h3>Decisions (planner's, with the reason)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Topic</th><th>Decision</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>How the tree gets its Full format</td><td><strong>Build it directly:</strong> <code>doc-embed build --full-format summary --b2-order record</code>, driven by two variables of <code>run_pipeline.sh</code>. The Full text is written once, at build time, and stamped <code>serialization_version = "ser_v1+summary"</code>, the same string the <code>reserialize.py</code> trees carry.</td><td>Wrapping the existing scripts would build the v7 header text and the grouped B2 first and embed them (2 x 37,195 texts that are then discarded) or stop after <code>doc-embed build</code> and then rewrite the tree in place (a mutable-tree step and a second source of truth for the Full text). Building directly embeds exactly the 74,390 texts of the final design and nothing else.</td></tr>
+            <tr><td>Same text as Prathyush's</td><td>The renderer moves into <code>serialize.serialize_full_summary</code> and is tested for byte equality against <code>reserialize.render("summary", ...)</code> on edge cases and on the real v7 documents. <code>reserialize.py</code> is left untouched.</td><td>The reported numbers (0.809 nDCG@10, +0.039 over the header format) must stay comparable; the text for one record is identical, only the taxonomy behind the "Skill areas" line is new (next row).</td></tr>
+            <tr><td>What "the v7 taxonomy settings" produces</td><td>Alias table, top-1,000 skills (<code>taxonomy counts</code> default), embedding, <code>kmeans-01</code> (k=10), LLM naming and review rounds (defaults 1 fit, 2 overlap) all re-run on 37,195 records. The top-1,000 list, the clusters and their names will differ from v7's; the settings do not.</td><td>"From scratch" was the user's decision; the plan step prints this so nobody expects the old cluster names.</td></tr>
+            <tr><td>Defaults</td><td><code>run_pipeline.sh</code>: <code>B2_ORDER</code> default <code>record</code> (was <code>grouped</code>), new <code>FULL_FORMAT</code> default <code>summary</code>. <code>doc-embed build</code> (CLI) keeps <code>--b2-order grouped</code> and <code>--full-format headers</code> as defaults; <code>build_document</code> and <code>build_documents</code> keep <code>b2_order="grouped"</code>, <code>full_format="headers"</code>; <code>serialize_full</code> stays the header format (CC-4).</td><td>The pipeline script is the entry point of a run, so its defaults are the design. Flipping the library and CLI defaults too would change the meaning of every existing call, break the reproduction of <code>data/pipeline_run_v7</code> and fail the existing default tests (<code>test_docembed_cli.py</code> asserts <code>b2_order == "grouped"</code> twice, <code>test_docembed_serialize.py</code> pins <code>ser_v1</code>) for no gain. The cost of the script flip: one existing caller, <code>build_topn.sh</code>, would silently change; it passes <code>FULL_FORMAT=headers</code> from now on. <code>build_k.sh</code>, <code>build_b2record.sh</code>, <code>build_relabel_llm.sh</code> and <code>prepare_trees.sh</code> call <code>doc-embed build</code> directly and are unaffected.</td></tr>
+            <tr><td>Queries</td><td>The 60 test queries (30 resumes, 30 postings) of <code>eval/preliminary_results/sets.json</code> are <strong>pinned</strong>, not re-drawn: <code>pin_queries.py</code> copies the dev, test and human sets and the 5,000-posting pool, and fails (never substitutes) if an id is missing from the new tree.</td><td>So the final result is the same queries as the confirmation run. Measured by the planner, a fresh <code>evaluate sample</code> on the new corpus keeps the posting pool and all posting queries (<code>sample_pool</code> and <code>sample_ids</code> depend only on the 8,416 unchanged posting ids and the seed) but moves the resumes: <strong>4 of 30 test resumes, 2 of 10 dev, 2 of 10 human survive</strong>, because <code>stratified_sample</code> draws within first-label groups of 28,034 labeled resumes instead of 10,300. All 50 pinned resume ids exist in the new corpus (the old 10,567 are a subset of the new 28,779).</td></tr>
+            <tr><td>What does change under the pinned queries</td><td>(1) The posting-to-resume candidate set is now all 28,779 resumes (it is "every resume of the tree", <code>experiment.py</code>), up from 10,567, so every system's top-10 of the 30 posting queries can change and the nDCG of that direction is not a replication. (2) The embeddings and the taxonomy are new, so the resume-to-posting lists change too. (3) The pair ids do not change (<code>sha256(seed:resume:posting)</code>, seed 0), so any pair retrieved again keeps its paid label.</td><td>Stated so the comparison with the confirmation numbers (B2 0.819, Full 0.809, B1+ 0.638) is read as a new result on a larger corpus; <code>check</code> prints both side by side.</td></tr>
+            <tr><td>Evaluation engine</td><td><code>scripts/python/eval_plus/experiment.py</code> with a generated job (<code>eval/final/job.json</code>): systems <code>B1+</code>, <code>B2</code>, <code>Full</code> of one tree, reference <code>B2</code>, queries <code>test</code>, judges gemma4-31b-it (<code>judge-a</code>) and granite41-30b (<code>judge-c</code>), the frozen judge_v1 rubric (<code>sha256:87ecca1b14a7</code>), <code>--base eval/final</code>, <code>--label-store eval/plus/labels</code>, <code>--out-root eval</code> (the job name <code>final</code> makes the output folder <code>eval/final</code>).</td><td>It already ranks, pools, looks up every paid label by model and rubric hash across <code>eval/preliminary_results</code>, <code>eval/other</code> (v7 runs) and everything under <code>eval/plus</code> (including the 1,286 preliminary pairs, the confirmation pairs and all earlier experiments), judges only the rest, prints the count first (<code>--dry-run</code>), and writes <code>topk.json</code>, <code>results.json</code> and <code>leaderboard.md</code>. The batch route (<code>batch_judge.py</code>) takes the same job.</td></tr>
+            <tr><td>Label store</td><td>New judge rows go to <code>eval/plus/labels/judges/judge-a.jsonl</code> and <code>judge-c.jsonl</code>, the store the confirmation run used.</td><td>human-eval's judge source list (<code>judgesrc.DEFAULT_SOURCES</code>) already reads those files, so it needs no change.</td></tr>
+            <tr><td>Logs</td><td>Each run action saves its full console output (stdout and stderr, through <code>tee</code>) in the tree folder: <code>$TREE/pipeline_run.txt</code> (the <code>run_pipeline.sh</code> invocation), <code>$TREE/pipeline_run_embed.txt</code>, <code>$TREE/eval_run.txt</code>. An existing file is never overwritten: the new log gets a UTC timestamp suffix (<code>pipeline_run_20261208T031500Z.txt</code>).</td><td>The user's rule (<code>.claude/agents/orchestrator.md</code>, "Pipeline run logs"; <code>docs/running-end-to-end.md</code> section 6). The tree folder is the next unused <code>vN</code>: <code>final_run.sh next</code> scans <code>artifacts_trial/v*</code> and <code>data/pipeline_run_v*</code> (<code>v7</code> is taken by the committed tree), so the next one is <strong><code>artifacts_trial/v8</code></strong> today.</td></tr>
+            <tr><td>Staging</td><td><code>tree</code> stops after <code>doc-embed build</code> (<code>STOP_AFTER_DOCS=1</code>, an existing option); <code>embed</code> then runs <code>finish_trees.sh</code> (existing: <code>doc-embed embed</code> then <code>retrieve run</code>). Between them <code>embed-plan</code> prints the exact embedding count.</td><td>The user can see the largest spend before it starts, and the optional Batch API route for embeddings (<code>batch_tasks.py submit-embed</code>) fits between the two stages. The only paid calls before the stop are the 1,000 skill embeddings and the naming calls.</td></tr>
+            <tr><td>Web app and agent</td><td>The app reads <code>serialization_version</code> in one place for provenance (<code>ArtifactEngine._build_provenance</code>, shown in <code>/health</code>) and builds the document of a typed or structured query at query time with <code>documents.build_document(..., summary["b2_order"])</code>; without a change it would write a <em>header</em> Full text for the query and embed it against <em>summary</em> corpus vectors. The change: pass <code>full_format = serialize.full_format_of(summary["serialization_version"])</code>. The agent reaches documents only through the engine, so it needs nothing. A tree whose version suffix is not <code>summary</code> or absent (for example <code>ser_v1+expand</code>) fails at load with an <code>EngineLoadError</code> naming the supported formats.</td><td>Query and corpus texts must be written the same way; an unsupported format is better refused at start than mis-served. <code>webapp --artifacts-dir artifacts_trial</code> resolves the highest complete <code>vN</code>, so v8 becomes the served tree once complete; <code>data/pipeline_run_v7</code> still loads (version <code>ser_v1</code>, headers).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Cost, before any spend</h3>
+      <p>All counts come from offline commands. Numbers computed by the planner from the repository (the commands print the same):</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Step</th><th>Calls</th><th>Printed by</th></tr></thead>
+          <tbody>
+            <tr><td><code>taxonomy embed</code></td><td>1,000 skill texts (4 chunks of 256)</td><td><code>plan</code></td></tr>
+            <tr><td><code>taxonomy name</code></td><td>at most about 43 LLM calls plus retries: 10 cluster drafts, then per fit round (1) and overlap round (2) one judge call and at most 10 renames each (<code>k + (fit + overlap) x (1 + k)</code>); typically far fewer</td><td><code>plan</code></td></tr>
+            <tr><td><code>doc-embed embed</code></td><td><strong>74,390 texts</strong> = 2 systems x (28,779 + 8,416); 292 chunk requests of up to 256 (resumes 113 per system, postings 33 per system). The chunk cache key contains the chunk index and all its texts, and 18,212 new resumes interleave in id order, so chunks of older trees almost never recur: expect no cache hits except possibly some posting chunks. Voyager Batch route: about 2,330 sub-requests of 32.</td><td><code>plan</code> (upper bound), <code>embed-plan</code> (exact, against the tree's cache)</td></tr>
+            <tr><td>Judge calls</td><td>Known only after the tree is embedded (the new top-10 lists decide which pairs are new). Hard ceiling: 60 queries x about 21 pooled pairs = about 1,270 distinct pairs, so at most about 2,540 calls if nothing were reused; every pair already judged by a model under judge_v1 costs nothing for that model. The count is printed by <code>eval-plan</code> before anything is sent.</td><td><code>eval-plan</code> (<code>experiment.py --dry-run</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Interfaces</h3>
+      <p>Everything that crosses a task boundary is below; task sections copy the blocks they use.</p>
+
+      <h4 id="I-1">I-1 serialize.py additions (T-1)</h4>
+<pre><code># src/getwork/docembed/serialize.py   (existing module; SERIALIZATION_VERSION == "ser_v1" and every existing function stay unchanged)
+FULL_FORMATS: tuple[str, ...] = ("headers", "summary")
+
+def serialization_version(full_format: str = "headers") -&gt; str: ...
+    # "ser_v1" for headers, "ser_v1+summary" for summary; ValueError for any other value
+def full_format_of(version: str | None) -&gt; str: ...
+    # None or "ser_v1" -&gt; "headers"; "ser_v1+summary" -&gt; "summary"; ValueError (names the version and FULL_FORMATS) otherwise
+def serialize_full_summary(title: str | None, level: str,
+                           skill_clusters: Sequence[Mapping[str, str]],
+                           cluster_order: Sequence[str]) -&gt; str: ...
+def serialize_full_as(full_format: str, title: str | None, level: str,
+                      skill_clusters: Sequence[Mapping[str, str]],
+                      cluster_order: Sequence[str]) -&gt; str: ...
+    # "headers" -&gt; serialize_full(...), "summary" -&gt; serialize_full_summary(...); ValueError otherwise</code></pre>
+      <p>The summary text, exactly (this is the contract, byte for byte what <code>reserialize.render("summary", ...)</code> produces):</p>
+<pre><code>Title: {clean_field(title)}
+Level: {clean_field(level)}
+Skills: {skills in record order, whitespace collapsed, empty ones dropped, joined by ", "; "none" if no skill}
+Skill areas: {"Area (n), Area (m)" or "none"}</code></pre>
+      <p>No trailing newline. <em>Skills</em> is the same string as B2 in record order after <code>Skills: </code> (whitespace collapsed, whitespace-only skills dropped, <code>none</code> when empty). <em>Skill areas</em> counts the skills of that same cleaned list per cluster name, leaves out <code>Other</code> (<code>getwork.taxonomy.model.OTHER</code>), sorts by count descending then cluster name ascending, and renders <code>Name (n)</code> joined by <code>, </code>, or <code>none</code> when there is no clustered skill. This equals what <code>reserialize.py</code> writes for every document whose skills are not whitespace-only (the script counts raw items); the parity test excludes such documents and a literal test pins the chosen behaviour. Like <code>serialize_b2(order="record")</code> it raises <code>ValueError("unknown cluster ...")</code> for a cluster name that is neither in <code>cluster_order</code> nor <code>Other</code> (it calls <code>_group</code> first).</p>
+
+      <h4 id="I-2">I-2 documents.py and cli_build.py (T-2)</h4>
+<pre><code># src/getwork/docembed/documents.py   (existing; new keyword with an unchanged default)
+def build_document(record, listed_level, tax, bands=levels.DEFAULT_BANDS, b2_order="grouped",
+                   full_format: str = "headers") -&gt; dict: ...
+def build_documents(source, relabeled, listed_levels, tax, out_dir, *, bands=levels.DEFAULT_BANDS,
+                    b2_order="grouped", full_format: str = "headers") -&gt; dict: ...
+# text_full = serialize.serialize_full_as(full_format, ...); the document key and the summary key
+# "serialization_version" = serialize.serialization_version(full_format); text_b2 is unaffected.
+# No new key in DOCUMENT_KEYS, COMPARE_KEYS or the summary: the format is read back with serialize.full_format_of.
+
+# src/getwork/docembed/cli_build.py
+#   doc-embed build [...] [--b2-order grouped|record] [--full-format headers|summary]   (default headers)
+#   _dry_run(..., full_format) is called with the same value, so a bad value fails before any file is written.</code></pre>
+
+      <h4 id="I-3">I-3 run_pipeline.sh (T-4)</h4>
+<pre><code># scripts/bash/run_pipeline.sh   (existing)
+B2_ORDER="${B2_ORDER:-record}"          # was grouped; allowed: grouped | record
+FULL_FORMAT="${FULL_FORMAT:-summary}"   # new; allowed: headers | summary; anything else: error on stderr, exit 2, before any step
+echo "run_pipeline: ARTIFACTS_DIR=... TOP_N=... CLUSTER_CONFIG_ID=... B2_ORDER=$B2_ORDER FULL_FORMAT=$FULL_FORMAT"
+step uv run doc-embed build "${ART[@]}" --processed-dir "$PROCESSED_DIR" --b2-order "$B2_ORDER" --full-format "$FULL_FORMAT"
+# scripts/bash/eval_plus/build_topn.sh: the env passed to run_pipeline.sh gains FULL_FORMAT=headers (B2_ORDER=record as before)</code></pre>
+
+      <h4 id="I-4">I-4 The final evaluation folder (output contract, T-3 and the eval run)</h4>
+      <p>This is what <a href="human-eval.html">human-eval</a> and the report read. File names and shapes are fixed here; <code>pin_queries.py</code> writes the first five, the eval run writes the last three.</p>
+<pre><code># eval/final/                       (committed; FINAL_DIR)
+run.json              {"schema": 1, "seed": 0, "tree": "artifacts_trial/v8", "queries_from": "eval/preliminary_results",
+                       "rubric_version": "judge_v1", "rubric_hash": "sha256:87ecca1b14a7",
+                       "judges": ["gemma4-31b-it", "granite41-30b"],
+                       "systems": {"B1+": "B1+", "B2": "B2 (record order)", "Full": "Full (summary format)"},
+                       "tree_stamps": {"alias_table_version": "...", "taxonomy_version": "...", "serialization_version": "ser_v1+summary",
+                                       "b2_order": "record", "level_bands": [2.0, 5.0], "n_resumes": 28779, "n_postings": 8416},
+                       "fresh_draw": {"pool_equal": true,
+                                      "stages": {"test": {"resumes": {"same": 4, "of": 30}, "postings": {"same": 30, "of": 30}}, "dev": {...}, "human": {...}}}}
+sets.json             the format of evaluate sample (schema, seed, pool_cap, n_resumes_total, n_resumes_labeled, n_resumes_unlabeled,
+                       n_postings_total, n_pool, stages: {dev, test, human: {resumes, postings}}), copied from queries_from with the
+                       n_* counts recomputed for the new tree, plus "pinned_from": "eval/preliminary_results"
+pool_postings.json    {"ids": [...]}   the 5,000 posting ids, copied
+rubric_frozen.json    {"frozen_at": ..., "rubric_hash": "sha256:87ecca1b14a7", "rubric_version": "judge_v1"}, copied
+job.json              the experiment job (below)
+results.json          written by experiment.py: {"job", "queries", "rubric_hash", "judges", "directions": {"both", "resume_to_posting", "posting_to_resume"}}
+topk.json             written by experiment.py: {direction: {"B1+"|"B2"|"Full": {query_id: [10 pair ids in rank order]}}}
+leaderboard.md        written by experiment.py</code></pre>
+<pre><code># eval/final/job.json   (name = basename of FINAL_DIR, so that experiment.py --out-root eval writes into eval/final)
+{"name": "final", "description": "...", "queries": "test", "reference": "B2",
+ "judges": [{"id": "judge-a", "model": "gemma4-31b-it", "family": "google"},
+            {"id": "judge-c", "model": "granite41-30b", "family": "ibm"}],
+ "systems": {"B1+": {"tree": "artifacts_trial/v8", "system": "B1+"},
+             "B2":  {"tree": "artifacts_trial/v8", "system": "B2"},
+             "Full": {"tree": "artifacts_trial/v8", "system": "Full"}}}   # no "rubric_file": the shipped judge_v1 is the frozen one</code></pre>
+      <p>The system names are the CC-6 ids themselves, so <code>topk.json</code> needs no mapping (the confirmation run's file used the names <code>B2 record</code> and <code>Chosen</code>).</p>
+
+      <h4 id="I-5">I-5 pin_queries.py (T-3)</h4>
+<pre><code># scripts/python/final_run/pin_queries.py   (new; runs from the repo root)
+def tree_ids(tree: Path) -&gt; tuple[list[str], list[str]]: ...
+    # (resume ids, posting ids) of tree/documents/{resumes,postings}/*_documents.jsonl, sorted; FileNotFoundError names the path and "run final_run.sh tree"
+def tree_stamps(tree: Path) -&gt; dict: ...
+    # the "tree_stamps" dict of I-4 from the two documents summaries; ValueError unless both sources agree and
+    # serialization_version == "ser_v1+summary" and b2_order == "record" (text names both found values and the required ones)
+def check_pins(sets: Mapping, pool: Sequence[str], resume_ids: Sequence[str], posting_ids: Sequence[str]) -&gt; None: ...
+    # ValueError: every id of every stage and side of sets and every pool id must exist; the text gives, per stage and side,
+    # the count and the first 5 missing ids, and says that nothing is substituted
+def fresh_draw_diff(sets: Mapping, pool: Sequence[str], resume_labels: Mapping[str, str | None],
+                    posting_ids: Sequence[str]) -&gt; dict: ...
+    # runs getwork.evaluation.sampling.build_sets(resume_labels=..., posting_ids=..., params=SampleParams(the source's params))
+    # and returns the "fresh_draw" dict of I-4 (same = size of the intersection with the pinned ids)
+def final_job(name: str, tree: Path) -&gt; dict: ...                 # the job of I-4
+def main(argv: list[str] | None = None) -&gt; int: ...
+#   pin_queries.py --tree TREE [--from eval/preliminary_results] [--out eval/final] [--processed-dir data/processed]
+#   exit 0 ok; 2 on any error ("error: ..." on stderr, nothing written)</code></pre>
+      <p><code>main</code> order: read <code>--from</code>/<code>sets.json</code>, <code>pool_postings.json</code>, <code>rubric_frozen.json</code> (<code>FileNotFoundError</code> names the file); check the frozen hash equals <code>getwork.evaluation.judges.load_rubric().hash</code> (else <code>ValueError</code>: the final run uses the frozen judge_v1); <code>tree_stamps</code>; <code>tree_ids</code>; <code>check_pins</code>; labels through <code>getwork.evaluation.loading.read_first_labels(processed_dir, resume_ids)</code>; refuse if any of the five output files exists in <code>--out</code> (<code>ValueError</code> names it; there is no <code>--force</code>); then write with <code>getwork.fileio.write_json_atomic</code>. <code>SampleParams</code> for the diff come from the source: <code>seed</code>, <code>pool_cap</code> and the stage sizes (<code>dev_resumes</code> = <code>len(stages.dev.resumes)</code> and so on). The recomputed counts of <code>sets.json</code> are <code>n_resumes_total = len(resume_ids)</code>, <code>n_resumes_labeled</code> = those with a first label, <code>n_resumes_unlabeled</code> the rest, <code>n_postings_total = len(posting_ids)</code>, <code>n_pool = len(pool)</code>. The name of the job is <code>Path(--out).name</code>.</p>
+
+      <h4 id="I-6">I-6 plan_tree.py (T-6)</h4>
+<pre><code># scripts/python/final_run/plan_tree.py   (new, offline, read-only)
+EMBED_INFO = ("qwen3-embedding-8b", "voyager", 4096)   # the identity batch_tasks.py and the pipeline use
+CHUNK = 256; SUB = 32
+
+def plan_structured(structured_dir: Path, *, top_n: int = 1000, clusters: int = 10,
+                    fit_rounds: int = 1, overlap_rounds: int = 2, chunk: int = CHUNK) -&gt; dict: ...
+    # {"n_resumes": int, "n_postings": int, "n_texts": 2 * (n_resumes + n_postings),
+    #  "chunks": {"resumes": int, "postings": int, "total": int},   # ceil(n / chunk) per system, both systems counted: total = 2 * (ceil(r/chunk) + ceil(p/chunk))
+    #  "taxonomy_embed_texts": top_n, "naming_calls_max": clusters + (fit_rounds + overlap_rounds) * (1 + clusters)}
+    # n_* = number of rows of {structured_dir}/{source}/{source}_structured.parquet (pyarrow metadata, no data read)
+def plan_embed(tree: Path, *, chunk: int = CHUNK) -&gt; dict: ...
+    # {"systems": {"resumes/Full": {"n_texts", "n_chunks", "chunks_cached", "texts_to_embed", "batch_requests"}, ... 4 entries},
+    #  "total": {the same five keys summed}}
+    # chunks of the texts text_full / text_b2 of documents.read_documents(tree, source), cache folder tree/documents/&lt;source&gt;/_embed_cache,
+    # path = getwork.embed.cache._chunk_path(cache_dir, index, EmbeddingInfo(*EMBED_INFO).as_dict(), chunk_texts) exactly as batch_tasks.submit_embed;
+    # batch_requests = sum over uncached chunks of ceil(len(chunk) / SUB). Writes nothing.
+def main(argv: list[str] | None = None) -&gt; int: ...
+#   plan_tree.py structured [--structured-dir data/structured] [--top-n 1000] [--clusters 10] [--fit-rounds 1] [--overlap-rounds 2] [--json]
+#   plan_tree.py embed --tree TREE [--json]
+#   prints "key: value" lines (nested keys joined with "."), or the dict as indented JSON with --json; exit 0, or 2 with "error: ..."</code></pre>
+
+      <h4 id="I-7">I-7 check_final.py (T-7)</h4>
+<pre><code># scripts/python/final_run/check_final.py   (new, offline, read-only)
+def problems(final_dir: Path, label_store: Path) -&gt; list[str]: ...      # empty list = ready
+def comparison(final_dir: Path, confirm_results: Path | None) -&gt; list[str]: ...   # printable table lines
+def main(argv: list[str] | None = None) -&gt; int: ...
+#   check_final.py [--final-dir eval/final] [--label-store eval/plus/labels]
+#                  [--compare eval/plus/experiments/confirm_test/results.json]
+#   exit 0 when problems() is empty (prints the comparison), 1 otherwise (prints one "problem: ..." line each)</code></pre>
+      <p><code>problems</code> reports (one string each): a missing file of I-4 (<code>run.json</code>, <code>sets.json</code>, <code>pool_postings.json</code>, <code>rubric_frozen.json</code>, <code>job.json</code>, <code>results.json</code>, <code>topk.json</code>); <code>results.json["rubric_hash"]</code> differing from <code>run.json["rubric_hash"]</code>; <code>topk.json</code> not holding exactly the systems <code>B1+</code>, <code>B2</code>, <code>Full</code> with, per direction, exactly the pinned test queries of <code>sets.json</code> and 10 distinct pair ids each; <code>results.json["directions"][d]["unlabeled_pairs"]</code> not 0 for a direction (failed judge calls were counted as 0: say "re-run eval to retry"); and the number of pooled pairs of <code>topk.json</code> without an ok label of <code>gemma4-31b-it</code> or <code>granite41-30b</code> under the frozen rubric (found with <code>experiment.gather_labels(rubric_hash, label_store, experiment.job_judges(job))</code>; the text gives the count and the model). <code>comparison</code> prints, for B1+, B2 and Full, nDCG@10, P@10 and MRR for <code>both</code> from <code>results.json</code> and, when the confirmation file exists, the confirmation values of <code>B1+</code>, <code>B2 record</code> and <code>Chosen</code> next to them, with the line "queries are the same; the corpus, taxonomy and candidate set are not".</p>
+
+      <h4 id="I-8">I-8 final_run.sh (T-8)</h4>
+<pre><code># scripts/bash/final_run.sh ACTION [ARG]       (sources scripts/bash/eval_plus/lib.sh for step, offline, note, require_voyager, require_fresh, seed_embed_cache)
+#   next          print the next unused tree folder, e.g. artifacts_trial/v8                       (offline)
+#   plan          cost of the tree stage from data/structured (plan_tree.py structured) + what changes   (offline)
+#   tree          GATED. build the tree: run_pipeline.sh kmeans-01 with STOP_AFTER_DOCS=1 into $TREE   (log pipeline_run.txt)
+#   embed-plan    exact embedding counts of $TREE against its cache (plan_tree.py embed)               (offline)
+#   embed         GATED. [seed cache] then finish_trees.sh $TREE = doc-embed embed + retrieve run       (log pipeline_run_embed.txt)
+#   queries       pin the 60 test queries and write eval/final (pin_queries.py)                         (offline)
+#   eval-plan     experiment.py --dry-run: pooled pairs, already labeled, new pairs, judge calls         (offline)
+#   eval          GATED. experiment.py (direct judge calls for the missing pairs)                       (log eval_run.txt)
+#   eval-batch submit|status|collect   GATED. the same job through the Voyager Batch API (batch_judge.py)
+#   check         check_final.py                                                                        (offline)
+# Environment: TREE (default for tree: artifacts_trial/vN from next; for the others: the path stored by tree in $VARIANTS_DIR/.final_tree)
+#   VARIANTS_DIR (default artifacts_trial), FINAL_DIR (default eval/final), FROM_EVAL (default eval/preliminary_results),
+#   LABEL_STORE (default eval/plus/labels), STRUCTURED_DIR (default data/structured), PROCESSED_DIR (default data/processed),
+#   ENV_FILE (optional, passed on only when set), WORKERS (default 4), POLL (default 60), SEED_CACHE_FROM (optional, space separated trees),
+#   DRY_RUN=1 (print the steps, run nothing, create nothing), USER_RUN_VOYAGER=1 (the gate; lib.sh then exports USER_RUN_JUDGE=1),
+#   PIPELINE_SCRIPT (default scripts/bash/run_pipeline.sh) and FINISH_TREES_SCRIPT (default scripts/bash/eval_plus/finish_trees.sh): for tests only.</code></pre>
+      <p>Exact commands per action (the tests assert these strings): <code>tree</code>: <code>env ARTIFACTS_DIR="$TREE" STRUCTURED_DIR="$STRUCTURED_DIR" PROCESSED_DIR="$PROCESSED_DIR" STOP_AFTER_DOCS=1 bash "$PIPELINE_SCRIPT" kmeans-01</code>. <code>embed</code>: <code>bash "$FINISH_TREES_SCRIPT" "$TREE"</code>, preceded by <code>seed_embed_cache DIR "$TREE"</code> for each <code>DIR</code> in <code>SEED_CACHE_FROM</code>. <code>queries</code>: <code>uv run python scripts/python/final_run/pin_queries.py --tree "$TREE" --from "$FROM_EVAL" --out "$FINAL_DIR" --processed-dir "$PROCESSED_DIR"</code>. <code>eval-plan</code>: <code>uv run python scripts/python/eval_plus/experiment.py "$FINAL_DIR/job.json" --base "$FINAL_DIR" --label-store "$LABEL_STORE" --out-root "$(dirname "$FINAL_DIR")" --processed-dir "$PROCESSED_DIR" --dry-run</code>; <code>eval</code> is the same without <code>--dry-run</code> and with <code>--workers "$WORKERS"</code> (and <code>--env-file "$ENV_FILE"</code> only when set). <code>eval-batch submit</code>: <code>uv run python scripts/python/eval_plus/batch_judge.py submit "$FINAL_DIR/job.json" --base "$FINAL_DIR" --label-store "$LABEL_STORE" --out-root "$(dirname "$FINAL_DIR")" --processed-dir "$PROCESSED_DIR" --root "$TREE/batches"</code> (with <code>--dry-run</code> under <code>DRY_RUN=1</code>, with <code>--env-file</code> when set); <code>status</code> and <code>collect --wait --finish --poll "$POLL" --workers "$WORKERS"</code> with <code>--root "$TREE/batches"</code> and the same <code>--base</code>, <code>--label-store</code>, <code>--out-root</code>. <code>check</code>: <code>uv run python scripts/python/final_run/check_final.py --final-dir "$FINAL_DIR" --label-store "$LABEL_STORE"</code>. <code>plan</code>: <code>plan_tree.py structured --structured-dir "$STRUCTURED_DIR"</code>. <code>embed-plan</code>: <code>plan_tree.py embed --tree "$TREE"</code>.</p>
+      <p><strong>Rules.</strong> (1) The gate comes first: a GATED action without <code>USER_RUN_VOYAGER=1</code> and without <code>DRY_RUN=1</code> prints the error of <code>lib.sh</code> (<code>makes real Voyager calls and is user-run only</code>) and exits 2 before any <code>==&gt;</code> line. An unknown action, a missing action or an extra argument is exit 2 with a usage line. (2) <code>tree</code> refuses (exit 2) when <code>$TREE</code> exists and is not empty (<code>require_fresh</code>), when <code>TOP_N</code>, <code>B2_ORDER</code>, <code>FULL_FORMAT</code> or <code>CLUSTER_CONFIG_ID</code> is set in the environment (the final run uses the pipeline defaults, so the message says to unset them), and when <code>STRUCTURED_DIR</code> has no <code>resumes/resumes_structured.parquet</code>. It creates <code>$TREE</code>, writes the path to <code>$VARIANTS_DIR/.final_tree</code> and tees the console output to the log. (3) <code>embed</code> and <code>embed-plan</code> exit 2 when <code>$TREE/documents/{resumes,postings}/*_documents.jsonl</code> are missing (message: run <code>tree</code> first); <code>eval-plan</code>, <code>eval</code> and <code>eval-batch</code> exit 2 when <code>$FINAL_DIR/job.json</code> is missing (run <code>queries</code> first) or when <code>$TREE/documents/*/*_b2.npy</code> or <code>*_full.npy</code> are missing (run <code>embed</code> first). (4) Log files: <code>log_path STEM</code> returns <code>$TREE/STEM.txt</code>, or <code>$TREE/STEM_$(date -u +%Y%m%dT%H%M%SZ).txt</code> when that exists; under <code>DRY_RUN=1</code> nothing is created and the line <code>-- would log to PATH</code> is printed. A failing step makes the action exit non-zero (<code>pipefail</code>). (5) The script text contains no <code>.env</code> string, no <code>--force</code>, no <code>--rubric-file</code> and never <code>source</code>s a secrets file; credentials reach the called tools only through the user's own <code>ENV_FILE</code> variable. Note for the user: <code>experiment.py</code> has its own default <code>--env-file .env</code> (as in the confirmation run), so a real <code>eval</code> reads <code>.env</code> in the user's own process even when <code>ENV_FILE</code> is unset; the driver never reads it, and <code>eval-plan</code> (dry run) returns before any client is built.</p>
+
+      <h4 id="I-9">I-9 Web app (T-5)</h4>
+<pre><code># src/getwork/webapp/artifacts.py   (existing)
+# ArtifactEngine.load: after the summaries are read, self._full_format = serialize.full_format_of(summaries["resumes"].get("serialization_version"))
+#   a ValueError becomes EngineLoadError("this tree's Full text format is not supported by the web app: ... (supported: headers, summary)")
+# ArtifactEngine._label_and_build: documents.build_document(relabeled, listed, self._tax, tuple(summary["level_bands"]), summary["b2_order"],
+#                                                           full_format=self._full_format)</code></pre>
+    </section>
+
+    <section id="acceptance">
+      <h2>Acceptance criteria</h2>
+      <p>Tests are offline (<code>pytestmark = pytest.mark.usefixtures("offline")</code>), use tiny fixtures and the fake clients of the repository (<code>FakeEmbeddingClient</code>), and never touch the network, <code>.env</code> or a model. Run: <code>uv run --offline --frozen pytest -q src/tests</code>. Python-script tests load the scripts with <code>importlib</code> as <code>src/tests/evaluation/test_peek_dev_metrics.py</code> does; shell-script tests run <code>bash</code> with a <code>uv</code> stub on <code>PATH</code> as <code>src/tests/common/test_pipeline_script.py</code> does.</p>
+      <ol>
+        <li id="AC-1"><strong>AC-1</strong>: <code>serialize_full_summary</code> returns exactly the literals below for hand-built records: (a) title <code>"Backend  Engineer"</code>, level <code>"Associate"</code>, skills <code>[("Vue","Front-end"),("CSS","Front-end"),("AWS","Cloud"),("Excel","Other"),("Go","Cloud")]</code> gives <code>"Title: Backend Engineer\nLevel: Associate\nSkills: Vue, CSS, AWS, Excel, Go\nSkill areas: Cloud (2), Front-end (2)"</code> (tie broken by name); (b) no skills gives <code>"Title: X\nLevel: Entry level\nSkills: none\nSkill areas: none"</code>; (c) only <code>Other</code> skills gives a real Skills list and <code>Skill areas: none</code>; (d) title <code>None</code> gives <code>Title: Not specified</code>; (e) a whitespace-only skill is dropped from both lines; (f) a cluster name unknown to <code>cluster_order</code> raises <code>ValueError</code>. <em>Test:</em> <code>src/tests/docembed/test_docembed_serialize.py::test_summary_literals</code>, <code>::test_summary_unknown_cluster</code></li>
+        <li id="AC-2"><strong>AC-2</strong>: parity with Prathyush's renderer: on at least 300 generated documents (including all the cases of AC-1(a to d), repeated clusters, ties, 0 to 40 skills) <code>serialize_full_summary(...)</code> equals <code>reserialize.render("summary", doc, order, {})</code> where <code>reserialize</code> is the script module loaded from <code>scripts/python/eval_plus/reserialize.py</code>, and the text after <code>Skills: </code> up to the newline equals what <code>serialize_b2(..., order="record")</code> puts after <code>Skills: </code>. <em>Test:</em> <code>src/tests/docembed/test_docembed_serialize.py::test_summary_matches_reserialize_script</code></li>
+        <li id="AC-3"><strong>AC-3</strong>: <code>FULL_FORMATS == ("headers", "summary")</code>; <code>serialization_version()</code> is <code>ser_v1</code>, <code>serialization_version("summary")</code> is <code>ser_v1+summary</code>, another value raises <code>ValueError</code>; <code>full_format_of</code> inverts both, maps <code>None</code> to <code>headers</code> and raises <code>ValueError</code> for <code>ser_v1+expand</code>, <code>ser_v2</code> and <code>x</code>; <code>serialize_full_as("headers", ...)</code> equals <code>serialize_full(...)</code> and an unknown format raises; the existing assertion <code>SERIALIZATION_VERSION == "ser_v1"</code> still passes. <em>Test:</em> <code>src/tests/docembed/test_docembed_serialize.py::test_version_helpers</code>, <code>::test_serialize_full_as</code></li>
+        <li id="AC-4"><strong>AC-4</strong>: <code>build_document(..., full_format="summary")</code> returns <code>text_full</code> equal to <code>serialize_full_summary</code>, <code>serialization_version == "ser_v1+summary"</code> and a <code>text_b2</code> equal to the one built with <code>full_format="headers"</code>; a call without the keyword is identical, key for key, to <code>full_format="headers"</code> and to the output of the previous version of the function (the existing document tests pass unchanged); <code>build_documents(..., full_format="summary")</code> writes a summary file whose <code>serialization_version</code> is <code>ser_v1+summary</code> and whose examples show the summary text; an unknown format raises <code>ValueError</code> and writes nothing. <em>Test:</em> <code>src/tests/docembed/test_docembed_documents.py::test_build_document_full_format</code>, <code>::test_build_documents_summary_stamp</code></li>
+        <li id="AC-5"><strong>AC-5</strong>: <code>doc-embed build --b2-order record --full-format summary</code> on the existing CLI fixture exits 0 and prints and writes summaries with <code>serialization_version == "ser_v1+summary"</code> and <code>b2_order == "record"</code> (jsonl, parquet and summary agree); the default invocation still gives <code>ser_v1</code> and <code>grouped</code> (existing tests unchanged); <code>--full-format expand</code> exits 2 (argparse) and writes no file; the parser default is <code>headers</code>; <code>doc-embed embed</code> with the fake client on the summary tree succeeds and the vector meta carries <code>serialization_version</code> <code>ser_v1+summary</code>. <em>Test:</em> <code>src/tests/docembed/test_docembed_cli.py::test_build_full_format_summary</code>, <code>::test_embed_summary_tree_meta</code>, <code>::test_full_format_parser_default</code></li>
+        <li id="AC-6"><strong>AC-6</strong>: a headers tree and a summary tree are not comparable: <code>documents.check_comparable</code> on their summaries raises <code>DocEmbedMismatchError</code> whose text names <code>serialization_version</code> with both values. <em>Test:</em> <code>src/tests/docembed/test_docembed_documents.py::test_formats_are_not_comparable</code></li>
+        <li id="AC-7"><strong>AC-7</strong>: web app: an <code>ArtifactEngine</code> loaded on a tree built with <code>full_format="summary"</code> reports <code>health().versions.serialization_version == "ser_v1+summary"</code>; a free-text or form query on it makes <code>_label_and_build</code> produce a document whose <code>text_full</code> equals <code>serialize_full_summary</code> of the same record (and whose <code>text_b2</code> is unchanged); on a headers tree the query document is the header text as before (existing tests unchanged); a tree whose summaries say <code>ser_v1+expand</code> raises <code>EngineLoadError</code> mentioning <code>supported</code>. <em>Test:</em> <code>src/tests/webapp/test_webapp_artifacts.py::test_query_document_uses_tree_full_format</code>, <code>::test_unsupported_full_format_refused</code></li>
+        <li id="AC-8"><strong>AC-8</strong>: <code>run_pipeline.sh</code> with the <code>uv</code> stub and no variable set calls <code>doc-embed build</code> with <code>--b2-order record --full-format summary</code> and prints <code>B2_ORDER=record FULL_FORMAT=summary</code>; with <code>B2_ORDER=grouped FULL_FORMAT=headers</code> it passes those values; <code>FULL_FORMAT=expand</code> exits 2 with a message naming <code>FULL_FORMAT</code> and no <code>==&gt;</code> line and no stub call; the existing tests of the script (workers, rounds, top-n, config) still pass. <em>Test:</em> <code>src/tests/common/test_pipeline_script.py::test_run_pipeline_defaults_to_final_design</code>, <code>::test_run_pipeline_full_format_override</code>, <code>::test_run_pipeline_rejects_bad_full_format</code></li>
+        <li id="AC-9"><strong>AC-9</strong>: the header comment block of <code>run_pipeline.sh</code> documents <code>FULL_FORMAT</code> and the new <code>B2_ORDER</code> default; <code>build_topn.sh</code> passes <code>FULL_FORMAT=headers</code> in the environment of its <code>run_pipeline.sh</code> call (text check on the <code>step env ...</code> line) and still passes <code>B2_ORDER=record</code>. <em>Test:</em> <code>src/tests/common/test_pipeline_script.py::test_header_documents_final_defaults</code>, <code>::test_build_topn_keeps_header_format</code></li>
+        <li id="AC-10"><strong>AC-10</strong>: <code>pin_queries.main</code> on a synthetic source folder (sets, pool, frozen rubric) and a synthetic summary/record tree exits 0 and writes exactly the five files of I-4 (<code>run.json</code>, <code>sets.json</code>, <code>pool_postings.json</code>, <code>rubric_frozen.json</code>, <code>job.json</code>): the stages and the pool equal the source, <code>n_resumes_total</code>, <code>n_resumes_labeled</code>, <code>n_resumes_unlabeled</code>, <code>n_postings_total</code> and <code>n_pool</code> are recomputed for the tree, <code>pinned_from</code> is the source path, <code>run.json</code> has the keys and values of I-4 (seed from the source, rubric hash equal to <code>judges.load_rubric().hash</code>, the tree stamps read from the tree), and <code>job.json</code> equals <code>final_job(basename, tree)</code> (three systems of one tree, reference <code>B2</code>, judges gemma <code>judge-a</code> and granite <code>judge-c</code>, no <code>rubric_file</code>). <em>Test:</em> <code>src/tests/common/test_final_run_pin.py::test_pin_writes_final_folder</code>, <code>::test_job_content</code></li>
+        <li id="AC-11"><strong>AC-11</strong>: <code>pin_queries</code> refuses (exit 2, <code>error:</code> on stderr, nothing written) when: a pinned test resume is absent from the tree (the text names the stage, the side, the count and the first ids and says nothing is substituted); a pool posting is absent; the tree's stamps are <code>ser_v1</code> or <code>b2_order: grouped</code> or differ between the two sources; the source rubric hash differs from the shipped judge_v1 hash; any of the five output files already exists; <code>--tree</code> has no documents (text mentions <code>final_run.sh tree</code>). <em>Test:</em> <code>src/tests/common/test_final_run_pin.py::test_pin_refusals</code></li>
+        <li id="AC-12"><strong>AC-12</strong>: <code>fresh_draw_diff</code> equals a direct computation (<code>sampling.build_sets</code> on the same labels and postings, intersected with the pinned ids) on a fixture whose resume corpus is larger than the one the pinned sets came from: <code>pool_equal</code> is true when the posting ids are the same, the posting stages report <code>same == of</code>, and some resume stage reports <code>same &lt; of</code>; on an unchanged corpus every stage reports <code>same == of</code>. <em>Test:</em> <code>src/tests/common/test_final_run_pin.py::test_fresh_draw_diff</code></li>
+        <li id="AC-13"><strong>AC-13</strong>: the pinned folder is a valid input of the runner: <code>experiment.load_queries("test", FINAL_DIR, ...)</code> returns the pinned seed, the test queries of both directions and the pool, and <code>experiment.job_judges(job)</code> returns <code>[("judge-a","gemma4-31b-it","google"), ("judge-c","granite41-30b","ibm")]</code> (the test loads <code>experiment.py</code> through <code>importlib</code> with its script folder on <code>sys.path</code>). <em>Test:</em> <code>src/tests/common/test_final_run_pin.py::test_output_is_runner_input</code></li>
+        <li id="AC-14"><strong>AC-14</strong>: <code>plan_structured</code> on a fixture of 600 resumes and 300 postings (parquet files only) returns, for the defaults, <code>n_texts == 1800</code>, <code>chunks == {"resumes": 6, "postings": 4, "total": 10}</code>, <code>taxonomy_embed_texts == 1000</code> and <code>naming_calls_max == 43</code>; with <code>fit_rounds=0, overlap_rounds=0</code> it is 10 and with <code>fit_rounds=1, overlap_rounds=0</code> it is 21; a missing parquet file raises <code>FileNotFoundError</code> naming the path; the CLI prints the same numbers as <code>key: value</code> lines and, with <code>--json</code>, as JSON. <em>Test:</em> <code>src/tests/common/test_final_run_tools.py::test_plan_structured_counts</code>, <code>::test_plan_cli_output</code></li>
+        <li id="AC-15"><strong>AC-15</strong>: <code>plan_embed</code> on a tiny tree built with <code>doc-embed build</code> counts <code>n_texts</code>, <code>n_chunks</code> and <code>batch_requests</code> per source and system; after <code>doc-embed embed</code> with the fake client into a cache folder that has the same embedding identity as <code>EMBED_INFO</code> the count of cached chunks is the number of chunks (the fixture uses a client whose <code>info</code> equals <code>EmbeddingInfo(*EMBED_INFO)</code>), and a tree whose cache was deleted for one chunk reports exactly one uncached chunk; nothing is written. <em>Test:</em> <code>src/tests/common/test_final_run_tools.py::test_plan_embed_counts_and_cache</code></li>
+        <li id="AC-16"><strong>AC-16</strong>: <code>check_final.problems</code> returns an empty list for a consistent folder (all files, matching rubric hashes, three systems with the pinned queries and 10 distinct ids, zero unlabeled, every pooled pair labeled by gemma and granite in the store) and reports, one string each: a missing file; a rubric hash mismatch; a wrong system set; an unpinned query; <code>unlabeled_pairs &gt; 0</code>; k pooled pairs without a granite label (text has <code>granite41-30b</code> and k). <code>main</code> exits 0 and prints the comparison table (the three systems, nDCG@10, P@10, MRR, and the confirmation values when the file exists, plus the line "queries are the same; the corpus, taxonomy and candidate set are not") or exits 1 with <code>problem:</code> lines. <em>Test:</em> <code>src/tests/common/test_final_run_check.py::test_check_final_ok_and_problems</code>, <code>::test_check_cli_exit_codes_and_comparison</code></li>
+        <li id="AC-17"><strong>AC-17</strong>: <code>final_run.sh</code> gate: <code>tree</code>, <code>embed</code>, <code>eval</code> and <code>eval-batch submit|status|collect</code> without <code>USER_RUN_VOYAGER=1</code> and without <code>DRY_RUN=1</code> exit 2, say <code>USER_RUN_VOYAGER=1</code> on stderr, print no <code>==&gt;</code> line and leave the <code>uv</code> stub log and the file system untouched; <code>next</code>, <code>plan</code>, <code>embed-plan</code>, <code>queries</code>, <code>eval-plan</code> and <code>check</code> need no gate; an unknown action, no action or an extra argument exits 2 with a usage line. <em>Test:</em> <code>src/tests/common/test_final_run_script.py::test_gated_actions_refuse</code>, <code>::test_usage_errors</code></li>
+        <li id="AC-18"><strong>AC-18</strong>: <code>next</code> prints <code>$VARIANTS_DIR/v8</code> for a fixture with <code>v1</code>, <code>v6</code>, <code>v7_b2record</code> under the variants folder and a <code>pipeline_run_v7</code> folder under the data folder (<code>DATA_DIR</code>), <code>v1</code> for empty folders, and ignores names that do not start with <code>v&lt;digits&gt;</code>. <em>Test:</em> <code>src/tests/common/test_final_run_script.py::test_next_unused_folder</code></li>
+        <li id="AC-19"><strong>AC-19</strong>: <code>tree</code> with <code>USER_RUN_VOYAGER=1</code> and a stub <code>PIPELINE_SCRIPT</code>: creates <code>$TREE</code>, runs the command of I-8 (the stub records <code>ARTIFACTS_DIR</code>, <code>STOP_AFTER_DOCS=1</code>, <code>STRUCTURED_DIR</code>, <code>PROCESSED_DIR</code> and the argument <code>kmeans-01</code>), saves both stdout and stderr of the stub in <code>$TREE/pipeline_run.txt</code> and writes the path to <code>$VARIANTS_DIR/.final_tree</code>; a failing stub makes the action exit non-zero while the log still holds its output; it exits 2 (nothing created) when <code>$TREE</code> is non-empty, when <code>TOP_N</code>, <code>B2_ORDER</code>, <code>FULL_FORMAT</code> or <code>CLUSTER_CONFIG_ID</code> is set (message names the variable), or when the structured parquet files are missing. <em>Test:</em> <code>src/tests/common/test_final_run_script.py::test_tree_runs_pipeline_and_logs</code>, <code>::test_tree_refusals</code></li>
+        <li id="AC-20"><strong>AC-20</strong>: logs are never overwritten: running <code>embed</code> twice on the same tree (stub <code>FINISH_TREES_SCRIPT</code>) leaves the first <code>pipeline_run_embed.txt</code> byte-identical and writes the second run to <code>pipeline_run_embed_&lt;UTC timestamp&gt;.txt</code> (matching <code>^pipeline_run_embed_\d{8}T\d{6}Z\.txt$</code>); <code>eval</code> logs to <code>eval_run.txt</code> by the same rule; without <code>TREE</code> the later actions use the path stored in <code>.final_tree</code>, and exit 2 saying <code>run tree first</code> when it is absent. <em>Test:</em> <code>src/tests/common/test_final_run_script.py::test_logs_never_overwritten</code>, <code>::test_tree_default_from_marker</code></li>
+        <li id="AC-21"><strong>AC-21</strong>: <code>DRY_RUN=1</code> prints the exact steps of I-8 for <code>tree</code>, <code>embed</code>, <code>queries</code>, <code>eval-plan</code>, <code>eval</code> and <code>eval-batch submit</code> (the last with <code>--dry-run</code>), runs no stub (empty stub log for the gated ones), creates no folder and no log, and prints <code>would log to</code>; <code>embed</code> with <code>SEED_CACHE_FROM="a b"</code> prints one <code>clone_into</code> line per existing source folder of each tree. <em>Test:</em> <code>src/tests/common/test_final_run_script.py::test_dry_run_prints_steps_and_creates_nothing</code>, <code>::test_embed_seeds_cache</code></li>
+        <li id="AC-22"><strong>AC-22</strong>: command lines: with the <code>uv</code> stub and fixture folders, <code>queries</code> calls <code>pin_queries.py</code> with <code>--tree --from --out --processed-dir</code>; <code>eval-plan</code> calls <code>experiment.py</code> with <code>--base "$FINAL_DIR" --label-store eval/plus/labels --out-root eval --dry-run</code> and <code>eval</code> the same without <code>--dry-run</code> and with <code>--workers 4</code>; <code>--env-file</code> appears only when <code>ENV_FILE</code> is set; <code>eval-batch submit</code> calls <code>batch_judge.py submit</code> with <code>--root "$TREE/batches"</code>, and <code>collect</code> with <code>--wait --finish --poll 60</code>; <code>eval-plan</code>, <code>eval</code> and <code>eval-batch</code> exit 2 when <code>job.json</code> or the embedding vectors are missing; the script text contains none of <code>.env</code>, <code>--force</code>, <code>--rubric-file</code>. <em>Test:</em> <code>src/tests/common/test_final_run_script.py::test_eval_command_lines</code>, <code>::test_script_text_rules</code></li>
+        <li id="AC-23"><strong>AC-23</strong>: the three scripts <code>pin_queries.py</code>, <code>plan_tree.py</code> and <code>check_final.py</code> never call an LLM or an embedding service: their source contains none of <code>make_llm(</code>, <code>voyager_batch</code>, <code>openai</code>, <code>require_user_run</code>, <code>.env</code>, <code>VOYAGER_API_KEY</code>, and each runs to completion under the <code>offline</code> fixture (sockets blocked). <em>Test:</em> <code>src/tests/common/test_final_run_tools.py::test_tools_are_offline_and_secret_free</code></li>
+        <li id="AC-24"><strong>AC-24</strong>: on the committed repository data (skipped when <code>data/pipeline_run_v7</code>, <code>data/structured</code> or <code>eval/preliminary_results</code> is absent): every pinned id of <code>eval/preliminary_results/sets.json</code> and the pool exist in the structured resumes (28,779) and postings (8,416) and <code>check_pins</code> passes; <code>fresh_draw_diff</code> over the structured ids (labels from <code>data/processed/resumes</code>) gives <code>pool_equal == True</code>, test and dev and human postings <code>same == of</code> and a test-resume <code>same</code> smaller than 30 (the planner measured 4 of 30, 2 of 10 dev and 2 of 10 human); <code>serialize_full_summary</code> rebuilt from the <code>skill_clusters</code> of 500 documents per source of <code>data/pipeline_run_v7</code> equals <code>reserialize.render("summary", ...)</code>; <code>plan_structured(data/structured)</code> returns 28,779, 8,416, 74,390 texts and 292 chunks. <em>Test:</em> <code>src/tests/common/test_final_run_real_data.py::test_pins_exist_and_fresh_draw_differs</code>, <code>::test_summary_text_on_real_documents</code>, <code>::test_plan_on_real_structured_counts</code></li>
+        <li id="AC-25"><strong>AC-25</strong>: docs: <code>docs/final-run.md</code> has the headings <code>What it builds</code>, <code>Cost first</code>, <code>Run order</code>, <code>Logs</code>, <code>Reuse of labels</code>, <code>What changes and what does not</code>, <code>After the run</code>, lists every action of <code>final_run.sh</code> with the gate variable, and says that no agent runs the gated actions; <code>docs/running-end-to-end.md</code> lists <code>FULL_FORMAT</code> and the changed <code>B2_ORDER</code> default in its variable table; <code>src/getwork/docembed/README.md</code> documents <code>--full-format</code> and the version strings; the top-level <code>README.md</code> links <code>docs/final-run.md</code>; the existing docs test of the docembed package (<code>REQUIRED_STRINGS</code>) still passes and gains <code>--full-format</code>. <em>Test:</em> <code>src/tests/common/test_final_run_docs.py::test_runbook_headings_and_actions</code>, <code>::test_other_docs_updated</code></li>
+      </ol>
+      <p>Manual checks for the user, not tests (they need the real tree and real calls): after <code>embed</code>, <code>uv run webapp check --artifacts-dir artifacts_trial/v8</code> loads the tree and reports <code>serialization_version ser_v1+summary</code>; after <code>eval</code>, <code>final_run.sh check</code> exits 0 and prints the comparison.</p>
+    </section>
+
+    <section id="tasks">
+      <h2>Tasks</h2>
+      <p>10 tasks. Within a round (see "Schedule") tasks touch disjoint files and can run in parallel; a round starts after the previous round is merged. Each task is at most about 200 changed lines including tests and at most 4 files. Paths are relative to the repository root.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Task</th><th>Summary</th><th>Depends on</th><th>ACs</th><th>Round</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#T-1">T-1</a></td><td><code>serialize.py</code>: summary renderer, format list, version helpers</td><td>none</td><td>AC-1, AC-2, AC-3</td><td>1</td></tr>
+            <tr><td><a href="#T-2">T-2</a></td><td><code>documents.py</code> and <code>cli_build.py</code>: <code>full_format</code> through the build and <code>--full-format</code></td><td>T-1</td><td>AC-4, AC-5, AC-6</td><td>2</td></tr>
+            <tr><td><a href="#T-3">T-3</a></td><td><code>scripts/python/final_run/pin_queries.py</code>: pinned queries, checks, the final folder</td><td>none</td><td>AC-10, AC-11, AC-12, AC-13</td><td>1</td></tr>
+            <tr><td><a href="#T-4">T-4</a></td><td><code>run_pipeline.sh</code> defaults and <code>FULL_FORMAT</code>; <code>build_topn.sh</code> keeps headers</td><td>none (the flag it passes is built in T-2)</td><td>AC-8, AC-9</td><td>1</td></tr>
+            <tr><td><a href="#T-5">T-5</a></td><td>Web app: query-time documents in the tree's Full format</td><td>T-1, T-2</td><td>AC-7</td><td>3</td></tr>
+            <tr><td><a href="#T-6">T-6</a></td><td><code>plan_tree.py</code>: structured and embedding counts</td><td>none</td><td>AC-14, AC-15</td><td>2</td></tr>
+            <tr><td><a href="#T-7">T-7</a></td><td><code>check_final.py</code>: readiness check and comparison table</td><td>T-3 (file formats, I-4)</td><td>AC-16</td><td>2</td></tr>
+            <tr><td><a href="#T-8">T-8</a></td><td><code>scripts/bash/final_run.sh</code> driver</td><td>T-3, T-4 (commands it calls); T-6, T-7 only by their CLI in I-6, I-7</td><td>AC-17 to AC-22</td><td>3</td></tr>
+            <tr><td><a href="#T-9">T-9</a></td><td>Runbook and doc updates</td><td>T-2, T-4, T-8</td><td>AC-25</td><td>4</td></tr>
+            <tr><td><a href="#T-10">T-10</a></td><td>Real-data tests</td><td>T-1, T-3, T-6</td><td>AC-24, AC-23</td><td>3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Schedule (three developers).</strong> Round 1: T-1, T-3, T-4. Round 2: T-2, T-6, T-7. Round 3: T-5, T-8, T-10. Round 4: T-9 (plus work from <a href="human-eval.html">human-eval</a>, see its Tasks section). After round 3 the user can run every action up to <code>check</code>; T-5 is only needed to serve the new tree in the web app.</p>
+
+      <section id="T-1" class="card">
+        <div class="card-header"><span class="badge badge-info">T-1</span><h3>Summary format and version helpers</h3></div>
+        <p><strong>Files:</strong> <code>src/getwork/docembed/serialize.py</code> (modify), <code>src/tests/docembed/test_docembed_serialize.py</code> (modify). <strong>Depends on:</strong> none. <strong>Satisfies:</strong> AC-1, AC-2, AC-3. <strong>Cites:</strong> CC-4, ADR-42.</p>
+        <p><strong>Interfaces (verbatim from Design):</strong> I-1, exactly as written above.</p>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li>Add <code>FULL_FORMATS</code>, <code>serialization_version</code>, <code>full_format_of</code>, <code>serialize_full_summary</code> and <code>serialize_full_as</code>. Do not change <code>SERIALIZATION_VERSION</code>, <code>serialize_full</code>, <code>serialize_b2</code> or <code>B2_ORDERS</code>.</li>
+          <li><code>serialize_full_summary</code>: <code>items = _clean_items(skill_clusters)</code>; <code>_group(items=items, cluster_order=cluster_order)</code> for its unknown-cluster <code>ValueError</code> (discard the result); skills <code>", ".join(skill for skill, _ in items) or NO_SKILLS</code>; areas: <code>Counter(cluster for _, cluster in items if cluster != OTHER)</code> sorted by <code>(-count, name)</code>, rendered <code>"Name (n)"</code> joined by <code>", "</code>, or <code>NO_SKILLS</code> when empty. Result <code>f"Title: {clean_field(title)}\nLevel: {clean_field(level)}\nSkills: {skills}\nSkill areas: {areas}"</code> (the header helper <code>_header</code> ends with <code>Skills: </code> and cannot be reused as is: build the first two lines with <code>clean_field</code>).</li>
+          <li><code>full_format_of(version)</code>: <code>None</code> and <code>SERIALIZATION_VERSION</code> give <code>headers</code>; <code>f"{SERIALIZATION_VERSION}+{fmt}"</code> for <code>fmt</code> in <code>FULL_FORMATS</code> other than headers gives that format (so <code>ser_v1+headers</code> is rejected: that string is never written); anything else raises <code>ValueError(f"unknown serialization version {version!r}; known formats {FULL_FORMATS}")</code>.</li>
+          <li>Tests (names in AC-1 to AC-3). The parity test loads <code>scripts/python/eval_plus/reserialize.py</code> with <code>importlib.util.spec_from_file_location</code> after <code>sys.path.insert(0, str(script_dir))</code> (it imports <code>_common</code>), builds documents as dicts with <code>title</code>, <code>level</code>, <code>skills</code>, <code>skill_clusters</code> from a seeded <code>random.Random</code>, and compares with <code>reserialize.render("summary", doc, order, {})</code>. Whitespace-only skills are excluded from the generated parity documents (the script counts them raw); a separate literal test pins that they are dropped from both lines.</li>
+        </ol>
+      </section>
+
+      <section id="T-2" class="card">
+        <div class="card-header"><span class="badge badge-info">T-2</span><h3><code>full_format</code> through the build and the CLI</h3></div>
+        <p><strong>Files:</strong> <code>src/getwork/docembed/documents.py</code> (modify), <code>src/getwork/docembed/cli_build.py</code> (modify), <code>src/tests/docembed/test_docembed_documents.py</code> (modify), <code>src/tests/docembed/test_docembed_cli.py</code> (modify). <strong>Depends on:</strong> T-1. <strong>Satisfies:</strong> AC-4, AC-5, AC-6. <strong>Cites:</strong> CC-4, CC-16, ADR-42.</p>
+        <p><strong>Interfaces (verbatim from Design):</strong> I-2 (and from I-1: <code>FULL_FORMATS</code>, <code>serialization_version</code>, <code>serialize_full_as</code>), exactly as written above.</p>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li><code>documents.build_document</code>: replace the <code>serialize.serialize_full(...)</code> call by <code>serialize.serialize_full_as(full_format, title=..., level=..., skill_clusters=..., cluster_order=order)</code> and the <code>"serialization_version"</code> value by <code>serialize.serialization_version(full_format)</code>. <code>build_documents</code> and <code>_summarize</code> carry the keyword; the summary's <code>serialization_version</code> uses the same call. Nothing else in <code>DOCUMENT_KEYS</code>, <code>COMPARE_KEYS</code> or the parquet schema changes.</li>
+          <li><code>cli_build</code>: add <code>--full-format</code> (<code>choices=serialize.FULL_FORMATS</code>, <code>default="headers"</code>) to the parser, pass it to <code>_dry_run</code> and <code>build_documents</code>.</li>
+          <li>Tests (names in AC-4 to AC-6) extend the existing fixtures of those test files; do not edit existing assertions. For AC-5 reuse the CLI test's helper that builds a small tree and runs <code>main</code> with the fake client; for the vector meta read <code>resumes_full_meta.json</code>.</li>
+        </ol>
+      </section>
+
+      <section id="T-3" class="card">
+        <div class="card-header"><span class="badge badge-info">T-3</span><h3>Pin the queries and write the final folder</h3></div>
+        <p><strong>Files:</strong> <code>scripts/python/final_run/pin_queries.py</code> (new), <code>src/tests/common/test_final_run_pin.py</code> (new). <strong>Depends on:</strong> none. <strong>Satisfies:</strong> AC-10, AC-11, AC-12, AC-13. <strong>Cites:</strong> CC-20 (pair ids), ADR-42. <strong>Size:</strong> about 120 lines of code and 140 of tests: at the limit, keep helpers small.</p>
+        <p><strong>Interfaces (verbatim from Design):</strong> I-4 (formats) and I-5 (functions), exactly as written above.</p>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li>Standard library plus <code>getwork</code> imports only: <code>getwork.evaluation.sampling</code> (<code>SampleParams</code>, <code>build_sets</code>), <code>getwork.evaluation.loading.read_first_labels</code>, <code>getwork.evaluation.judges.load_rubric</code>, <code>getwork.fileio.write_json_atomic</code>. Read the tree's documents ids from the jsonl files with <code>json.loads</code> per line (no <code>_common</code> import is needed for this script; for <code>test_output_is_runner_input</code> the test loads <code>experiment.py</code>).</li>
+          <li><code>fresh_draw_diff</code>: <code>params = SampleParams(seed=sets["seed"], pool_cap=sets["pool_cap"], dev_resumes=len(stages.dev.resumes), dev_postings=..., test_resumes=..., test_postings=..., human_resumes=..., human_postings=...)</code>; <code>fresh = build_sets(resume_labels=resume_labels, posting_ids=posting_ids, params=params)</code>; <code>pool_equal = fresh["pool"] == sorted(pool)</code>; per stage and side <code>same = len(set(pinned) &amp; set(fresh["stages"][stage][side]))</code>.</li>
+          <li>The five outputs and their order of writing: <code>pool_postings.json</code>, <code>sets.json</code>, <code>rubric_frozen.json</code>, <code>job.json</code>, <code>run.json</code> last (so a complete <code>run.json</code> means a complete folder). Print one summary line per stage and side (<code>test resumes: 4 of 30 would survive a fresh draw; all 30 are pinned</code>) and the next-step hint (<code>final_run.sh eval-plan</code>).</li>
+          <li>Tests (names in AC-10 to AC-13): a helper builds a source folder (sets with 4 stages of 3 to 5 ids, a pool, a frozen rubric file holding <code>judges.load_rubric().hash</code>) and a tree folder with two documents summaries (<code>serialization_version</code>, <code>b2_order</code>, <code>level_bands</code>, <code>alias_table_version</code>, <code>taxonomy_version</code>) and two jsonl files with ids only; processed parquet with <code>id</code> and <code>first_label</code> columns (the <code>write_clean_parquet</code> fixture of <code>conftest.py</code> writes <code>&lt;source&gt;_clean.parquet</code>; the real path is <code>paths.processed_parquet(processed_dir, "resumes")</code>). For AC-12 make the pinned sets from a small corpus with <code>build_sets</code> and then enlarge the resume corpus.</li>
+        </ol>
+      </section>
+
+      <section id="T-4" class="card">
+        <div class="card-header"><span class="badge badge-info">T-4</span><h3>Pipeline script defaults</h3></div>
+        <p><strong>Files:</strong> <code>scripts/bash/run_pipeline.sh</code> (modify), <code>scripts/bash/eval_plus/build_topn.sh</code> (modify, one token), <code>src/tests/common/test_pipeline_script.py</code> (modify). <strong>Depends on:</strong> none (the <code>--full-format</code> option it passes is built in T-2; the tests use the <code>uv</code> stub, so they do not need it). <strong>Satisfies:</strong> AC-8, AC-9. <strong>Cites:</strong> ADR-42.</p>
+        <p><strong>Interfaces (verbatim from Design):</strong> I-3, exactly as written above.</p>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li>In <code>run_pipeline.sh</code>: change <code>B2_ORDER="${B2_ORDER:-grouped}"</code> to <code>record</code>; add <code>FULL_FORMAT="${FULL_FORMAT:-summary}"</code> with the same validation block as <code>B2_ORDER</code> (<code>error: FULL_FORMAT must be headers or summary, got '...'</code>, exit 2, before the <code>echo</code> and before any step); append <code>FULL_FORMAT=$FULL_FORMAT</code> to the <code>run_pipeline:</code> echo line (after <code>B2_ORDER=...</code>, so the existing substring assertions still match); add <code>--full-format "$FULL_FORMAT"</code> to the <code>doc-embed build</code> step; update the header comment (<code>B2_ORDER</code> default <code>record</code> now, with a sentence that <code>grouped</code> reproduces v7; new <code>FULL_FORMAT</code> entry: <code>summary</code> default = skills in record order plus one "Skill areas" line, <code>headers</code> = v7).</li>
+          <li><code>build_topn.sh</code> line with <code>step env ARTIFACTS_DIR=... B2_ORDER=record ...</code>: add <code>FULL_FORMAT=headers</code> to the env list.</li>
+          <li>Tests (names in AC-8, AC-9) reuse <code>_run_with_uv_stub</code>; the new env variables go through its <code>**env</code>; note it builds its environment from <code>os.environ</code> minus <code>TOP_N</code> and <code>CLUSTER_CONFIG_ID</code>: also drop <code>B2_ORDER</code> and <code>FULL_FORMAT</code> there so a developer's shell cannot change the result (a one-line edit of the helper).</li>
+        </ol>
+      </section>
+
+      <section id="T-5" class="card">
+        <div class="card-header"><span class="badge badge-info">T-5</span><h3>Web app uses the tree's Full format at query time</h3></div>
+        <p><strong>Files:</strong> <code>src/getwork/webapp/artifacts.py</code> (modify), <code>src/tests/webapp/test_webapp_artifacts.py</code> (modify), <code>src/tests/webapp/artifact_helpers.py</code> (modify only if the optional keyword is the smaller route; check it exists first). <strong>Depends on:</strong> T-1, T-2 (the test builds a summary tree with <code>documents.build_documents(..., full_format="summary")</code>). <strong>Satisfies:</strong> AC-7. <strong>Cites:</strong> CC-4, CC-16, ADR-42.</p>
+        <p><strong>Interfaces (verbatim from Design):</strong> I-9, exactly as written above (and I-1: <code>full_format_of</code>).</p>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li>In <code>ArtifactEngine.load</code> compute the format once from <code>data.summaries["resumes"]</code> and store it on the instance (the class is built with <code>cls(...)</code>: add the field the same way the others are). Wrap <code>full_format_of</code> in <code>try/except ValueError</code> and raise <code>EngineLoadError</code> with the message of I-9. Pass it in <code>_label_and_build</code>.</li>
+          <li>Tests: the helper <code>build_artifacts</code> of <code>src/tests/webapp/artifact_helpers.py</code> builds the tree through <code>documents.build_documents</code>; add an optional <code>full_format</code> keyword to it (a small edit of that helper, default <code>"headers"</code>, so existing tests are unchanged) or rewrite the summaries with <code>fileio.write_json_atomic</code> in the test, whichever is smaller. A summary tree needs its vectors embedded after the build (the helper does it). To see the query document, call <code>engine._label_and_build(record=..., side=..., listed=None)</code> directly as the existing tests of that file do, or patch <code>_embed_one</code> to capture the document.</li>
+        </ol>
+      </section>
+
+      <section id="T-6" class="card">
+        <div class="card-header"><span class="badge badge-info">T-6</span><h3>Cost counts</h3></div>
+        <p><strong>Files:</strong> <code>scripts/python/final_run/plan_tree.py</code> (new), <code>src/tests/common/test_final_run_tools.py</code> (new; T-7 adds its own tests to a different file, see there). <strong>Depends on:</strong> none. <strong>Satisfies:</strong> AC-14, AC-15 (and the source scan of AC-23 for this script, written in T-10). <strong>Cites:</strong> ADR-42.</p>
+        <p><strong>Interfaces (verbatim from Design):</strong> I-6, exactly as written above.</p>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li><code>plan_structured</code>: <code>pyarrow.parquet.ParquetFile(path).metadata.num_rows</code> for <code>{structured_dir}/resumes/resumes_structured.parquet</code> and the postings file; <code>FileNotFoundError</code> names the path. <code>-(-n // chunk)</code> for the ceilings.</li>
+          <li><code>plan_embed</code>: use <code>getwork.docembed.documents.read_documents(tree, source)</code>, <code>getwork.embed.cache._chunk_path</code> and <code>getwork.embed.client.EmbeddingInfo(*EMBED_INFO).as_dict()</code> exactly as <code>batch_tasks.submit_embed</code> does (read that function; copy the loop, not the writing). Do not import <code>batch_tasks</code> (it imports the Voyager batch client).</li>
+          <li>Printing: nested dict flattened to <code>a.b.c: value</code> lines in insertion order.</li>
+          <li>Tests (names in AC-14, AC-15): the structured fixture writes two parquet files with an <code>id</code> column through <code>pyarrow</code>; the embed fixture builds a tree with the existing helper pattern of <code>src/tests/docembed</code> (see <code>test_docembed_cli.py</code>) and embeds with a <code>FakeEmbeddingClient</code> whose <code>info</code> is made equal to <code>EmbeddingInfo("qwen3-embedding-8b", "voyager", 4096)</code>; if the fake cannot take that identity, subclass it in the test file overriding <code>info</code> and <code>embed</code> (4096 columns of a deterministic pattern; the fixture has fewer than 10 documents).</li>
+        </ol>
+      </section>
+
+      <section id="T-7" class="card">
+        <div class="card-header"><span class="badge badge-info">T-7</span><h3>Readiness check and comparison</h3></div>
+        <p><strong>Files:</strong> <code>scripts/python/final_run/check_final.py</code> (new), <code>src/tests/common/test_final_run_check.py</code> (new). <strong>Depends on:</strong> T-3 (the formats of I-4; it can be built against the I-4 text). <strong>Satisfies:</strong> AC-16 and the source scan of AC-23 for this script (written in T-10). <strong>Cites:</strong> CC-20, ADR-36 to ADR-39.</p>
+        <p><strong>Interfaces (verbatim from Design):</strong> I-7 and the file formats of I-4, exactly as written above.</p>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li>Put <code>scripts/python/eval_plus</code> on <code>sys.path</code> (<code>Path(__file__).resolve().parents[1] / "eval_plus"</code>) and import <code>experiment</code> for <code>gather_labels</code> and <code>job_judges</code>. <code>gather_labels(rubric_hash, store, judges_)</code> returns the min-of-two labels and the per-model maps; a pair is "without a label" when it is not in the min map; report the model whose map lacks more of the pooled pairs.</li>
+          <li>Pooled pairs: the union of all ids in <code>topk.json</code>. Directions' query lists come from <code>sets.json["stages"]["test"]</code>.</li>
+          <li>Comparison values: <code>results["directions"]["both"]["systems"][name]["nDCG@10" | "P@10" | "MRR"]</code>; confirmation names <code>B1+</code>, <code>B2 record</code>, <code>Chosen</code>. Three decimals via <code>_common.fmt</code> or <code>f"{x:.3f}"</code>.</li>
+          <li>Tests (names in AC-16): build the folder with a helper that writes I-4 files, a label store with <code>judges/judge-a.jsonl</code> (gemma) and <code>judge-c.jsonl</code> (granite) rows in the judge-row format (keys of CC-20), and a tiny <code>results.json</code>.</li>
+        </ol>
+      </section>
+
+      <section id="T-8" class="card">
+        <div class="card-header"><span class="badge badge-info">T-8</span><h3>The driver script</h3></div>
+        <p><strong>Files:</strong> <code>scripts/bash/final_run.sh</code> (new), <code>src/tests/common/test_final_run_script.py</code> (new). <strong>Depends on:</strong> T-3 and T-4 (commands it calls exist); it calls <code>plan_tree.py</code> and <code>check_final.py</code> by the CLI of I-6 and I-7 only, which tests replace with the <code>uv</code> stub. <strong>Satisfies:</strong> AC-17, AC-18, AC-19, AC-20, AC-21, AC-22. <strong>Cites:</strong> CC-10, ADR-42. <strong>Size:</strong> about 130 lines of bash and 200 of tests; the tests are the larger part (flag <code>large</code>, one concern).</p>
+        <p><strong>Interfaces (verbatim from Design):</strong> I-8, exactly as written above.</p>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li>Start like the eval_plus scripts: <code>source "$(dirname "${BASH_SOURCE[0]}")/eval_plus/lib.sh"</code> (this also <code>cd</code>s to the repository root and sets <code>set -euo pipefail</code>). Parse <code>ACTION="${1:-}"</code> and the optional second argument for <code>eval-batch</code>; reject anything else (exit 2, usage on stderr).</li>
+          <li>Gate first: <code>case "$ACTION" in tree|embed|eval|eval-batch) require_voyager ;; esac</code> before any other output (<code>require_voyager</code> already honours <code>DRY_RUN=1</code> and prints the gate error, exit 2). <code>eval-batch</code>'s actions all need the gate.</li>
+          <li><code>next</code>: loop over <code>"$VARIANTS_DIR"/v* "${DATA_DIR:-data}"/pipeline_run_v*</code> (nullglob on), take the digits right after a leading <code>v</code> (or after <code>pipeline_run_v</code>), keep the maximum, print <code>"$VARIANTS_DIR/v$((max + 1))"</code>.</li>
+          <li>Helper <code>log_path STEM</code> and a helper that runs a step list through <code>tee</code> into it (<code>{ ...; } 2&gt;&amp;1 | tee "$LOG"</code>); under <code>DRY_RUN=1</code> only print the planned log path. <code>TREE</code> resolution: <code>tree</code> uses <code>${TREE:-$(next)}</code>; the other actions use <code>$TREE</code> or the content of <code>$VARIANTS_DIR/.final_tree</code>, else exit 2 (<code>run tree first</code>).</li>
+          <li>Implement the checks and exact commands of I-8 "Rules" and "Exact commands". Under <code>DRY_RUN=1</code> use <code>step</code> (prints, does not run) for gated actions; the offline actions use <code>offline</code>.</li>
+          <li><code>plan</code> additionally prints four fixed lines of text: the next tree folder, "the taxonomy (top 1,000 skills, k=10, kmeans-01) is rebuilt on all structured records: cluster membership and names will differ from v7", "Full uses the summary format, B2 the record order", and "judge calls are known after embedding: use eval-plan".</li>
+          <li>Tests (names in AC-17 to AC-22): all with a <code>uv</code> stub (as <code>_run_with_uv_stub</code>), <code>VARIANTS_DIR</code>, <code>DATA_DIR</code>, <code>FINAL_DIR</code>, <code>STRUCTURED_DIR</code> in <code>tmp_path</code>, stub <code>PIPELINE_SCRIPT</code> and <code>FINISH_TREES_SCRIPT</code> (tiny bash scripts that echo their environment to stdout and stderr and append to a log), and <code>env</code> without <code>USER_RUN_VOYAGER</code>, <code>DRY_RUN</code>, <code>TOP_N</code>, <code>B2_ORDER</code>, <code>FULL_FORMAT</code>, <code>CLUSTER_CONFIG_ID</code>, <code>ENV_FILE</code>, <code>TREE</code>. The script is run with <code>subprocess.run(["bash", str(SCRIPT), ...])</code>. Because <code>lib.sh</code> changes into the repository root, every path given to it is absolute.</li>
+        </ol>
+      </section>
+
+      <section id="T-9" class="card">
+        <div class="card-header"><span class="badge badge-info">T-9</span><h3>Runbook and doc updates</h3></div>
+        <p><strong>Files:</strong> <code>docs/final-run.md</code> (new), <code>docs/running-end-to-end.md</code> (modify), <code>src/getwork/docembed/README.md</code> (modify), <code>README.md</code> (modify, one link), <code>src/tests/common/test_final_run_docs.py</code> (new), <code>src/tests/docembed/test_docembed_docs.py</code> (modify, one string). Six files, but four are small edits and the runbook is prose. <strong>Depends on:</strong> T-2, T-4, T-8. <strong>Satisfies:</strong> AC-25. <strong>Cites:</strong> ADR-42.</p>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li><code>docs/final-run.md</code>: the headings of AC-25. <em>What it builds</em>: the final design, the numbers of "Cost, before any spend", the output folder of I-4. <em>Cost first</em>: <code>plan</code>, <code>embed-plan</code>, <code>eval-plan</code> and what each prints. <em>Run order</em>: the commands of the section "Run order" of this spec, with the gate variable of each. <em>Logs</em>: the three file names and the never-overwrite rule. <em>Reuse of labels</em>: how <code>experiment.py</code> finds paid labels (by model and rubric hash in <code>eval/preliminary_results</code>, <code>eval/other</code> v7 runs and <code>eval/plus</code>) and that the pair id does not depend on the tree. <em>What changes and what does not</em>: the measured 4 of 30, the candidate universe, the new taxonomy and names, comparison caveat. <em>After the run</em>: <code>check</code>, <code>webapp check</code>, committing <code>eval/final</code> and the new label rows, <code>human-eval select --final-dir eval/final</code>. State that no agent runs the gated actions and that the user supplies <code>ENV_FILE=.env</code> on their own command line.</li>
+          <li><code>docs/running-end-to-end.md</code>: in the table of <code>run_pipeline.sh</code> variables (around line 324) add <code>FULL_FORMAT</code> and change <code>B2_ORDER</code>'s default to <code>record</code>; in the log-convention paragraph add that <code>final_run.sh</code> writes the logs itself. <code>src/getwork/docembed/README.md</code>: a section "Full format" (<code>headers</code> and <code>summary</code>, the exact summary example, the version strings <code>ser_v1</code> and <code>ser_v1+summary</code>, <code>--full-format</code> in the Commands block, a sentence that the CLI default stays <code>headers</code> and <code>run_pipeline.sh</code> passes <code>summary</code>); fix the sentence "The wording is part of <code>SERIALIZATION_VERSION</code>" to say the format is part of the version string. <code>README.md</code>: one link in the pipeline section. <code>test_docembed_docs.py</code>: add <code>"--full-format"</code> to <code>REQUIRED_STRINGS</code>.</li>
+          <li>Tests (names in AC-25): read the files and assert headings (regex <code>^## </code>), the action names, the presence of the variable names and links.</li>
+        </ol>
+      </section>
+
+      <section id="T-10" class="card">
+        <div class="card-header"><span class="badge badge-info">T-10</span><h3>Real-data tests</h3></div>
+        <p><strong>Files:</strong> <code>src/tests/common/test_final_run_real_data.py</code> (new), <code>src/tests/common/test_final_run_tools.py</code> (modify: add the source-scan test of AC-23). <strong>Depends on:</strong> T-1, T-3, T-6. <strong>Satisfies:</strong> AC-24, AC-23. <strong>Cites:</strong> ADR-42.</p>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+          <li>Skip with <code>pytest.skip</code> when any needed folder is missing (<code>data/pipeline_run_v7/documents</code>, <code>data/structured</code>, <code>data/processed</code>, <code>eval/preliminary_results</code>); repository root from <code>Path(__file__).resolve().parents[3]</code>. Read only; call the functions of the scripts (loaded with <code>importlib</code>) with the real paths; do not call <code>main</code> (it writes). The offline fixture changes the working directory, so pass absolute paths.</li>
+          <li>AC-24's three tests as named; the 500 documents per source are the first 500 of each jsonl file; <code>reserialize.render</code> needs <code>order = taxonomy.cluster_names()</code> from <code>data/pipeline_run_v7/taxonomy/taxonomy.json</code> (<code>getwork.taxonomy.model.load_taxonomy</code>).</li>
+          <li><code>test_tools_are_offline_and_secret_free</code>: source scan of the three scripts for the strings of AC-23, and a run of <code>plan_structured</code> on a tmp fixture under the offline fixture.</li>
+        </ol>
+      </section>
+    </section>
+
+    <section id="runbook">
+      <h2>Run order</h2>
+      <p>The user's commands, in order. <code>ENV_FILE=.env</code> is the user's own prefix; agents never set it. <code>TREE</code> is stored by <code>tree</code> and need not be repeated (set it to override). Every gated step accepts <code>DRY_RUN=1</code> to print what it would do.</p>
+<pre><code>bash scripts/bash/final_run.sh next                      # artifacts_trial/v8
+bash scripts/bash/final_run.sh plan                      # offline: 74,390 texts, 292 chunks, naming calls, what changes
+USER_RUN_VOYAGER=1 ENV_FILE=.env bash scripts/bash/final_run.sh tree
+                                                         # alias, taxonomy (1,000 skill embeddings, naming), relabel, doc-embed build; stops before embeddings
+                                                         # log: artifacts_trial/v8/pipeline_run.txt
+bash scripts/bash/final_run.sh embed-plan                # offline: exact chunks missing from the cache
+USER_RUN_VOYAGER=1 ENV_FILE=.env bash scripts/bash/final_run.sh embed
+                                                         # doc-embed embed + retrieve run; log: pipeline_run_embed.txt
+                                                         # (batch alternative: batch_tasks.py submit-embed artifacts_trial/v8 --root artifacts_trial/v8/batches,
+                                                         #  then collect --wait, then run embed: it finds the chunks cached)
+bash scripts/bash/final_run.sh queries                   # offline: eval/final/{run,sets,pool_postings,rubric_frozen,job}.json
+bash scripts/bash/final_run.sh eval-plan                 # offline: pooled pairs, already labeled, new pairs, judge calls
+USER_RUN_VOYAGER=1 ENV_FILE=.env bash scripts/bash/final_run.sh eval
+                                                         # direct judge calls (gemma + granite) for the missing pairs; log: eval_run.txt
+  # or the Batch API: ... final_run.sh eval-batch submit, then status, then collect (waits, stores labels, retries leftovers, writes the leaderboard)
+bash scripts/bash/final_run.sh check                     # offline: ready? + comparison with the confirmation run
+uv run webapp check --artifacts-dir artifacts_trial/v8   # offline load of the new tree
+git add eval/final eval/plus/labels                      # commit the small outputs; the tree stays ignored</code></pre>
+      <p>Then <code>human-eval select --final-dir eval/final</code> (see <a href="human-eval.html">human-eval</a>).</p>
+    </section>
+
+    <section id="edge-cases">
+      <h2>Edge cases &amp; risks</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Case</th><th>Required behavior</th><th>Covered by</th></tr></thead>
+          <tbody>
+            <tr><td>A pinned query is missing from the new tree (a structuring failure)</td><td><code>pin_queries</code> fails and names the ids; nothing is substituted and nothing is written. The user decides (for example re-structure the record); this does not happen with the present data (all 60 test ids exist).</td><td>AC-11, AC-24</td></tr>
+            <tr><td>A tree built with the old defaults (<code>ser_v1</code>, grouped) is given to <code>queries</code></td><td>Refused: the job would call its systems B2 and Full, which they are not.</td><td>AC-11</td></tr>
+            <tr><td><code>TOP_N</code>, <code>B2_ORDER</code>, <code>FULL_FORMAT</code> or <code>CLUSTER_CONFIG_ID</code> exported in the user's shell</td><td><code>tree</code> refuses and names the variable, so the final tree cannot silently differ from the design.</td><td>AC-19</td></tr>
+            <tr><td><code>tree</code> fails half way (a naming error, a rate limit)</td><td>The log keeps the output; the tree folder is not empty, so a rerun must use a new folder or the user deletes the failed attempt (the convention of <code>require_fresh</code>); partial resume is done with the existing per-step commands (<code>docs/running-end-to-end.md</code>), not by this driver.</td><td>AC-19</td></tr>
+            <tr><td><code>embed</code> interrupted</td><td>Rerun the same action: cached chunks are kept (<code>doc-embed embed</code> exit 3 keeps them); the second log gets a timestamped name.</td><td>AC-20</td></tr>
+            <tr><td>Some judge calls fail (the Batch API lost batches in November; invalid replies)</td><td><code>experiment.py</code> counts unlabeled pairs as 0 and prints a note; <code>check</code> fails until none is left; rerunning <code>eval</code> (or <code>collect --finish</code>) retries only the missing pairs, never paid ones.</td><td>AC-16</td></tr>
+            <tr><td>The number of new pairs is very large</td><td><code>experiment.py</code> refuses above <code>--max-new-pairs</code> (3,000) and says so; <code>eval-plan</code> shows the number first. The ceiling of about 2,540 calls is below the limit.</td><td>AC-22</td></tr>
+            <tr><td>The numbers differ from the confirmation run</td><td>Expected and explained: posting-to-resume now searches 28,779 resumes, the taxonomy and embeddings are new. The report and <code>check</code> say the queries are the same and the corpus is not. A drop in that direction is not a regression of the method.</td><td>AC-16, AC-25</td></tr>
+            <tr><td>The web app is started with <code>--artifacts-dir artifacts_trial</code> while v8 exists</td><td>It serves the highest complete <code>vN</code>, that is v8 once <code>retrieve run</code> is done; to keep serving v7 pass <code>data/pipeline_run_v7</code>. A tree with an unsupported Full format is refused at start with a clear message.</td><td>AC-7</td></tr>
+            <tr><td>The grouped/headers v7 tree is rebuilt with the library defaults</td><td>Unchanged: library and CLI defaults are the old ones, so <code>data/pipeline_run_v7</code> stays reproducible with <code>B2_ORDER=grouped FULL_FORMAT=headers</code>.</td><td>AC-4, AC-5, AC-8</td></tr>
+            <tr><td>Vectors of a headers tree and a summary tree compared by mistake</td><td><code>check_comparable</code> raises, naming <code>serialization_version</code>.</td><td>AC-6</td></tr>
+            <tr><td>The embedding cache does not help</td><td>Expected: chunk keys include the chunk index and all texts. <code>embed-plan</code> prints the exact number; <code>SEED_CACHE_FROM</code> is optional and only worth it if that number is lower than 292 chunks.</td><td>AC-15, AC-21</td></tr>
+            <tr><td><code>reserialize.py</code> and the new renderer drift apart</td><td>The parity test fails on the first change to either one.</td><td>AC-2, AC-24</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="open-questions">
+      <h2>Open questions</h2>
+      <div class="callout warn"><span class="callout-title">Assumptions (resolved by the planner, each reversible)</span>
+        <ul>
+          <li><strong>Defaults flip only in <code>run_pipeline.sh</code></strong>; the <code>doc-embed</code> CLI and the library keep <code>grouped</code> and <code>headers</code>. If the user prefers the CLI default to be <code>record</code> and <code>summary</code> too, change two <code>default=</code> values in <code>cli_build.py</code> and the two assertions in <code>test_docembed_cli.py</code> (<code>b2_order == "grouped"</code> twice) plus the README.</li>
+          <li><strong>The final queries are the 60 baseline test queries</strong> (30 + 30). The dev and human sets are pinned along but not used by the run.</li>
+          <li><strong>Label store <code>eval/plus/labels</code></strong>, so human-eval's judge sources need no change.</li>
+          <li><strong>Tree folder:</strong> the next unused <code>vN</code> is 8 because <code>v7</code> is the committed tree and the <code>v7_*</code> variants exist; the driver prints it and the user may set <code>TREE</code>.</li>
+          <li><strong>Relabeling stays offline (<code>lookup_only</code>)</strong> as in v7; nothing in this feature uses <code>--use-llm</code>.</li>
+          <li><strong>Judge route:</strong> direct calls (<code>eval</code>) or the Batch API (<code>eval-batch</code>); both exist and use the same job. The embedding route is direct by default; the batch route is documented, not wrapped.</li>
+          <li><strong>The cluster names will change</strong> with the new corpus and LLM naming; nobody should compare cluster labels with v7's. Whether a hand review of the new names is wanted before embedding is the user's call: the pipeline names with the LLM and its overlap and fit reviews as in v7 and does not stop for review.</li>
+          <li><strong>Committing:</strong> <code>eval/final/</code> and the new rows in <code>eval/plus/labels/judges/</code> are committed by the user; the tree is not.</li>
+        </ul>
+      </div>
+      <div class="callout note"><span class="callout-title">Suggested, not written</span>
+        <p>A <code>docs/deviations.md</code> entry: the final result is produced on a regenerated tree over all 37,195 records with <code>summary</code> and record order as pipeline defaults, instead of the composite of three v7 trees. The planner writes it when asked.</p>
+      </div>
+    </section>
+
+    <footer class="footer">GetWork · Feature spec · final-run · see architecture.html</footer>
+  </main>
+</div>
+</body>
+</html>

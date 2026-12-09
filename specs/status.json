@@ -2903,7 +2903,7 @@
     "evaluation": {
       "spec": "specs/features/evaluation.html",
       "phase": "done",
-      "planner_agent": "a016a1d631867c79e",
+      "planner_agent": "adf73b3b017373822",
       "branch": "dev (in place, no worktrees)",
       "tasks": {
         "T-1": {
@@ -3447,6 +3447,436 @@
           "fix_rounds": 0
         }
       }
+    },
+    "human-eval": {
+      "spec": "specs/features/human-eval.html",
+      "phase": "done",
+      "planner_agent": "adf73b3b017373822",
+      "branch": "feature/human-eval",
+      "tasks": {
+        "T-1": {
+          "phase": "merged",
+          "deps": [],
+          "batch": "T-1-T-3",
+          "notes": ""
+        },
+        "T-2": {
+          "phase": "merged",
+          "deps": [],
+          "batch": "T-1-T-3",
+          "notes": ""
+        },
+        "T-3": {
+          "phase": "merged",
+          "deps": [],
+          "batch": "T-1-T-3",
+          "notes": "SPEC ISSUE for planner (consolidated list): AC-8/T-3 step 4 say 'one author constant -> undetermined'; actually kappa=0.0 not None; undetermined needs human_judge_kappa None (e.g. constant judges vs constant author). Check T-10/T-13 text for same assumption. I-2/AC-5 literal model strings collide with 'no model literals outside defaults.py' guard; dev used evaluation.defaults. Optional: bootstrap_ci raises IndexError for label outside 0-2."
+        },
+        "T-4": {
+          "phase": "merged",
+          "deps": [
+            "T-1"
+          ],
+          "batch": "T-4-T-7",
+          "notes": "merged. SPEC ISSUES for planner (consolidated): AC-10/T-4 targets 40/60/80 unreachable on default make_inputs (8+8 queries); state helper size (dev used 20+20) or use other targets. Edge-case row 'exactly 400 cannot be reached' is self-contradictory (real pools reach 400, seeds 0-5, 19 queries). Spec could adopt early guard for target below smallest pool/above total. Real pools: 60 queries, sizes 16-26, 1264 distinct pairs. Optional: LABELS defined twice (store, session); private helpers with many positional args."
+        },
+        "T-5": {
+          "phase": "merged",
+          "deps": [
+            "T-1"
+          ],
+          "batch": "T-4-T-7",
+          "notes": ""
+        },
+        "T-6": {
+          "phase": "merged",
+          "deps": [],
+          "batch": "T-6-T-9",
+          "notes": ""
+        },
+        "T-7": {
+          "phase": "merged",
+          "deps": [
+            "T-5"
+          ],
+          "batch": "T-4-T-7",
+          "notes": ""
+        },
+        "T-8": {
+          "phase": "merged",
+          "deps": [
+            "T-1"
+          ],
+          "batch": "T-8-T-13",
+          "notes": ""
+        },
+        "T-9": {
+          "phase": "merged",
+          "deps": [
+            "T-6"
+          ],
+          "batch": "T-6-T-9",
+          "notes": "merged. SPEC ISSUE for planner (consolidated list): T-9 instruction max scroll = len(body)-(height-5) contradicts I-7/I-8; correct is (height-4); dev's formula right. Optional later: ENLARGE_MESSAGE should use render.MIN_WIDTH/MIN_HEIGHT; test for G-then-k clamp; frames_show_no_ids test weak (add r-/j- ids); _frame/_scroll_target have 5 params. Dependency: T-7 Progress must include eta_seconds."
+        },
+        "T-10": {
+          "phase": "merged",
+          "deps": [
+            "T-1",
+            "T-2",
+            "T-3",
+            "T-8"
+          ],
+          "batch": "T-8-T-13",
+          "notes": ""
+        },
+        "T-11": {
+          "phase": "merged",
+          "deps": [
+            "T-1",
+            "T-2",
+            "T-4",
+            "T-6"
+          ],
+          "batch": "T-11-T-14",
+          "notes": "dev deviations: own duplicate-key check; system-name pre-check; cut count by len>max_chars. T-14: status/collect run batch_tasks once; plan runs offline seed step + submit-pairs --dry-run for real. | MERGED. SPEC ISSUES for planner: judge_job.json records max_chars but wrapper/batch_tasks submit-pairs use default 20000, so select --max-chars != 20000 would desync judge vs labeler cuts (wrapper should pass it or spec fix to 20000); AC-49 duplicate-key check lives in cmd_select not selection; status/collect ignore NAME args (spec usage grammar); 'pilot slice complete' also printed for --limit. Optional: duplicate-key message says 'different lists' even if identical; test lines >100; add queries-per-direction assertion in dry-run test."
+        },
+        "T-12": {
+          "phase": "merged",
+          "deps": [
+            "T-1",
+            "T-5",
+            "T-6",
+            "T-7",
+            "T-9"
+          ],
+          "batch": "T-11-T-14",
+          "notes": ""
+        },
+        "T-13": {
+          "phase": "merged",
+          "deps": [
+            "T-10",
+            "T-5"
+          ],
+          "batch": "T-8-T-13",
+          "notes": "SPEC ISSUE for planner: T-13 (cmd_report) imports store.read_rows and tests use LabelStore, so it depends on T-5 (spec lists only T-10). Review waits until T-4-T-7 is merged and T-8-T-13 branch updated. Dev deviations: rule labels over every key pair for metrics; coverage check before key check; plain python types in analyze; --half all not rejected with --pilot; two system-mapping lines; what-if kimi block only if kimi in --judges; coverage error names all missing judges in one ValueError. | MERGED. Reviewer optional follow-ups (final cleanup): pilot stdout prints raw agreement/kappa instead of percent/3 decimals (cmd_report._print_pilot); --pilot --half all accepted (default None mapping); analyze ~52 lines, add test for half first/second with non-null metrics and odd query count; analyze half-only coverage guard; lines >100 chars in report_md/cmd_report/humanmetrics. Spec issue: T-13 deps should list T-5; Design vs Instructions order of key check vs coverage check."
+        },
+        "T-14": {
+          "phase": "merged",
+          "deps": [
+            "T-2",
+            "T-11"
+          ],
+          "batch": "T-11-T-14",
+          "notes": ""
+        },
+        "T-15": {
+          "phase": "merged",
+          "deps": [
+            "T-11",
+            "T-12",
+            "T-13",
+            "T-14"
+          ],
+          "batch": "T-15",
+          "notes": "dev deviations: AC-46 scan strips 'ENV_FILE=.env' hint from cmd_select (T-11 test requires hint) -> SPEC CONFLICT AC-46 vs T-11 for planner; e2e labels via cmd_label.run hooks; README says keep --max-chars 20000; report --pilot stdout raw values documented not fixed. | MERGED. Reviewer: spec conflict AC-46 vs T-11 hint (reword AC-46 'except printed prefix ENV_FILE=.env' or use placeholder). README rewording: --limit 'pilot slice complete' for any N<full; report stdout prints only decision + paths."
+        }
+      },
+      "batches": {},
+      "notes": "Revised spec ready (15 tasks, 48 ACs, query-complete, exactly 400 pooled pairs). Open: regenerate artifacts on all resumes before human eval? Optional deviations.md entry. 2026-12-06: user chose to regenerate everything after structuring; human-eval select to take final-run output path. | 2026-12-06: feature done; consolidated spec feedback + deviations.md request sent to planner. | Planner updated spec for 14 items. FOLLOW-UP CODE NOT YET IN BUILD (spec now requires): report --pilot stdout formatting (percent 1dp, kappa 3dp) and --half default None rejecting explicit --half with --pilot; bootstrap_ci ValueError for label outside 0-2; test_half_metrics_non_null; G-then-k scroll clamp test; LABELS defined once (layout.py); r-/j- fake ids in frames test; ENLARGE_MESSAGE from render.MIN_WIDTH/MIN_HEIGHT; analyze split into helpers. docs/deviations.md P-23/P-24 edited uncommitted in .worktrees/_merge-human-eval."
+    },
+    "final-run": {
+      "spec": "specs/features/final-run.html",
+      "phase": "building",
+      "planner_agent": "adf73b3b017373822",
+      "branch": "feature/final-run",
+      "tasks": {
+        "T-1": {
+          "phase": "merged",
+          "deps": [],
+          "batch": "T-1-T-4",
+          "notes": ""
+        },
+        "T-2": {
+          "phase": "merged",
+          "deps": [
+            "T-1"
+          ],
+          "batch": "T-1-T-4",
+          "notes": ""
+        },
+        "T-3": {
+          "phase": "merged",
+          "deps": [],
+          "batch": "T-3-T-7",
+          "notes": "merged after fix round 1. Optional, not done (for final cleanup): readable missing-key errors in pin_queries.py; problem: lines for KeyError/JSONDecodeError in check_final.py; keyword args/line wrap."
+        },
+        "T-4": {
+          "phase": "merged",
+          "deps": [],
+          "batch": "T-1-T-4",
+          "notes": "dev deviation: stub helper strips B2_ORDER/FULL_FORMAT env (benign)"
+        },
+        "T-5": {
+          "phase": "merged",
+          "deps": [
+            "T-1",
+            "T-2"
+          ],
+          "batch": "T-5",
+          "notes": ""
+        },
+        "T-6": {
+          "phase": "merged",
+          "deps": [],
+          "batch": "T-3-T-7",
+          "notes": ""
+        },
+        "T-7": {
+          "phase": "merged",
+          "deps": [
+            "T-3"
+          ],
+          "batch": "T-3-T-7",
+          "notes": ""
+        },
+        "T-8": {
+          "phase": "pending",
+          "deps": [
+            "T-3",
+            "T-4"
+          ],
+          "batch": "",
+          "notes": "flagged large by planner; ask user before building"
+        },
+        "T-9": {
+          "phase": "pending",
+          "deps": [
+            "T-2",
+            "T-4",
+            "T-8"
+          ],
+          "batch": "",
+          "notes": ""
+        },
+        "T-10": {
+          "phase": "merged",
+          "deps": [
+            "T-1",
+            "T-3",
+            "T-6"
+          ],
+          "batch": "T-10",
+          "notes": ""
+        }
+      },
+      "batches": {},
+      "notes": "Rebuild tree from data/structured (28,779 resumes): B2 record order + Full summary, v7 taxonomy settings; eval rerun reusing labels; user-run Voyager only."
+    },
+    "skill-dot-plot": {
+      "spec": "specs/features/skill-dot-plot.html",
+      "phase": "building",
+      "planner_agent": "ae41fa441bf3447ed",
+      "branch": "feature/skill-dot-plot",
+      "tasks": {
+        "T-1": {
+          "phase": "merged",
+          "deps": [],
+          "batch": "T-1-T-8",
+          "notes": "optional: underscore-prefix extra module constants in store.py"
+        },
+        "T-2": {
+          "phase": "merged",
+          "deps": [],
+          "batch": "T-2-T-4",
+          "notes": "pre-existing failing test on dev: test_webapp_docs::test_candidate_names_limitation_documented (expects 'Row count: 22.' in docs/deviations.md)"
+        },
+        "T-3": {
+          "phase": "merged",
+          "deps": [],
+          "batch": "T-2-T-4",
+          "notes": "optional: share parseRules/tokenValue test helpers with home-css.test.js"
+        },
+        "T-4": {
+          "phase": "merged",
+          "deps": [
+            "T-2"
+          ],
+          "batch": "T-2-T-4",
+          "notes": "optional: add assertion that skills missing from query.skills go last"
+        },
+        "T-5": {
+          "phase": "merged",
+          "deps": [
+            "T-1"
+          ],
+          "batch": "T-1-T-8",
+          "notes": "SPEC ISSUE (for planner, consolidated): pyproject package-data getwork.difficulty prompts/*.md not assigned to any task; pass to T-13 dev. optional: keyword args for _cut"
+        },
+        "T-6": {
+          "phase": "merged",
+          "deps": [
+            "T-1"
+          ],
+          "batch": "T-6-T-7",
+          "notes": ""
+        },
+        "T-7": {
+          "phase": "merged",
+          "deps": [
+            "T-2",
+            "T-6"
+          ],
+          "batch": "T-6-T-7",
+          "notes": "optional: keyword args for _skill_difficulty call (api.py:146); shared RecordingRun test helper; assert per-skill levels in AC-17 test"
+        },
+        "T-8": {
+          "phase": "merged",
+          "deps": [
+            "T-1",
+            "T-5"
+          ],
+          "batch": "T-1-T-8",
+          "notes": "optional: log 'rejected batch' lines at rejection time (lost if fatal error follows); test non-default reasoning_effort/extra_body; test RetriesExhausted and PermanentLLMError paths; assert ok-batch last_error; keyword args; rename batches module import"
+        },
+        "T-9": {
+          "phase": "merged",
+          "deps": [
+            "T-3",
+            "T-4"
+          ],
+          "batch": "T-9-T-11",
+          "notes": "optional: reword T-14 comment at SkillDotPlot.jsx:69; test labels map vs STATUS_LABELS; FindPage.test PLOT_HEADING literal"
+        },
+        "T-10": {
+          "phase": "merged",
+          "deps": [
+            "T-1",
+            "T-5",
+            "T-8"
+          ],
+          "batch": "T-10-T-13",
+          "notes": "optional: noise case in make_plan test; keyword args in runner.py:117,132"
+        },
+        "T-11": {
+          "phase": "merged",
+          "deps": [
+            "T-9"
+          ],
+          "batch": "T-9-T-11",
+          "notes": ""
+        },
+        "T-12": {
+          "phase": "merged",
+          "deps": [
+            "T-1"
+          ],
+          "batch": "T-10-T-13",
+          "notes": "optional: noise rating in export test fixture; keyword args for write_csv_atomic"
+        },
+        "T-13": {
+          "phase": "merged",
+          "deps": [
+            "T-5",
+            "T-10",
+            "T-12"
+          ],
+          "batch": "T-10-T-13",
+          "notes": "optional: share _reasoning_effort helper with taxonomy cli_name; keyword args; package-data added (spec gap, report to planner)"
+        },
+        "T-14": {
+          "phase": "pending",
+          "deps": [
+            "T-9"
+          ],
+          "batch": "",
+          "notes": "pending user tooltip confirmation; not dispatched"
+        },
+        "angled-headers": {
+          "phase": "merged",
+          "deps": [
+            "T-9",
+            "T-3"
+          ],
+          "batch": "angled",
+          "notes": "User-requested 45deg skill header labels; no spec change by user's instruction (2026-12-07). Relaxes AC-24 no-transform rule to header labels only; record as deviation. Uses CSS rotate/translate (not transform) because the reduced-motion rule resets transform; header span has title= full name; labels capped 10rem with ellipsis. Spec now stale at AC-24, impl note ~l.1321, CSS listing ~l.1262, edge-case row ~l.1637 (user said no spec changes). optional: pin padding/height to --skill-label-max in test; dedupe shape loop; name 0.71 constant."
+        },
+        "slanted-borders": {
+          "phase": "merged",
+          "deps": [
+            "angled-headers"
+          ],
+          "batch": "slant",
+          "notes": "User-requested: group divider lines in header follow labels at 45deg then go vertical, so labels don't cross lines. No spec change (user instruction). optional (review): draw header dividers with borders not background (vanish in forced-colors); widen dot columns for >=3px label clearance (now ~1.9px, touches if min font size >14px); overlap pieces at bends; pointer-events consistency."
+        }
+      },
+      "batches": {
+        "T-1-T-8": {
+          "tasks": [
+            "T-1",
+            "T-5",
+            "T-8"
+          ],
+          "worktree": "(removed after merge)",
+          "developer_agent": "ace52c723ad2e1e86",
+          "fix_rounds": 0
+        },
+        "T-2-T-4": {
+          "tasks": [
+            "T-2",
+            "T-3",
+            "T-4"
+          ],
+          "worktree": "(removed after merge)",
+          "developer_agent": "adf2a0f79e931b28a",
+          "fix_rounds": 0
+        },
+        "T-10-T-13": {
+          "tasks": [
+            "T-10",
+            "T-12",
+            "T-13"
+          ],
+          "worktree": "(removed after merge)",
+          "developer_agent": "ac2180b39afde9d56",
+          "fix_rounds": 0
+        },
+        "T-6-T-7": {
+          "tasks": [
+            "T-6",
+            "T-7"
+          ],
+          "worktree": "(removed after merge)",
+          "developer_agent": "a6c555edd80be23e8",
+          "fix_rounds": 0
+        },
+        "T-9-T-11": {
+          "tasks": [
+            "T-9",
+            "T-11"
+          ],
+          "worktree": "(removed after merge)",
+          "developer_agent": "a48c1834958a4f8b7",
+          "fix_rounds": 0
+        },
+        "angled": {
+          "tasks": [
+            "angled-headers"
+          ],
+          "worktree": "(removed after merge)",
+          "developer_agent": "a46426cc8c417d85f",
+          "fix_rounds": 0
+        },
+        "slant": {
+          "tasks": [
+            "slanted-borders"
+          ],
+          "worktree": "(removed after merge)",
+          "developer_agent": "a65e1d6907a95198e",
+          "fix_rounds": 0
+        }
+      },
+      "notes": "T-1..T-5,T-8 merged to feature and to dev (a7f3a35) at user request 2026-12-07"
     }
   },
   "adhoc": {
@@ -3506,5 +3936,40 @@
       "developer_agent": null,
       "notes": "Log: artifacts_trial/v5/pipeline_run.txt. Permission consumed by this run. Report clusters when done. Commits c5d1af1 pushed first. DONE exit 0: 10 clusters all LLM-named ok, overlap review found nothing. Weak fits remain (Software Development Tools, Desktop Applications, Cloud Infrastructure) -> naming-fit-review."
     }
-  }
+  },
+  "paper_notes": {
+    "purpose": "Running notes for the final paper's experiments section. Orchestrator-maintained; facts come from the repo and the 2026-12-06 session, not new results.",
+    "2026-12-06": [
+      "Merge: Prathyush's eval_plus work (all of eval/plus/, incl. test confirmation) and his structured-resume data (10,567 -> 28,779 structured resumes) merged into dev and main (cd94ca3), pushed.",
+      "Rubric: frozen at judge_v1 (sha256:87ecca1b14a7, 2026-11-17). judge_v3 (kappa 0.547->0.362) and judge_v4 (0.524; credit only skills written in the resume) were tried, did not replace v1, ranking unchanged under all three. Confirmation run also used v1.",
+      "Judges: preliminary pair gemma4-31b + llama4-maverick (kappa 0.547, below 0.6 target). Panel of 5 on 1,286 pairs: gemma-kimi 0.706, gemma-mimo 0.609, gemma-granite 0.591, granite-mimo 0.595, kimi-mimo 0.663, llama lowest with all (0.42-0.51); Fleiss 0.566. mistral-large-4 dropped (reasoning could not be turned off).",
+      "Judge sanity probes: deletion probe (posting skills removed from resume, 100 pairs both labeled 2): fraction lowered gemma 10%, llama 14%, kimi 20%, mimo 33%, granite 45%. Judges mostly reward matching role; limits judge-based nDCG for skill-level gains, motivates the judge-free substitution test.",
+      "Judge pair decision: gemma+granite (min of two) chosen for the confirmation run because granite is most sensitive to missing skills and had no failed calls, despite kappa 0.59 (<0.6) vs gemma+kimi 0.71. User considered gemma+kimi as final; decided to keep the done confirmation run and compare humans against both pairs. Limitation to state: higher judge-judge kappa is not validity.",
+      "Ranking robustness: B2 > B1+ under 8/8 labelings; Full - B2 never positive under any labeling.",
+      "Confirmation run (60 test queries, 294 new pairs, gemma+granite): B2 record 0.819 nDCG@10, Full summary 0.809 (-0.010, Holm p 0.23), B2 grouped v7 0.786, Full v7 header 0.770, B1+ 0.638. Full summary vs Full v7 +0.039 (p=0.004). v7's B2 was inflated +0.033 by borrowing the taxonomy's skill order; fair baseline is B2 in record order.",
+      "Taxonomy benefit shows in judge-free substitution test, not judge nDCG. Top-N skills and k: neither helps; the Full text format was the problem (headers -> one 'Skill areas' line).",
+      "B1+ weight tuning: no effect (best +0.005, p=0.66). Fusion never beat B2. Direction effect: embeddings' lead over B1+ about twice as large for posting->resume.",
+      "Explanations (40, two raters): faithfulness 4.65 and 4.88 of 5; about 7.5% name a tool in neither document; only 35-40% of weak-match explanations mention a gap. Automatic hallucination check counts common words as skills; needs a fix before reporting.",
+      "Human evaluation design (feature human-eval, ADR-41): slides promise both authors label blind, about 7 h each. Proposal said 20 pairs; evaluation spec said 10+10 queries ~400 pairs. Decided: exactly 400 pooled pairs from whole queries (both directions, top-10 of B1+, B2 record, Full summary) so nDCG/tau/system gaps against human labels can be computed; pilot (first 2 queries, ~47 pairs) counts toward the 400; both authors label the same pairs; unweighted kappa headline; 95% CIs resample queries. All five judges to be run on all human pairs (user-run, ~310 new calls for llama/kimi/mimo). Prototype seed 0: 19 queries (10+9), ~21 pairs/query. Caveats: ~1.05 min/pair, wide CIs at ~10 queries per direction, restricted label range at natural prevalence. 20,000-char texts cut the same way as for the judges.",
+      "Departures from proposal to disclose: structuring was time-limited (10,567 resumes) in the slides, since extended to 28,779; human set larger and query-based instead of 20 balanced pairs; judge pair changed from gemma+llama to gemma+granite.",
+      "Decision: final artifacts regenerated from structured data on all 28,779 resumes (not re-structured), final system = B1+, B2 record, Full summary, top 1,000 skills, k=10. Earlier results (v7, 10,567 resumes) become the development evidence; final numbers come from the regenerated tree.",
+      "Build state: human-eval (15 tasks) merged into feature/human-eval, final-run tasks T-1..T-7,T-10 merged into feature/final-run; full suite 1744 passed, 29 skipped on feature/human-eval. final-run T-8 (final_run.sh driver) and T-9 (runbook) held pending user decision."
+    ],
+    "open_decisions": [
+      "docs/deviations.md entry for human-eval stage-3 change"
+    ],
+    "human_eval_omar_vs_judges": "Omar finished 400 pairs (one-author analysis, offline). vs final min(gemma+granite): kappa 0.208 [0.042,0.364] (19-query bootstrap), qw 0.275, exact 52.8%; vs gemma 0.252 [0.078,0.391]; vs granite 0.211 [0.040,0.368]; vs kimi 0.219 (n230), llama 0.328 (n228), mimo 0.239 (n228); vs min(gemma+kimi) 0.229 (n230). Judges gemma-granite on same 400: 0.576 [0.446,0.695]. Omar more lenient: mean 1.430 vs final 1.202 (51% 2s vs 31%); 138 higher vs 51 lower; 107 omar-2/final-1; 18 0-vs-2 jumps. posting_to_resume kappa 0.111 (CI crosses 0) vs resume_to_posting 0.297. Pilot (39 pairs) had been 0.496. Author-vs-author kappa pending Prathyush.",
+    "human_eval_report_two_authors": "human-eval report --judges gemma,granite (kimi/llama/mimo excluded: ~172 human pairs unlabeled each). author-author kappa 0.072 [-0.004,0.148], agreement 47.2%, qw 0.029; prathyush labels mostly 1 (0:8,1:270,2:122), omar lenient (0:33,1:162,2:205). omar vs final 0.208 [0.041,0.370]; prathyush vs final 0.054 [-0.065,0.172]; vs gemma 0.015, granite 0.042. mean human-judge 0.130. D-13 decision: subjective. Kendall tau of system order = 1.000 for judge-omar, judge-prathyush, omar-prathyush in both directions: B2 ~ Full > B1+ under every labeler. Full-B2 gap ~0 everywhere; B2-B1+ significant only posting_to_resume under judges (0.290, p=0.018). Outputs eval/human_eval/human_report.md, human_agreement.json (uncommitted)."
+  },
+  "orchestrator_notes": [
+    "2026-12-06 user away: said 'build out both specs when they arrive' (human-eval, final-run). Treated as approval unless planner returns pushback/needs-answers/large task. Auto-merge passed batches into feature/<feature> only; never main/dev, never push. Max 3 devs, 2 fix rounds. No Voyager/.env by agents; user runs regeneration, judge labeling and human labeling. | final-run T-8 flagged large: hold and ask user before building.",
+    "judge-kappa: user asked for an offline script giving gemma+granite pair kappa over the pairs pooled in eval/final; developer dispatched (no spec, small ad-hoc task) in .worktrees/judge-kappa on build/judge-kappa off dev.",
+    "kimi final run: slot collision (kimi as judge-c skipped 615 pairs granite had labeled); job fixed to judge-k; stray kimi row moved judge-c->judge-k (backup in scratchpad); direct kimi run ~1 label/min, process died at 5 rows; batch route recommended. human-eval select --dry-run OK: 400 pairs, 19 queries, pilot 2 queries/39 pairs.",
+    "human-eval render: user found the labeler shows resumes as one wall of text; developer dispatched for display-only reflow (bullets, headings, word wrap) in .worktrees/he-render (build/human-eval/render). Spec issue to log for consolidated planner feedback: render spec has no paragraph/bullet reflow.",
+    "human-eval render reflow: reviewer PASS (0 invariant failures over all 37k texts). Non-blocking: glued-sentence split breaks URLs/emails/Asp.Net (749 texts), double blank lines in newline dash lists (24 postings), quadratic \\s* heading regex (latent), mid-phrase heading splits, _indents empty-body bug, no cut_text case in invariant test. SPEC-ISSUE for consolidated planner feedback: I-7/T-6/Scope of human-eval.html must describe reflow, text_lines, TEXT_MARGIN, drop_whitespace on, new AC for whitespace invariant + width.",
+    "human-eval render reflow: fix round 1 done (URL/email/.Net splits, dash-list blank lines, linear regex, _indents, cut marker); item 6 mid-phrase headings skipped. Merged to dev as 30572b9 (cbed5c1) per user 'fix them rq then merge it to dev'; no re-review of fix round (reviewer had passed; fixes non-blocking; corpus invariant 0 fails). Not pushed.",
+    "human-eval no-timer: seconds/median/ETA/pace removed (worktree .worktrees/he-notimer, build/human-eval/notimer, uncommitted); reviewer PASS; legacy rows with seconds load identically. Optional: final-report test assert no pace; README:52-53 wording. SPEC-ISSUE for consolidated planner feedback: human-eval.html I-1/I-5/I-6/I-7/I-10, CC-20 example, T-5/T-6/T-11/T-13, AC-12/18/21/28/35/41/48 and risk row still describe timing; keep fact that legacy 'seconds' key is ignored. Also pushed dev 30572b9 to origin (no eval/).",
+    "human-eval no-timestamps: labeled_at + select hours + README time wording removed; reviewer PASS (same 400 pairs, legacy rows load). Merged + pushed dev fe011f6. omar.jsonl stripped of seconds/labeled_at (backup scratchpad omar.jsonl.bak), 40 labels unchanged. SPEC-ISSUES for consolidated planner feedback: human-eval.html AC-12/18/21/34/35/41/48 + design row/append text; architecture.html CC-20 row format (labeled_at/seconds legacy-ignored), ADR-41 pace, feature index 'progress and ETA'. Optional: legacy test skip-queue non-empty; long test lines.",
+    "USER INSTRUCTION: do NOT commit or push eval/human_eval/human/omar.jsonl (or omar.skipped.json) until the user explicitly says so. Remote copy (eadecce) has only the first 40 labels."
+  ]
 }
