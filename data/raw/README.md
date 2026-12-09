@@ -6,8 +6,8 @@ Two public datasets feed the pipeline. Small files are committed; the large ones
 ## Job postings: `data/raw/job_postings/`
 
 LinkedIn Job Postings (2023-2024) by arshkon, on Kaggle:
-<https://www.kaggle.com/datasets/arshkon/linkedin-job-postings> (citation in
-`docs/Group6-Project3-FA26-Group-Project-Presentation.txt`, reference [1]). Download it and
+<https://www.kaggle.com/datasets/arshkon/linkedin-job-postings> (citation: `arshkon2024linkedin` in
+`docs/overleaf/refs.bib`). Download it and
 unpack the CSVs so the layout is:
 
 ```
