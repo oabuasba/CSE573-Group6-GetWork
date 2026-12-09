@@ -1,7 +1,7 @@
 # Running GetWork end to end
 
 One runbook from a fresh clone to the web UI. Every command, flag, variable name and path here was checked against the code
-(`--help` of each command, the settings modules, `scripts/run_pipeline.sh`). Per-stage detail lives in the stage READMEs, linked
+(`--help` of each command, the settings modules, `scripts/bash/run_pipeline.sh`). Per-stage detail lives in the stage READMEs, linked
 in each section. No secret values or .env contents appear here (only variable names for secrets); never commit `.env`.
 
 Legend: **[offline]** needs no key, network or GPU. **[Voyager]** makes real, billed API calls with your key: run it yourself. **[GPU]**
@@ -117,23 +117,23 @@ Two choices to make once:
   `--device` (auto, cpu, cuda, cuda:N), `--dtype`, `--embed-batch-size`, `--max-seq-length`.
   Check one with `uv run embed-preflight [--embed-backend voyager --embed-model ID]`.
 - **The embedding model that built the vectors must also embed typed queries.** Backend, model and dimension are stored in each
-  vector meta file and compared; the same model id served by local and Voyager is still refused. `scripts/run_pipeline.sh` embeds
+  vector meta file and compared; the same model id served by local and Voyager is still refused. `scripts/bash/run_pipeline.sh` embeds
   with `--embed-backend voyager --embed-model qwen3-embedding-8b`, so a server over its artifacts needs those same two flags
   (and the Voyager key and URL) for form and text queries. Otherwise the API returns `embedding_mismatch`.
 
 ## 4. Input data
 
-Only the raw inputs are git-ignored; you place them yourself. The outputs of preprocessing (`data/processed/{resumes,postings}/`) and of the structurer (`data/structured/{resumes,postings}/`) are tracked in git, so a fresh clone can skip sections 6.1 and 6.2 and go straight to `scripts/run_pipeline.sh` (only the embed steps and `taxonomy name` call a model). Paths below are the defaults of the preprocessing commands.
+Only the raw inputs are git-ignored; you place them yourself. The outputs of preprocessing (`data/processed/{resumes,postings}/`) and of the structurer (`data/structured/{resumes,postings}/`) are tracked in git, so a fresh clone can skip sections 6.1 and 6.2 and go straight to `scripts/bash/run_pipeline.sh` (only the embed steps and `taxonomy name` call a model). Paths below are the defaults of the preprocessing commands.
 
 | Source | Place at | Format the code expects |
 | --- | --- | --- |
-| Resumes (Jiechieu and Tsopze corpus) | `data/resume_corpus/resumes_corpus.zip` | a zip of `.txt` resumes, each with a same-named `.lab` label file; labels must be among the ten known resume classes or preprocessing raises `ValueError` |
-| Postings (LinkedIn Job Postings, Kaggle) | `data/job_postings/` | `companies/postings.csv`, `jobs/job_industries.csv`, `mappings/industries.csv` under that folder |
+| Resumes (Jiechieu and Tsopze corpus) | `data/raw/resume_corpus/resumes_corpus.zip` | a zip of `.txt` resumes, each with a same-named `.lab` label file; labels must be among the ten known resume classes or preprocessing raises `ValueError` |
+| Postings (LinkedIn Job Postings, Kaggle) | `data/raw/job_postings/` | `companies/postings.csv`, `jobs/job_industries.csv`, `mappings/industries.csv` under that folder |
 
 ## 5. Overview diagram
 
 ```
- data/resume_corpus/resumes_corpus.zip        data/job_postings/{companies,jobs,mappings}/*.csv
+ data/raw/resume_corpus/resumes_corpus.zip        data/raw/job_postings/{companies,jobs,mappings}/*.csv
             |                                              |
             v                                              v
    run_resumes   [offline]                       run_postings   [offline]
@@ -147,7 +147,7 @@ Only the raw inputs are git-ignored; you place them yourself. The outputs of pre
                                  v
                   data/structured/{resumes,postings}/     *_structured.jsonl
                                  |
- ---------- scripts/run_pipeline.sh (ARTIFACTS_DIR, e.g. artifacts_trial/v6) ----------
+ ---------- scripts/bash/run_pipeline.sh (ARTIFACTS_DIR, e.g. artifacts_trial/v6) ----------
                                  v
    alias-table build, apply  [offline]    -> alias/, canonical/
    taxonomy counts           [offline]    -> skills/skill_counts.parquet
@@ -177,7 +177,7 @@ Run from the repo root. `structurer` reads `data/processed/<source>` and writes 
 
 ```
 uv run python -m getwork.preprocess.run_resumes     # --zip PATH --out DIR   (defaults: the zip above -> data/processed/resumes)
-uv run python -m getwork.preprocess.run_postings    # --data DIR --out DIR   (defaults: data/job_postings -> data/processed/postings)
+uv run python -m getwork.preprocess.run_postings    # --data DIR --out DIR   (defaults: data/raw/job_postings -> data/processed/postings)
 ```
 
 Outputs per source in `data/processed/<source>/`: `<source>_clean.parquet`, `<source>_raw.parquet`, `<source>_drop_log.csv`,
@@ -205,7 +205,7 @@ Full options and the 8-step user checklist: [`src/getwork/structure/README.md`](
 After structuring, everything through retrieval is one command (see 6.14):
 
 ```
-ARTIFACTS_DIR=artifacts_trial/v6 STRUCTURED_DIR=data/structured bash scripts/run_pipeline.sh
+ARTIFACTS_DIR=artifacts_trial/v6 STRUCTURED_DIR=data/structured bash scripts/bash/run_pipeline.sh
 ```
 
 Or run the stages yourself with the commands below (always pass the same `--artifacts-dir`; the stage defaults are `artifacts_trial` and,
@@ -305,14 +305,14 @@ uv run retrieve show --artifacts-dir ROOT --direction resume_to_posting --id ID 
 
 Outputs `ROOT/retrieval/topk_{b1plus,b2,full}_{resume_to_posting,posting_to_resume}.parquet` and `retrieval_summary.json`.
 `--systems B1+` needs only the documents tables. `show` computes one query from stored vectors (no API calls).
-[`src/getwork/retrieval/README.md`](../src/getwork/retrieval/README.md). Also `scripts/match_random.sh` (picks a random resume and shows
-B1+, B2 and Full, no API calls): `[ARTIFACTS_DIR=...] [K=5] bash scripts/match_random.sh [RESUME_ID]`.
+[`src/getwork/retrieval/README.md`](../src/getwork/retrieval/README.md). Also `scripts/bash/match_random.sh` (picks a random resume and shows
+B1+, B2 and Full, no API calls): `[ARTIFACTS_DIR=...] [K=5] bash scripts/bash/match_random.sh [RESUME_ID]`.
 
-### 6.11 `scripts/run_pipeline.sh` (everything after structuring)
+### 6.11 `scripts/bash/run_pipeline.sh` (everything after structuring)
 
 ```
 [STRUCTURED_DIR=...] [ARTIFACTS_DIR=...] [PROCESSED_DIR=...] [CLUSTER_CONFIG_ID=...] [TOP_N=...] \
-[NAME_METHOD=llm|heuristic] [NAME_WORKERS=4] [NAME_OVERLAP_ROUNDS=2] [NAME_FIT_ROUNDS=1] bash scripts/run_pipeline.sh [CONFIG_ID]
+[NAME_METHOD=llm|heuristic] [NAME_WORKERS=4] [NAME_OVERLAP_ROUNDS=2] [NAME_FIT_ROUNDS=1] bash scripts/bash/run_pipeline.sh [CONFIG_ID]
 ```
 
 It runs 13 commands in order and stops at the first failure (`set -euo pipefail`); each is echoed as `==> <command>`. It does not run
@@ -343,10 +343,10 @@ qwen3-embedding-8b`, so the embed steps need `VOYAGER_API_KEY` and `VOYAGER_BASE
 Examples:
 
 ```
-bash scripts/run_pipeline.sh                                    # artifacts/, kmeans-01
-bash scripts/run_pipeline.sh kmeans-04                          # another configuration
-ARTIFACTS_DIR=artifacts_trial/v8 TOP_N=3000 bash scripts/run_pipeline.sh kmeans-04   # 3000 skills, k=30, fresh folder
-ARTIFACTS_DIR=artifacts_trial/v6 bash scripts/run_pipeline.sh 2>&1 | tee artifacts_trial/v6/pipeline_run.txt
+bash scripts/bash/run_pipeline.sh                                    # artifacts/, kmeans-01
+bash scripts/bash/run_pipeline.sh kmeans-04                          # another configuration
+ARTIFACTS_DIR=artifacts_trial/v8 TOP_N=3000 bash scripts/bash/run_pipeline.sh kmeans-04   # 3000 skills, k=30, fresh folder
+ARTIFACTS_DIR=artifacts_trial/v6 bash scripts/bash/run_pipeline.sh 2>&1 | tee artifacts_trial/v6/pipeline_run.txt
 ```
 
 Log convention (`pipeline_run.txt`): the script itself writes no log. The development convention is to save the
@@ -440,7 +440,7 @@ warning (no authentication, no CORS).
 | Pasted text (`kind: text`) | `structure` (LLM key or local server) always; `embed` only for Full or B2 (not B1+) | `capability_unavailable` |
 
 To enable text queries: set the LLM variables (section 3) and start with the embedding model that matches the stored vectors, for example
-for `scripts/run_pipeline.sh` artifacts:
+for `scripts/bash/run_pipeline.sh` artifacts:
 
 ```
 uv run webapp serve --artifacts-dir artifacts_trial --model MODEL --embed-backend voyager --embed-model qwen3-embedding-8b
@@ -526,8 +526,8 @@ P@10, MRR, judge and human agreement, the cluster ARI and a report.
   `data/` or `artifacts_trial/` changes. The folder is not git-ignored because the authors' label
   files are irreplaceable.
 - Only `evaluate judge` makes real Voyager calls (it reads `.env`). Those runs are user-run only.
-- `bash scripts/run_evaluation.sh STAGE` runs one stage; judge stages need `USER_RUN_JUDGE=1`.
-- `bash scripts/run_evaluation_preliminary.sh` runs a preliminary evaluation (default B1+
+- `bash scripts/bash/run_evaluation.sh STAGE` runs one stage; judge stages need `USER_RUN_JUDGE=1`.
+- `bash scripts/bash/run_evaluation_preliminary.sh` runs a preliminary evaluation (default B1+
   weights, no human check) to a report; same `USER_RUN_JUDGE=1` rule.
 
 ```
