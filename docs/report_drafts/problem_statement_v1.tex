@@ -1,0 +1,44 @@
+We treat two-way matching as a ranking task. Let $R$ be a set of
+resumes and $P$ a set of job postings. Each document $d \in R \cup P$
+is described by a title, an experience level and a skill set $S(d)$,
+all extracted from its text. Given a
+resume $r \in R$, the task is to return a ranked list of the top-$k$
+postings from $P$, and given a posting $p \in P$, the task is to return
+the top-$k$ resumes from $R$. Both directions use the same document
+representation and the same scoring function $s(r, p)$, so a pair
+receives one score whether it is reached from the resume or from the
+posting.
+
+A good match is one in which the candidate meets the requirements of the
+posting. Fit is rarely all or nothing, so relevance is graded: a pair is
+not relevant (0), partially relevant (1) or relevant (2), depending on
+how many of the required skills the resume shows and whether the role and seniority agree. Ranking quality is measured with
+the normalized discounted cumulative gain at rank 10 (nDCG@10)
+\cite{jarvelin2002ndcg}, which rewards relevant results placed near the
+top of the list and gives partially relevant results part of the gain.
+Thus, a candidate with related skills (e.g., Vue for a posting that asks
+for React) can earn partial credit rather than none.
+
+We compare three systems that receive the same inputs in both
+directions. The keyword baseline (B1+) combines the Jaccard similarity
+of the two skill sets, $|S(r) \cap S(p)| / |S(r) \cup S(p)|$, with title
+overlap and a seniority match. The embedding baseline (B2) embeds the
+same title, experience level and skill text without cluster labels and
+ranks by cosine similarity. The full system (Full) embeds the same text
+with the cluster label of each skill added. Since each system differs
+from the next in one respect, B1+ against B2 isolates the effect of the
+embeddings, and B2 against Full isolates the effect of the taxonomy.
+
+This comparison is designed to answer one question: does organizing
+resumes and postings around a skill taxonomy generated from the corpus
+rank matches better, in both directions, than keyword matching and
+embedding matching without the taxonomy, and are the explanations that
+accompany each match accurate enough for candidates and recruiters to
+act on? We expect that (1) B2 ranks better than B1+, since embeddings
+can relate skills that are worded differently, (2) Full ranks better
+than B2, since a shared cluster label gives related skills partial
+credit, and (3) the explanations stay faithful to the two documents.
+Explanation quality is assessed by having two LLM judges rate the
+faithfulness of each explanation on a scale of 1 to 5, and by counting
+the explanations that name a skill found in neither document. These
+hypotheses are tested in Section~VI.

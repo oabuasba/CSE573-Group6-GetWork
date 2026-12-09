@@ -1,0 +1,75 @@
+We draw on two public datasets, one for each side of the match
+[Table~\ref{tab:datasets}]. Candidates come from the IT resume corpus of
+Jiechieu and Tsopze \cite{jiechieu2021skills}, which holds 29,783
+anonymized resumes gathered from online job sites. Each resume is free
+text tagged with one or more of 10 IT occupations, ranging from
+developer roles to database, systems and network administrators,
+security analysts and project managers. Because the whole corpus lies
+within software engineering and adjacent fields, the resume side needs
+no domain filter, and the labels give an outside reference for the
+skill clusters (although 745 cleaned resumes carry no label).
+
+Employers are represented by the LinkedIn Job Postings dataset
+\cite{arshkon2024linkedin}, which holds 123,849 postings from 2023 and
+2024. Each posting has a title, description, location, work type,
+experience level and, where given, a salary range, and separate tables
+link it to its company, industries and job functions. The descriptions
+carry the wording that a resume must be matched against. However, the
+dataset spans all occupations, and its job functions are broad
+categories such as Information Technology, so the IT subset must be
+selected by a rule-based filter on the title.
+
+This filter is the first preprocessing step. It keeps a posting whose
+title matches one of six job families (software, database, systems
+administration, networking, security and project management), which
+mirror the ten resume occupations rather than software alone. Sales and
+recruiting titles are excluded, and project-management titles also need
+a technical word or a technology industry. The filter keeps 9,224
+postings, roughly 7.4\% of the dataset. Both sides then pass the same
+quality rules, which drop documents with fewer than 50 words, corrupted
+text, or a non-English detection probability of at least 0.90.
+Duplicates are matched after case and whitespace normalization rather
+than only as exact copies, which removes 770 resumes (their labels are
+merged into the kept copy) and 638 postings.
+
+Finally, an LLM converts each document into a fixed schema of title,
+skills, work history, education and years of experience, from which the
+experience level is later derived (see the system architecture).
+Invalid output is retried at most three times with the validation error
+returned to the model, and documents that still fail are dropped. As a
+result, 63 resumes and 7 postings have no structured record, 12 of the
+resumes because the final pass stopped after repeated failures. This
+leaves 28,779 resumes and 8,416 postings.
+
+\begin{table}[t]
+\caption{Summary of the two datasets and the number of documents that
+remain after each preprocessing stage. The domain filter keeps postings
+from six IT job families and does not apply to resumes (marked --), and
+the quality filters remove documents that are too short, corrupted or
+non-English.}
+\label{tab:datasets}
+\centering
+\begin{tabular}{lcc}
+\hline
+ & \textbf{Resumes} & \textbf{Job postings} \\
+\hline
+Source & Jiechieu \& Tsopze & LinkedIn (Kaggle) \\
+Period & before 2021 & 2023--2024 \\
+Labels & 10 IT occupations & Industries, functions \\
+\hline
+Raw & 29,783 & 123,849 \\
+In IT domain & -- & 9,224 \\
+After quality filters & 29,612 & 9,061 \\
+After deduplication & 28,842 & 8,423 \\
+Structured & 28,779 & 8,416 \\
+\hline
+\end{tabular}
+\end{table}
+
+It is also worth noting that the resumes predate 2021, while the
+postings come from 2023 and 2024, so newer tools may appear often in
+postings but rarely in resumes. We treat this gap as a realistic source
+of vocabulary mismatch. Of the 1,000 most frequent skills in the final
+corpus, 9.6\% occur in only one dataset, although this figure does not
+separate the effect of time from ordinary differences in how candidates
+and employers write.

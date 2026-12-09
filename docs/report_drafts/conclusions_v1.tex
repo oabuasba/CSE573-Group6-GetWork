@@ -1,0 +1,34 @@
+% Draft v1 of Section IX (Conclusions). Body only; the \section line is
+% in the main file. All numbers are from Sections IV and VI.
+We presented GetWork, a two-way matching framework that clusters corpus
+skills into a taxonomy and adds the cluster names of each document to
+its embedded text (Full), and compared it with a keyword baseline (B1+)
+and an embedding baseline without the taxonomy (B2). Both embedding
+systems ranked far above keyword matching, with B2 leading B1+ by 0.177
+nDCG@10. Conversely, Full scored 0.006 below B2, a gap that is not
+significant, so the answer to our research question is no. This likely
+occurs because the ten clusters are broad (silhouette 0.074), so
+documents of one role share the same few area names, which the
+embedding of their skills already reflects. Furthermore, the judges
+reward a matching role more than the listed skills, so a skill-level
+gain may not appear in nDCG@10.
+
+The human check supports this order, as B2 and Full ranked above B1+
+under the judge labels and under each author's labels. However, the
+authors agreed only at $\kappa = 0.288$, which indicates that the
+boundary between labels 1 and 2 is subjective, and the gap between Full
+and B2 is smaller than the effect of changing the labeler. The taxonomy
+still supplies the related skills in each explanation and in the dot
+plot, but neither role is measured by nDCG@10, and the difficulty
+levels of the dot plot have not been validated.
+
+These findings come from a single corpus pair in one domain (IT),
+labels from LLM judges, a human set of 400 pairs and design choices
+made on an earlier tree. Further work is needed in three directions.
+First, the explanations and the dot plot should be evaluated with job
+seekers and recruiters, since this is where the taxonomy contributes.
+Second, a sharper rubric for label 2, or more annotators, is needed
+before a gap as small as the one between Full and B2 can be resolved.
+Third, future work could use the taxonomy at the skill level, for
+example by giving related skills partial credit in the score itself,
+and evaluate it with labels that weigh the listed skills more directly.

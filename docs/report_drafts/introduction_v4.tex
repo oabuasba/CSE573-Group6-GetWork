@@ -1,0 +1,42 @@
+Job seekers and recruiters face the same matching problem from opposite
+ends. A candidate reads through many postings to find the few that fit,
+and a recruiter reviews many applicants to find those who satisfy the
+requirements of a posting. The main obstacle in both cases is
+vocabulary, since the two documents often name the same skill
+differently. For example, a resume that describes single-page
+applications written in Vue and a posting that asks for React experience
+refer to very similar work, but have little wording in common. If a
+matching system fails to recognize this, the recruiter may never see a
+qualified candidate, and the candidate may never see a posting they
+could fill.
+
+Current matching tools fall into two broad groups. Applicant tracking
+systems commonly rely on keyword screening, ranking each applicant by
+how many of the exact terms of the posting appear in the resume. Such
+scores are easy to interpret, but related skills earn nothing, and
+qualified applicants can be filtered out for using other terms
+\cite{fuller2021hidden}. Conversely, embedding-based methods encode each
+document as a vector, which allows them to measure semantic similarity
+rather than literal overlap \cite{lavi2021consultantbert}. However, one
+vector per document says little about why a match was made. Furthermore,
+most job recommender systems search in one direction only, even though
+prior work has stressed that the problem is reciprocal
+\cite{deruijt2021review}.
+
+This work presents GetWork, a framework that matches in both directions
+for software engineering and adjacent IT fields. A resume as input
+yields the $k$ best-matching postings, and a posting yields the $k$
+best-matching candidates. Instead of matching on keywords alone, we
+build a skill taxonomy from the corpus itself by clustering the
+embeddings of its skills. Each skill in a document is placed under its
+cluster name before the document is embedded, so related skills (e.g.,
+React and Vue, when they fall in the same cluster) carry a common label
+and earn partial credit. For each match, an explanation lists which
+skills the two documents share, which are related through a common
+cluster, and which are missing.
+
+We compare GetWork with a keyword baseline and with an embedding
+baseline that does not use the taxonomy, using relevance labels from two
+LLM judges and a human check of those labels by both authors.
+Section~II defines the task formally and states the research question
+that this comparison is designed to answer.

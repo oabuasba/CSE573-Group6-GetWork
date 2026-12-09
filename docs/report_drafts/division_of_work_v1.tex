@@ -1,0 +1,14 @@
+As a two-person group, we worked jointly on every part of the project, and no task was owned by one author alone. Design decisions, code, and results were reviewed together throughout. The major tasks were the following:
+\begin{itemize}
+    \item Collection and preprocessing of the resume and job-posting corpora (domain and quality filters, near-duplicate removal).
+    \item LLM structuring of resumes and postings into schema-valid records.
+    \item The skill alias table and the normalization of skill names.
+    \item The skill taxonomy, covering skill embedding, clustering, and cluster naming.
+    \item Cluster assignment of skills outside the taxonomy.
+    \item Document embedding and two-way retrieval with the B1+, B2, and Full systems.
+    \item Match explanations and the conversational agent.
+    \item The web application (FastAPI and React), including the skill dot plot.
+    \item Evaluation, covering query sampling, pooling, LLM judges, ranking metrics, and the human labeling check.
+    \item The final report and presentation.
+\end{itemize}
+For the human check, both authors labeled the same 400 resume-posting pairs independently, which allowed the agreement between the two authors to be measured.

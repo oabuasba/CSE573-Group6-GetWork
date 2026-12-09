@@ -1,0 +1,141 @@
+% Draft v2 of the Results subsection. Replaces lines 715-857 of
+% conference_101719.tex, i.e. the whole \subsection{Results} block,
+% including Tables tab:final and tab:human (both unchanged).
+\subsection{Results}
+
+\subsubsection{Final Comparison}
+
+Table~\ref{tab:final} gives the three systems on the 60 test queries.
+The embedding representation gives a large and significant gain over
+keyword matching. Over both directions, B2 leads B1+ by 0.177 nDCG@10
+(Holm $p < 0.001$) and nearly doubles P@10, from 0.207 to 0.395. Full
+ranks at the same level as B2, 0.006 below it (Holm $p = 0.54$), and the
+interval places any true difference within roughly 0.03 of zero.
+% 5,000: the smallest p in eval/final/results.json is 1/5001 (0.00019996).
+
+\begin{table}[!htb]
+\caption{Final comparison on the 60 test queries}
+\label{tab:final}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\hline
+\textbf{System} & \textbf{nDCG@10} & \textbf{P@10} & \textbf{MRR} \\
+\hline
+\multicolumn{4}{l}{\textit{Both directions (60 queries)}} \\
+B1+ & 0.676 & 0.207 & 0.401 \\
+B2 & 0.853 & 0.395 & 0.640 \\
+Full & 0.847 & 0.377 & 0.633 \\
+B2 $-$ B1+ & \multicolumn{3}{l}{$+0.177$ $[+0.128, +0.231]$, $p < 0.001$} \\
+Full $-$ B2 & \multicolumn{3}{l}{$-0.006$ $[-0.025, +0.012]$, $p = 0.54$} \\
+\hline
+\multicolumn{4}{l}{\textit{Resume to posting (30 queries)}} \\
+B1+ & 0.709 & 0.253 & 0.541 \\
+B2 & 0.837 & 0.427 & 0.646 \\
+Full & 0.821 & 0.393 & 0.632 \\
+B2 $-$ B1+ & \multicolumn{3}{l}{$+0.127$ $[+0.073, +0.184]$, $p < 0.001$} \\
+Full $-$ B2 & \multicolumn{3}{l}{$-0.015$ $[-0.036, +0.006]$, $p = 0.17$} \\
+\hline
+\multicolumn{4}{l}{\textit{Posting to resume (30 queries)}} \\
+B1+ & 0.643 & 0.160 & 0.262 \\
+B2 & 0.870 & 0.363 & 0.634 \\
+Full & 0.873 & 0.360 & 0.635 \\
+B2 $-$ B1+ & \multicolumn{3}{l}{$+0.227$ $[+0.150, +0.315]$, $p < 0.001$} \\
+Full $-$ B2 & \multicolumn{3}{l}{$+0.003$ $[-0.028, +0.035]$, $p = 0.86$} \\
+\hline
+\end{tabular}
+\par\vspace{2pt}
+{\footnotesize Gaps are in nDCG@10, with 95\% CI and Holm-corrected
+$p$.}
+\end{table}
+
+The gain from embeddings is largest for posting queries (0.227, against
+0.127 for resume queries), mostly because B1+ falls in the
+posting-to-resume direction while B2 rises slightly. A likely reason is
+that a posting query is ranked against all 28,779 resumes rather than
+5,000 postings (Section~VI-A), so more documents share words with the
+query without sharing its role, which is the failure of B1+ noted in
+Section~\ref{sec:design}.
+
+Full and B2 are level in both directions, and neither directional gap is
+significant. This is consistent with the confirmation check ($-0.010$,
+Section~\ref{sec:finalconfig}) and the selection set ($-0.009$,
+Table~\ref{tab:design}), and much smaller than the loss in the
+preliminary run. This parity can be explained by what the cluster line
+adds. The ten clusters are broad skill areas (Section~IV-C), so
+documents of one role tend to share the same few area names, and the
+embedding of their skills already captures much of this role-level
+grouping. As a result, the line is largely redundant for ranking.
+Furthermore, skills outside the 1,000 (34.9\% of resume and 48.6\% of
+posting skill mentions) do not enter the line, and the judges weigh a
+matching role more than the listed skills (Section~VI-B), so a gain at
+the skill level may not appear in nDCG@10.
+
+Overall, in answer to our research question (Section~II), the
+corpus-generated taxonomy performs on par with the embedding baseline in
+ranking, with no significant difference in either direction, while both
+embedding systems rank clearly above keyword matching. The contribution
+of the taxonomy lies instead in the explanations, where it supplies the
+related skills (Section~IV-F), and in the dot plot of candidate skills
+(Section~VII), neither of which nDCG@10 measures.
+
+\subsubsection{Human Check}
+
+The two authors agreed on 226 of the 400 pairs (56.5\%), with
+$\kappa = 0.288$ (95\% CI $[0.122, 0.452]$) and a quadratic-weighted
+$\kappa$ of 0.446. This is fair agreement on the scale of
+\cite{landis1977kappa}, which reflects that graded relevance between a
+partial and a full match is subjective. The authors largely agreed on
+which pairs were unrelated, and differed mainly on where partial
+relevance ends and full relevance begins.
+
+Each judge agreed with the authors at a level similar to, or slightly
+above, the agreement between the authors, with a mean member-judge
+$\kappa$ of 0.352. Since neither this mean nor the author agreement
+reaches 0.6, the fallback rule (Section~VI-C) classifies the task as
+subjective, so the rubric was not revised and both label sources are
+reported. The final min-of-two label agrees with each author
+($\kappa = 0.413$ and 0.440) more closely than the authors agree with
+each other, since its 124 label-2 pairs fall between the authors' 200
+and 108.
+
+\begin{table}[!htb]
+\caption{nDCG@10 under each label source on the human set}
+\label{tab:human}
+\centering
+\footnotesize
+\begin{tabular}{llccc}
+\hline
+\textbf{Labels} & \textbf{Direction} & \textbf{B1+} & \textbf{B2} &
+\textbf{Full} \\
+\hline
+Judges & Resume to posting & 0.740 & 0.821 & 0.814 \\
+ & Posting to resume & 0.624 & 0.914 & 0.913 \\
+Omar & Resume to posting & 0.719 & 0.839 & 0.807 \\
+ & Posting to resume & 0.715 & 0.906 & 0.896 \\
+Prathyush & Resume to posting & 0.715 & 0.775 & 0.784 \\
+ & Posting to resume & 0.548 & 0.781 & 0.791 \\
+\hline
+\end{tabular}
+\par\vspace{2pt}
+{\footnotesize 10 resume and 9 posting queries. Judges: min-of-two
+label.}
+\end{table}
+
+Table~\ref{tab:human} recomputes nDCG@10 on the 19 queries of the human
+set under each label source. Since these cover 19 of the 60 queries,
+they are compared with the judge rows of Table~\ref{tab:human} rather
+than with Table~\ref{tab:final}. B2 ranks above B1+ under every source
+in both directions, by 0.060 to 0.290, while Full and B2 stay within
+0.032 of each other and no Full minus B2 gap is significant (the
+largest has $p = 0.086$, uncorrected). The only change in order is that
+the second author's labels place Full slightly above B2, so Kendall's
+$\tau$ against the judge order is $1/3$ in each direction, while the
+first author's order agrees fully ($\tau = 1$). With about ten queries
+per direction, these values are descriptive only.
+
+In summary, the order of the systems that matters for our conclusions
+holds under every label source: B2 and Full rank above B1+. The
+boundary between labels 1 and 2 is subjective for this task, and the
+gap between Full and B2 is smaller than the effect of changing the
+labeler, so the two systems are best read as level.

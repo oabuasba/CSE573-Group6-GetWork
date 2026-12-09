@@ -1,0 +1,186 @@
+% Draft v1 of the final-configuration and results parts of Section VI
+% (Evaluations). Body only; replaces the line
+% "% TODO: Results (final test comparison and human check findings)".
+% Sources: eval/final/{leaderboard.md,results.json,run.json,topk.json},
+% eval/plus/experiments/confirm_test/{leaderboard.md,results.json},
+% eval/human_eval/{human_report.md,human_agreement.json,human_set.json}.
+\subsection{Final Configuration}
+
+The final comparison uses one tree rebuilt from scratch on all 37,195
+structured records (28,779 resumes and 8,416 postings), with the top
+1,000 skills and $k$-means at $k = 10$ (Section~IV). Full is written in
+the summary format, B2 lists the skills in record order, and B1+ keeps
+the default weights of 0.7, 0.15 and 0.15. The pairs are labeled by
+\texttt{gemma4-31b-it} and \texttt{granite41-30b} under the minimum-of-two
+rule (Section~VI-B). The 60 pinned test queries pool 1,293 distinct
+pairs. One pair appears in the pools of two queries, a resume query and
+a posting query, so the per-query pools sum to 1,294.
+
+The test queries were used more than once. The preliminary run used them
+(Section~VI-F), and the judge pair was chosen on their pairs from the
+earlier build (Section~VI-B). After the formats were chosen on the
+selection set, they were checked once on the test queries, with the
+trees of the earlier build and the final judge pair. In that check, Full
+in the summary format scored 0.010 nDCG@10 below B2 in record order
+(95\% CI $[-0.025, +0.005]$, Holm $p = 0.23$). The final run followed,
+with no further changes.
+
+\subsection{Results}
+
+\subsubsection{Final Comparison}
+
+Table~\ref{tab:final} gives the three systems on the 60 test queries.
+Both embedding systems rank far above B1+. Over both directions, B2
+leads B1+ by 0.177 nDCG@10 (95\% CI $[0.128, 0.231]$, Holm $p < 0.001$),
+and it nearly doubles P@10, from 0.207 to 0.395. Conversely, Full and B2
+are almost level. Full is 0.006 below B2 (95\% CI $[-0.025, 0.012]$,
+Holm $p = 0.54$), and the interval places any true difference within
+roughly 0.03 of zero. The p-values are Holm-corrected over the two
+comparisons against B2 within each direction (Section~VI-D), and the
+randomization tests used 5,000 resamples.
+% 5,000: the smallest p in eval/final/results.json is 1/5001 (0.00019996).
+
+\begin{table}[!htb]
+\caption{Final comparison on the 60 test queries}
+\label{tab:final}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\hline
+\textbf{System} & \textbf{nDCG@10} & \textbf{P@10} & \textbf{MRR} \\
+\hline
+\multicolumn{4}{l}{\textit{Both directions (60 queries)}} \\
+B1+ & 0.676 & 0.207 & 0.401 \\
+B2 & 0.853 & 0.395 & 0.640 \\
+Full & 0.847 & 0.377 & 0.633 \\
+B2 $-$ B1+ & \multicolumn{3}{l}{$+0.177$ $[+0.128, +0.231]$, $p < 0.001$} \\
+Full $-$ B2 & \multicolumn{3}{l}{$-0.006$ $[-0.025, +0.012]$, $p = 0.54$} \\
+\hline
+\multicolumn{4}{l}{\textit{Resume to posting (30 queries)}} \\
+B1+ & 0.709 & 0.253 & 0.541 \\
+B2 & 0.837 & 0.427 & 0.646 \\
+Full & 0.821 & 0.393 & 0.632 \\
+B2 $-$ B1+ & \multicolumn{3}{l}{$+0.127$ $[+0.073, +0.184]$, $p < 0.001$} \\
+Full $-$ B2 & \multicolumn{3}{l}{$-0.015$ $[-0.036, +0.006]$, $p = 0.17$} \\
+\hline
+\multicolumn{4}{l}{\textit{Posting to resume (30 queries)}} \\
+B1+ & 0.643 & 0.160 & 0.262 \\
+B2 & 0.870 & 0.363 & 0.634 \\
+Full & 0.873 & 0.360 & 0.635 \\
+B2 $-$ B1+ & \multicolumn{3}{l}{$+0.227$ $[+0.150, +0.315]$, $p < 0.001$} \\
+Full $-$ B2 & \multicolumn{3}{l}{$+0.003$ $[-0.028, +0.035]$, $p = 0.86$} \\
+\hline
+\end{tabular}
+\par\vspace{2pt}
+{\footnotesize Gaps are in nDCG@10, with 95\% CI and Holm-corrected
+$p$.}
+\end{table}
+
+The gain from embeddings is larger when ranking resumes for a posting
+(0.227) than postings for a resume (0.127). Most of this comes from
+B1+, which falls from 0.709 to 0.643 nDCG@10 and from an MRR of 0.541 to
+0.262 in the posting-to-resume direction, while B2 scores 0.837 and
+0.870. One likely reason is the candidate set. A posting query is
+ranked against all 28,779 resumes, rather than the 5,000 postings that a
+resume query is ranked against (Section~VI-A), so more documents share
+words with the query without sharing its role, which is the failure of
+B1+ noted in Section~VI-F. We did not test this directly.
+
+Full is level with B2 in both directions. It is 0.015 below B2 for resume
+queries and 0.003 above it for posting queries, and neither gap is
+significant. This is consistent with the confirmation check above
+($-0.010$) and the selection set ($-0.009$, Table~\ref{tab:design}),
+and it is much smaller than the loss of 0.037 and 0.036 in the
+preliminary run, which came mainly from the header format and the
+grouped order of B2 (Section~VI-F). Several features of the design
+likely limit what the cluster line can add. The ten clusters are broad
+(silhouette 0.074), so documents of one role tend to share the same few
+area names, which the embedding of their skills already reflects.
+Skills outside the 1,000 add nothing to the line, and these cover 34.9\%
+of resume and 48.6\% of posting skill mentions (Section~IV-B).
+Furthermore, the judges reward a matching role more than the listed
+skills (Section~VI-B), so a gain at the skill level may not appear in
+nDCG@10.
+
+Overall, the answer to our research question (Section~II) is no. Adding
+the corpus-generated taxonomy to the document text did not rank matches
+better than embedding matching without it, in either direction, while
+both embedding systems ranked far better than keyword matching. The
+taxonomy still supplies the related skills in each explanation
+(Section~IV-E), but this role is not measured by nDCG@10.
+
+\subsubsection{Human Check}
+
+The two authors agreed on 226 of the 400 pairs (56.5\%), with
+$\kappa = 0.288$ (95\% CI $[0.122, 0.452]$) and a quadratic-weighted
+$\kappa$ of 0.446. This is fair agreement on the scale of
+\cite{landis1977kappa}, well below the target of 0.6. The disagreements
+are not symmetric. Of the 174 pairs labeled differently, 124 were
+labeled 2 by the first author (Omar) and 1 by the second (Prathyush),
+against 36 the other way. The first author gave a label of 2 to 200
+pairs and the second to 108, while both gave a label of 0 to about the
+same number (43 and 45). The two authors therefore agreed on which pairs
+were unrelated but drew the line between partially relevant and
+relevant at different places.
+
+Each judge agreed with the authors at a level similar to, or slightly
+above, the agreement between the authors. Against the first and
+second author, \texttt{gemma4-31b-it} reached $\kappa = 0.377$ and
+0.254, and \texttt{granite41-30b} reached 0.386 and 0.393. The fallback rule (Section~VI-C) uses the mean of these
+four member-judge values, 0.352, which is below 0.6, as is the author
+agreement of 0.288. The rule therefore classifies the task as
+subjective, so the rubric was not revised and both label sources are
+reported. It is also worth noting that the final min-of-two label agrees
+with each author more closely than either judge does ($\kappa = 0.413$
+and 0.440, mean 0.426). This occurs because the final label gives a 2 to
+124 pairs, between the 200 and 108 of the two authors, but this value is
+not the one the rule tests.
+
+\begin{table}[!htb]
+\caption{nDCG@10 under each label source on the human set}
+\label{tab:human}
+\centering
+\footnotesize
+\begin{tabular}{llccc}
+\hline
+\textbf{Labels} & \textbf{Direction} & \textbf{B1+} & \textbf{B2} &
+\textbf{Full} \\
+\hline
+Judges & Resume to posting & 0.740 & 0.821 & 0.814 \\
+ & Posting to resume & 0.624 & 0.914 & 0.913 \\
+Omar & Resume to posting & 0.719 & 0.839 & 0.807 \\
+ & Posting to resume & 0.715 & 0.906 & 0.896 \\
+Prathyush & Resume to posting & 0.715 & 0.775 & 0.784 \\
+ & Posting to resume & 0.548 & 0.781 & 0.791 \\
+\hline
+\end{tabular}
+\par\vspace{2pt}
+{\footnotesize 10 resume and 9 posting queries. Judges: min-of-two
+label.}
+\end{table}
+
+Table~\ref{tab:human} recomputes nDCG@10 on the 19 queries of the human
+set under each label source. B2 ranks above B1+ under every source in
+both directions, by 0.060 to 0.290. Full and B2 stay within 0.032 of
+each other in every case, and no Full minus B2 gap is significant (the
+largest, $-0.032$ under the first author's labels for resume queries,
+has $p = 0.086$, uncorrected). The only change in order is between these two
+systems. The second author's labels place Full 0.009 and 0.010 above B2,
+so Kendall's $\tau$ between the judge order and the second author's
+order is $1/3$ in each direction, while the judge order and the first
+author's order agree fully ($\tau = 1$). These values come from about
+ten queries per direction, so their intervals are wide and they are
+descriptive only. The pools of the human set are the pools of the final
+run for those 19 queries, but the values cover 19 of the 60 queries and
+are therefore not directly comparable with Table~\ref{tab:final}. The
+judge rows of Table~\ref{tab:human} give the comparison on the same
+queries.
+
+In summary, the target of $\kappa \geq 0.6$ was not reached, even
+between the two authors, which indicates that the distinction between
+labels 1 and 2 is subjective for this task. Regardless, the order of the
+systems that matters for our conclusions holds under every label
+source: B2 and Full rank above B1+. The gap between Full and B2 is
+smaller than the effect of changing the labeler. A clearer rubric for
+label 2, or labels from more annotators, would be needed before
+a gap of this size could be resolved.

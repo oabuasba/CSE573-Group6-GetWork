@@ -1,0 +1,53 @@
+The web app serves both search directions from one interface, using
+the same three systems as the evaluation, so a job seeker and a
+recruiter see rankings produced by the same scoring. Its React front
+end, built with Vite, is served by the FastAPI process of Section~IV-E. The home page [Fig.~\ref{fig:homepage}] leads to one
+input page per direction, and both directions then follow the same
+path: the parsed record, the ranked results with explanations and a
+chat. We show the posting-to-resume direction (finding candidates for a
+job posting), since only it includes the dot plot. A posting can be
+pasted with an optional job title, entered in a form, loaded from a
+.txt or .md file or picked from the corpus examples
+[Fig.~\ref{fig:candidate_upload}]. The user also chooses the
+number of results (5, 10 or 20) and the ranking method (Full, B2 or
+B1+), which allows the comparison of Section~VI to be repeated on a
+single query.
+
+The submitted document is shown as the structured record it was
+read into [Fig.~\ref{fig:understood}], with its title, level, years of
+experience and skills grouped under their cluster names. This lets the
+user check what the system understood before trusting the ranking. For example, this posting places MongoDB under Distributed
+Systems, which affects which resume skills can count as related. Each
+result card [Fig.~\ref{fig:rank1}] gives the similarity score and
+the rule-based explanation of Section~IV-F, with shared, related and
+missing skills.
+
+The visualization component is a dot plot drawn above the results of
+a candidate search [Fig.~\ref{fig:easy-med-hard}]. Rows are the returned candidates
+in rank order, not re-sorted by the number of matched skills. Columns
+are the posting's skills, grouped as Easy, Medium and Hard, followed by
+Unrated for skills outside the rated list. Each dot marks a skill as
+shared, related or missing, using three shapes as well as colors. The
+levels come from an offline step in which an LLM (deepseek-v4-1-flash)
+rated the 1,000 taxonomy skills, one call per cluster, by the typical
+time needed to reach working proficiency. This gave 433 easy, 506
+medium and 61 hard skills. The levels are for display only and never
+feed the ranking. The plot compares several candidates
+across all the posting's skills and separates gaps in hard skills from
+gaps in easy ones. In
+Fig.~\ref{fig:easy-med-hard}, the fourth candidate shares 9 of the 17
+skills, one more than the first, but misses 6, including Azure and Google Cloud Platform in the Hard group,
+whereas the first candidate misses none. However, the levels
+are unvalidated LLM judgments, since the 50-skill
+spot-check sample has not yet been labeled by the authors.
+% TODO: confirm; update if the spot-check in
+% artifacts_final/difficulty/spotcheck.csv is completed before submission
+
+Each result can be opened in a chat [Fig.~\ref{fig:chat}], which
+places the agent of Section~IV-F next to the result card, with a
+notice that the assistant can be wrong. However, the
+home page states that chat answers are checked against both documents
+before they are shown. This overstates the check, since the
+reply is not checked and skills it names that appear in neither
+document are only logged (Section~IV-F). This text needs to be
+corrected in the app.

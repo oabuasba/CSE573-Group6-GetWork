@@ -1,0 +1,37 @@
+% Draft v1 of the AI-use disclosure and the Abstract.
+% Replaces the whole abstract block of conference_101719.tex (the
+% \begin{abstract}, the "% TODO: Abstract (1 pt)" line and \end{abstract}),
+% directly after \maketitle, since the disclosure must sit before
+% \begin{abstract}.
+\noindent{\footnotesize\textit{Disclosure: Claude Code (Anthropic), an AI
+coding assistant, was used in generating the codebase and in drafting
+this report.}}
+\vspace{4pt}
+
+\begin{abstract}
+Job seekers and recruiters often name the same skill in different
+words, so keyword matching gives a related skill, such as Vue for a
+posting that asks for React, the same zero credit as an unrelated one.
+We present GetWork, a framework that matches resumes and job postings in
+both directions. It builds a skill taxonomy by
+clustering the embeddings of the 1,000 most frequent skills from two
+public corpora, and adds the cluster names of each document to its
+embedded text. We compare a keyword baseline (B1+), an embedding
+baseline without the taxonomy (B2) and the full system (Full) on 60 test
+queries, with relevance labels from two LLM judges and a human check of
+400 pairs by both authors. B2 leads B1+ by 0.177 nDCG@10, while Full
+scores 0.006 below B2, a gap that is not significant. The authors agreed
+only at $\kappa = 0.288$, but both embedding systems ranked above B1+
+under the judges and under each author's labels. Overall, embeddings
+improve ranking substantially, while the cluster line does not. The
+taxonomy instead supplies the related skills in each match explanation
+and in a dot plot of candidate skills, roles that nDCG@10 does not
+measure.
+\end{abstract}
+
+% Proposed keywords. The paper currently has no IEEEkeywords block (it was
+% removed from the template); uncomment to add one after the abstract.
+% \begin{IEEEkeywords}
+% job matching, skill taxonomy, text embeddings, clustering,
+% information retrieval, LLM relevance judgments
+% \end{IEEEkeywords}

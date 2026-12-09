@@ -1,0 +1,215 @@
+% Draft v1 of Section IV (System Architecture & Algorithms). Body only; the
+% \section line is in the main file. Needs \usepackage{tikz} and
+% \usetikzlibrary{positioning,fit} in the preamble.
+
+\subsection{Overview}
+
+GetWork runs in two phases [Fig.~\ref{fig:pipeline}]. The build phase
+runs once over the corpus and writes each result to disk as an artifact.
+Each artifact records the versions of its inputs, and a later stage
+refuses inputs whose versions disagree, so a document labeled with one
+taxonomy is never ranked against documents labeled with another. The
+query phase loads these artifacts and serves both directions with the
+same scoring function. Shaded boxes in Fig.~\ref{fig:pipeline} call an
+LLM. The results in this paper come from one tree rebuilt from scratch
+on all 37,195 structured records (28,779 resumes and 8,416 postings).
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  stage/.style={draw, rounded corners=2pt, align=center,
+    minimum width=2.45cm, minimum height=0.72cm, inner sep=2pt},
+  llm/.style={stage, fill=black!10},
+  arr/.style={-latex, thick},
+  phase/.style={draw, dashed, rounded corners=3pt, inner sep=4pt},
+  node distance=0.45cm and 0.32cm]
+\node[stage] (pre) {Preprocessing};
+\node[llm, right=of pre] (str) {LLM\\structuring};
+\node[stage, right=of str] (ali) {Alias\\normalization};
+\node[stage, below=of ali] (emb) {Skill\\embedding};
+\node[stage, left=of emb] (clu) {Clustering\\($k$-means)};
+\node[llm, left=of clu] (nam) {Cluster\\naming};
+\node[stage, below=of nam] (ass) {Cluster\\assignment};
+\node[stage, right=of ass] (doc) {Document text\\and embedding};
+\node[stage, right=of doc] (art) {Artifacts};
+\node[stage, below=0.95cm of ass] (web) {Web app\\(FastAPI, React)};
+\node[stage, right=of web] (ret) {Two-way\\retrieval};
+\node[llm, right=of ret] (exp) {Explanation\\and agent};
+\draw[arr] (pre) -- (str);
+\draw[arr] (str) -- (ali);
+\draw[arr] (ali) -- (emb);
+\draw[arr] (emb) -- (clu);
+\draw[arr] (clu) -- (nam);
+\draw[arr] (nam) -- (ass);
+\draw[arr] (ass) -- (doc);
+\draw[arr] (doc) -- (art);
+\draw[arr] (web) -- (ret);
+\draw[arr] (ret) -- (exp);
+\draw[arr] (art) -- (ret);
+\node[phase, fit=(pre)(ali)(ass)(art)] (build) {};
+\node[phase, fit=(web)(exp)] (query) {};
+\node[anchor=south west, font=\scriptsize\itshape, inner sep=1pt]
+  at (build.north west) {Build phase (runs once)};
+\node[anchor=north west, font=\scriptsize\itshape, inner sep=1pt]
+  at (query.south west) {Query phase (per request)};
+\end{tikzpicture}
+\caption{GetWork pipeline}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Structuring and Skill Normalization}
+
+An LLM first converts each filtered document into a fixed schema
+(Section~V). We use the model served as \texttt{qwen38-27b} on ASU
+Voyager, an OpenAI-compatible service, with temperature 0, reasoning
+disabled and a strict JSON response schema.
+% TODO: confirm the full public name of qwen38-27b and a citation for it
+Skills are stored as written. The alias table then maps each spelling to
+a canonical skill in three layers. First, every spelling is reduced to a
+normalized key by Unicode NFKC normalization, whitespace collapsing,
+case folding and removal of trailing punctuation only, so that .NET, C++
+and C\# keep their symbols. Spellings with the same key form one group,
+shown under its most frequent form. Second, a reviewed list of 59
+version families folds versioned spellings into the product name (e.g.,
+Windows~7 and Windows Server 2008 R2 to Windows). Only listed products
+fold, since stripping all trailing numbers would also merge distinct
+skills such as EC2 or ISO 27001. Third, 38 curated pairs (e.g., k8s to
+Kubernetes) override both layers. Lookup is an exact match on the key.
+On the final corpus, the table maps 172,609 raw forms to 144,220 keys,
+which reduces the distinct skills of resumes from 153,247 to 123,955 and
+of postings from 30,673 to 26,351.
+
+\subsection{Skill Taxonomy}
+
+The taxonomy covers the 1,000 canonical skills with the highest document
+frequency across both corpora (counted once per document, in at least
+two documents). These account for 63.8\% of all skill mentions, out of
+139,916 distinct skills. Each skill is embedded on its own with
+Qwen3-Embedding-8B \cite{zhang2025qwen3embedding} through the Voyager
+embeddings API, giving a 4,096-dimensional vector that we normalize to
+unit length.
+
+The vectors are reduced to five dimensions with UMAP
+\cite{mcinnes2018umap} (15 neighbors, cosine metric), and 29
+configurations are clustered with scikit-learn
+\cite{pedregosa2011sklearn}: 18 of DBSCAN \cite{ester1996dbscan}, five
+of HDBSCAN \cite{campello2013hdbscan} and six of $k$-means with $k$ from
+10 to 60.
+% TODO: cite k-means (Lloyd 1982 or MacQueen 1967); no key in the proposal
+Each is scored by its noise fraction and its mean silhouette
+\cite{rousseeuw1987silhouette}, computed with cosine distance in the
+original space over clustered skills only. The automatic rule (highest
+silhouette with at most 30\% noise) selects DBSCAN with 35 clusters and
+a silhouette of 0.20, but it labels 27.3\% of the skills as noise. We
+instead select $k$-means with $k = 10$ by hand, the setting of our
+earlier, smaller tree, in which 30 clusters ranked no better than 10.
+% TODO: confirm the recorded reason for choosing k=10 over the automatic pick
+Its silhouette is lower (0.074), but every skill receives a cluster,
+with sizes from 31 to 164 skills. The low value indicates that the skill
+space has no sharp boundaries, so the clusters are best read as broad
+skill areas.
+
+The same LLM names each cluster from its 25 most frequent skills. A
+deterministic check rejects a name that is a member skill or a list of
+members, and the model retries with the reason, at most three times. A
+fit review then rewrites names that the model judges a poor description
+of the cluster's 10 most frequent skills, and an overlap review renames
+names that are easy to confuse. The fit review rewrote 4 of the 10 names
+(e.g., Desktop Applications became Microsoft and Adobe Suites). These
+reviews are performed by a model, not by a human.
+
+Each document skill is then assigned to its cluster by direct lookup.
+Skills outside the 1,000 go to an Other group without an LLM call, so
+they still count for exact matches but earn no partial credit. This
+lookup-only mode needs no model calls and is reproducible, but it limits
+coverage, since 34.9\% of resume skill mentions and 48.6\% of posting
+skill mentions fall under Other.
+
+\subsection{Document Representation}
+
+Each document is written as short labeled text. B2 uses three lines:
+the title, the experience level and the skills in the order the LLM
+returned them. Full adds one line that names each cluster in the
+document with its number of skills, ordered by count, with Other left
+out. For example, one posting is written for Full as
+\begin{center}
+\begin{minipage}{0.95\columnwidth}
+\footnotesize
+\texttt{Title: Software Support Specialist}\\
+\texttt{Level: Entry level}\\
+\texttt{Skills: PHP, JavaScript, Web Development,}\\
+\texttt{\hspace*{1em}Spanish, Portuguese}\\
+\texttt{Skill areas: Front-end Development (2),}\\
+\texttt{\hspace*{1em}Server-Side Programming (1)}
+\end{minipage}
+\end{center}
+and for B2 without the last line. B2 and Full therefore differ only in
+the cluster line. B2 keeps the skills in record order, since sorting
+them by cluster would leak part of the taxonomy into the baseline.
+
+The level uses the six-level LinkedIn scale plus Not specified. A
+posting keeps its listed level when given (6,041 of 8,416) and otherwise
+derives it from the minimum years required. A resume always derives its
+level from the total years of experience: under 2 years is Entry level,
+2 to under 5 is Associate, and 5 or more is Mid-Senior level. Because
+Internship, Director and Executive are never derived, resume levels are
+coarser than posting levels.
+
+Both texts of every document are embedded with the same
+Qwen3-Embedding-8B model, without an instruction prefix, giving 74,390
+unit-length vectors of 4,096 dimensions. Resumes and postings share one
+model and one format, and thus one embedding space.
+
+\subsection{Two-Way Retrieval}
+
+Since every vector has unit length, cosine similarity reduces to an
+inner product, and the scores are $S = \hat{R}\hat{J}^{\top}$ for the
+28,779 resume vectors $\hat{R}$ and the 8,416 posting vectors $\hat{J}$.
+The top-$k$ postings for a resume are the largest entries of its row,
+and the top-$k$ resumes for a posting those of its column. We compute
+this exactly with NumPy in blocks of 512 query rows, with $k = 10$ for
+all three systems in both directions.
+
+B1+ scores each pair with the components of Section~II as
+\begin{equation}
+s_{\mathrm{B1+}} = 0.7\,J_{\mathrm{skill}} + 0.15\,J_{\mathrm{title}}
+  + 0.15\,L,
+\end{equation}
+where $J_{\mathrm{skill}}$ is the Jaccard similarity of the normalized
+skill keys, $J_{\mathrm{title}}$ that of the lower-cased title words
+without 11 stop words, and $L = 1 - |\Delta|/5$ for a difference of
+$|\Delta|$ steps on the six-level scale (0.5 when a level is Not
+specified). Five other weightings were tested on a
+separate set of selection queries, and the best raised nDCG@10 by only
+0.005 (not significant), so these defaults were kept.
+
+The web app (Section~VII) serves the query phase as a local FastAPI
+process. A new document is structured by the LLM if given as free text,
+assigned to clusters by lookup only, written in the format of the tree,
+embedded with the same model and ranked against the stored vectors of
+the other side.
+
+\subsection{Explanations and Conversational Agent}
+
+The explanation shown with each match is rule-based. It compares the
+final skill sets of the pair by normalized key and lists (1) shared
+skills, (2) related skills, unmatched skills of the two documents in the
+same cluster other than Other (e.g., Vue.js on the resume and React on
+the posting, both in Front-end Development), and (3) missing posting
+skills with no shared or related counterpart. It also compares the two
+levels and lists shared title words. Since this evidence is computed
+from the records, every skill it names appears in one of the two
+documents.
+
+Follow-up questions go to a conversational agent built with LangGraph
+\cite{langgraph2024}, whose model is served by ASU Voyager and is, by
+default, the structuring model. The model calls four read-only tools
+(document skills, a comparison of two matches, a cluster lookup and the
+top matches of a document) through JSON actions, within 4 tool steps, 6
+model calls and 60 seconds. Code turns the two documents into facts
+placed in the prompt, and the model replies in plain text of at most
+4,000 characters. The reply is not checked before it is shown, and
+skills it names that appear in neither document are only logged, so the
+agent can still introduce errors. It therefore supplements the displayed
+explanation but does not write it.

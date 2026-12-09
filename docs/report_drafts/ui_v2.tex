@@ -1,0 +1,86 @@
+% Shorter UI section (v2) for docs/overleaf/conference_101719.tex.
+% Replaces everything from line 855, "\section{UI / Visualization Interface Designs}",
+% through line 965, the "\end{figure}" of fig:chat. It stops before, and does not
+% include, the "\FloatBarrier" on line 967 that precedes
+% "\section{Division of Work and Team Members' Contributions}" on line 968.
+% Only the prose and caption text change; labels, figure environments,
+% \includegraphics lines and widths are unchanged.
+
+\section{UI / Visualization Interface Designs}
+\label{sec:ui}
+The web app serves both search directions from one interface and uses
+the same three systems as the evaluation. Its React front end, built
+with Vite, is served by the FastAPI process of Section~IV-E. The visual
+design follows the public ASU brand guide, implemented as hand-written
+CSS with no ASU logos or code: maroon (\#8C1D40) for the home page
+banner, primary buttons and links, gold (\#FFC627) for the main action
+buttons, the current-page marker and shared skills, and the Arial type
+stack. On the input page, the user chooses the ranking method (Full,
+B2 or B1+) and the number of results (5, 10 or 20). The figures follow
+the posting-to-resume path, finding candidates for a job posting. The
+resume-to-posting path is the same process, except that the dot plot is
+drawn only for candidate searches.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{figures/homepage.png}
+\caption{Home page in the maroon and gold theme, with entry points for
+finding jobs for a resume and candidates for a posting, and the four
+steps from a document to a ranked list.}
+\label{fig:homepage}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{figures/candidate_upload.png}
+\caption{Input page for finding candidates. A posting can be pasted
+with an optional job title, entered in a form, loaded from a .txt or
+.md file or picked from the corpus examples, and the number of results
+and the ranking method can be chosen.}
+\label{fig:candidate_upload}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{figures/understood.png}
+\caption{Structured record of the submitted posting, with its title,
+level, years of experience and skills grouped under their cluster
+names, so the user can check what was understood before trusting the
+ranking. Here, MongoDB falls under Distributed Systems, which sets the
+resume skills that can count as related.}
+\label{fig:understood}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{figures/rank1.png}
+\caption{Top-ranked candidate, with its similarity score and the
+rule-based explanation of Section~IV-F. Shared skills are marked with a
+check, related skills are listed under the cluster they share with the
+posting, and missing skills are listed when present (this candidate
+has none).}
+\label{fig:rank1}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{figures/easy-med-hard.png}
+\caption{Dot plot shown above the results of a candidate search. Rows
+are candidates in rank order and columns are the posting's skills,
+grouped as Easy, Medium, Hard or Unrated by an offline LLM rating of
+the 1,000 taxonomy skills; the levels are for display only and never
+affect ranking. Dots mark shared (filled), related (half-filled) or
+missing (dashed) skills by shape and color. The fourth candidate shares
+9 of 17 skills, one more than the first, but misses 6, including Azure
+and Google Cloud Platform in Hard, whereas the first misses none.}
+\label{fig:easy-med-hard}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{figures/chat.png}
+\caption{Chat opened on one match, placing the conversational agent of
+Section~IV-F (left) next to the result card (right). A notice below the
+input states that the assistant can be wrong.}
+\label{fig:chat}
+\end{figure}

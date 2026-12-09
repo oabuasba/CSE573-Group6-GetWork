@@ -1,0 +1,94 @@
+Searching for a job and filling a position are two sides of the same
+matching problem. Candidates must sift through large volumes of postings
+to find the ones they qualify for, while recruiters must screen large
+applicant pools to find the candidates who best meet their requirements.
+Both tasks are difficult because resumes and job postings often describe
+the same skills using different vocabulary. A posting that requires
+React experience and a resume that lists single-page applications built
+in Vue describe closely related work, yet share few keywords. When a
+matching system misses this relation, qualified candidates may not be
+shown to the recruiter, and the candidate may not be shown a posting they
+could fill.
+
+Existing approaches address this problem in two main ways. Keyword-based
+screening, common in applicant tracking systems, scores candidates by
+their exact term overlap with the posting. This approach is transparent,
+but gives no credit to related skills and can screen out qualified
+applicants whose resumes do not match the exact terms of the posting
+\cite{fuller2021hidden}. Conversely, embedding-based approaches represent
+each document as a vector and capture semantic similarity beyond exact
+terms \cite{lavi2021consultantbert}. However, a single document vector
+makes it difficult to explain why a match was made, and most job
+recommender systems are built for only one direction of the search,
+recommending either jobs to candidates or candidates to recruiters,
+although the reciprocal nature of the problem has been identified as
+important \cite{deruijt2021review}.
+
+To address these limitations, we present GetWork, a two-way matching
+framework for software engineering and adjacent IT fields. Given a
+resume, the system returns the top-$k$ most relevant job postings; given
+a job posting, it returns the top-$k$ most relevant candidates. Rather
+than relying on exact keywords alone, we derived a skill taxonomy
+directly from the corpus by clustering the embeddings of the 1,000 most
+frequent skills. Each document's skills are then grouped under their
+cluster names before the document is embedded, so that related skills
+(e.g., React and Vue, when they fall in the same cluster) share a label
+and are brought closer together in the matching space, giving them
+partial credit. Each match is shown with an explanation that separates
+the shared skills, the related skills from the same cluster, and the
+missing skills, and a conversational agent answers follow-up questions
+about the match. We built the full pipeline on 28,779 resumes and 8,416
+job postings and made it available through a web application.
+
+With this framework, we aimed to answer the following question: does
+structuring resumes and job postings around a corpus-generated skill
+taxonomy improve two-way matching quality over both keyword-based
+matching and embedding-based matching without the taxonomy, while
+producing explanations that candidates and recruiters can act on?
+
+To answer it, we compared three systems with matched inputs in both
+directions. The keyword baseline (B1+) combines the Jaccard similarity
+of the two skill sets with title overlap and a seniority match. The
+embedding baseline (B2) embeds the same title, level and skill text
+without cluster labels, and the full system (Full) adds the cluster
+labels. Thus, B1+ against B2 isolates the effect of the embeddings, and
+B2 against Full isolates the effect of the taxonomy. Relevance was
+labeled by two LLM judges from different model families on the pooled
+top-10 results of 60 test queries (30 per direction)
+\cite{voorhees2005trec,thomas2024llmrel}, and both authors independently
+labeled 400 pooled pairs as a human check of the judge labels. Both
+embedding systems ranked better than the keyword baseline, with an
+nDCG@10 \cite{jarvelin2002ndcg} of 0.853 for B2 and 0.847 for Full,
+compared to 0.676 for B1+. However, the taxonomy did not improve ranking
+quality, as the difference between Full and B2 was $-0.006$ (95\%
+confidence interval $[-0.025, 0.012]$, $p = 0.536$). One likely
+explanation is that the document embeddings already capture most of the
+relation between skills that the cluster labels encode, so on our data
+the taxonomy contributes more to how a match is explained than to how it
+is ranked. Further analysis is needed to determine whether this holds
+for corpora with a larger vocabulary gap between resumes and postings.
+
+Our contributions are as follows:
+\begin{itemize}
+\item A skill taxonomy generated from the corpus by clustering skill
+embeddings, which adapts to the vocabulary of the data without a
+curated ontology.
+\item A two-way matching pipeline that ranks postings for a resume and
+candidates for a posting from the same document vectors, and gives
+partial credit to related skills through cluster-labeled document text.
+\item Match explanations that separate shared, related and missing
+skills, together with a conversational agent for follow-up questions.
+\item A controlled evaluation against the B1+ and B2 baselines in both
+directions, using pooled LLM-judge labels and a 400-pair human check by
+both authors.
+\item A web application (FastAPI backend, React frontend) in which a
+user submits a resume or a posting, views the top-$k$ matches with their
+explanations, and chats with the agent.
+\end{itemize}
+
+The rest of the paper is organized as follows. Section II defines the
+problem and Section III reviews related work. Section IV describes the
+system architecture and algorithms, Section V the datasets, Section VI
+the evaluation, Section VII the user interface, Section VIII the
+division of work, and Section IX concludes.
+

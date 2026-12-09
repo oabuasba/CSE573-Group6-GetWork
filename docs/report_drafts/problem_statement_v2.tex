@@ -1,0 +1,40 @@
+We treat two-way matching as a ranking task. Let $R$ be a set of resumes
+and $P$ a set of job postings. Each document $d \in R \cup P$ is
+described by a title, an experience level and a skill set $S(d)$. Given
+a resume $r \in R$, the task is to return a ranked list of the top-$k$
+postings from $P$, and given a posting $p \in P$, the task is to return
+the top-$k$ resumes from $R$. Both directions use the same document
+representation and the same scoring function $s(r, p)$, so a pair
+receives one score whether it is reached from the resume or from the
+posting.
+
+Matching on exact skills is limited by vocabulary mismatch. A relevant
+pair can have little or no exact overlap $S(r) \cap S(p)$ when the two
+documents name related skills differently. As a result, a score built
+only on exact overlap gives a related skill the same zero credit as an
+unrelated one.
+
+The scope of the task is limited in four ways. First, the domain is IT
+work: the resumes cover ten IT occupations, and the postings are
+restricted to six IT job families. Second, the title, skills and years
+of experience are extracted from the free text of each document by an
+LLM, and the experience level is taken from the level listed in a
+posting or derived from those years. Third, the corpus is fixed, and
+every query is ranked against the same documents. Finally, the score
+uses only the skills, title and experience level. Factors such as
+salary, location and work type are therefore outside the task.
+
+A good match is one in which the candidate meets the requirements of the
+posting. Fit is rarely all or nothing, so relevance is graded: a pair is
+not relevant (0), partially relevant (1) or relevant (2), depending on
+how many of the required skills the resume shows and whether the role
+and seniority agree. Ranking quality is measured with the normalized
+discounted cumulative gain at rank 10 (nDCG@10) \cite{jarvelin2002ndcg},
+which rewards relevant results placed near the top of the list and gives
+partially relevant results part of the gain.
+
+The research question of this work is the following: does organizing
+resumes and postings around a skill taxonomy generated from the corpus
+rank matches better in both directions than keyword matching and
+embedding matching without the taxonomy? This question is tested in
+Section~VI.

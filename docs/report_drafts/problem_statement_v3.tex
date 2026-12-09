@@ -1,0 +1,45 @@
+We treat two-way matching as a ranking task. Let $R$ be a set of resumes
+and $P$ a set of job postings, where each document $d \in R \cup P$ is
+described by a title, an experience level and a skill set $S(d)$. Given
+a resume $r \in R$, the task is to return the top-$k$ postings from $P$,
+and given a posting $p \in P$, the top-$k$ resumes from $R$. Both
+directions use the same scoring function $s(r, p)$. The scope is limited
+to IT roles, and a pair is matched only on skills, title and experience
+level, so salary, location and work type are outside the task.
+
+The issue we address lies in how skills are compared. A relevant pair
+can have little or no exact overlap $S(r) \cap S(p)$ when the two
+documents name related skills differently. As a result, a score built
+only on exact overlap gives a related skill the same zero credit as an
+unrelated one. Our keyword baseline (B1+) represents this form of
+keyword matching, which is common in current practice. It combines the
+Jaccard similarity of the two skill sets, $|S(r) \cap S(p)| / |S(r) \cup
+S(p)|$, with title overlap and a seniority match. This captures skills
+named in the same words and agreement in role and level. However, B1+
+cannot give credit to related skills, so a resume that lists Vue gains
+nothing toward a posting that asks for React.
+
+We examine two systems that address this issue. The first (B2) follows
+the standard embedding approach: it writes the title, experience level
+and skills of each document as text, embeds that text, and ranks pairs
+by cosine similarity. Differently worded but related skills can then lie
+close together in the embedding space, although no explicit link between
+them is given. The second is the full system (Full), which is GetWork
+itself. It embeds the same text with the corpus-generated cluster label
+of each skill added, so related skills share an explicit label and earn
+partial credit. The same clusters also produce the explanation of each
+match, which lists shared, related and missing skills. Since each system
+differs from the previous one in one respect, B1+ against B2 isolates
+the effect of the embeddings, and B2 against Full isolates the effect of
+the taxonomy.
+
+The research question of this work is the following: does organizing
+resumes and postings around a skill taxonomy generated from the corpus
+rank matches better in both directions than keyword matching and
+embedding matching without the taxonomy? We answer it by comparing the
+three systems on the same queries in both directions. Each retrieved
+pair is labeled not relevant (0), partially relevant (1) or relevant
+(2), and ranking quality is measured with the normalized discounted
+cumulative gain at rank 10 (nDCG@10) \cite{jarvelin2002ndcg}, which
+gives partially relevant results part of the gain. This comparison is
+reported in Section~VI.

@@ -1,0 +1,11 @@
+% Moved from the Problem Statement (problem_statement_v1.tex) for use in
+% the Evaluations section.
+We compare three systems that receive the same inputs in both
+directions. The keyword baseline (B1+) combines the Jaccard similarity
+of the two skill sets, $|S(r) \cap S(p)| / |S(r) \cup S(p)|$, with title
+overlap and a seniority match. The embedding baseline (B2) embeds the
+same title, experience level and skill text without cluster labels and
+ranks by cosine similarity. The full system (Full) embeds the same text
+with the cluster label of each skill added. Since each system differs
+from the next in one respect, B1+ against B2 isolates the effect of the
+embeddings, and B2 against Full isolates the effect of the taxonomy.

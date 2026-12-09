@@ -1,0 +1,135 @@
+% Draft v1 of the design-experiments part of Section VI (Evaluations).
+% Body only. Sources: eval/preliminary_results/report.md,
+% eval/plus/README.md and eval/plus/experiments/{variants,fusion}/.
+% No final test-set numbers here; those belong to the results subsection.
+\subsection{Design Experiments}
+
+Before the final comparison, we tested a suite of design choices on the
+selection set of 50 resume and 50 posting queries. These experiments used
+the earlier tree (10,567 resumes, 8,416 postings, top 1,000 skills,
+$k = 10$). They were judged by the earlier pair of
+\texttt{gemma4-31b-it} and \texttt{llama4-maverick-17b} with the same
+min-of-two rule, so that every variant was labeled in the same way.
+Each variant was ranked in both directions, only unlabeled pooled pairs
+were judged, and its nDCG@10 was compared with one reference using the paired tests above,
+with the Holm correction applied over all variants of an experiment. The
+ideal ranking of nDCG@10 depends on the pool of every system in an
+experiment, so differences are compared within an experiment only.
+Table~\ref{tab:design} gives each variant against B2 in record order.
+
+\begin{table}[!htb]
+\caption{Design variants against B2 on the selection queries}
+\label{tab:design}
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\hline
+\textbf{Variant} & \textbf{$\Delta$nDCG@10} & \textbf{95\% CI} \\
+\hline
+\multicolumn{3}{l}{\textit{Text format (top 1,000, $k = 10$)}} \\
+Full, cluster headers (earlier) & $-0.056^{*}$ & $[-0.084, -0.030]$ \\
+Full, headers without Other & $-0.061^{*}$ & $[-0.088, -0.035]$ \\
+Full, skill areas first & $-0.019$ & $[-0.041, 0.000]$ \\
+Full, related skills added & $-0.013$ & $[-0.035, 0.008]$ \\
+Full, summary (chosen) & $-0.009$ & $[-0.026, 0.009]$ \\
+B2, grouped order (earlier) & $-0.028$ & $[-0.054, -0.005]$ \\
+\hline
+\multicolumn{3}{l}{\textit{Taxonomy size, header format}} \\
+Top 2,000, $k = 10$ & $-0.057^{*}$ & $[-0.081, -0.034]$ \\
+Top 3,000, $k = 10$ & $-0.064^{*}$ & $[-0.096, -0.034]$ \\
+Top 1,000, $k = 30$ & $-0.073^{*}$ & $[-0.101, -0.047]$ \\
+\hline
+\multicolumn{3}{l}{\textit{Taxonomy size, summary format}} \\
+Top 2,000, $k = 10$ & $-0.016$ & $[-0.035, 0.001]$ \\
+Top 3,000, $k = 10$ & $-0.019$ & $[-0.035, -0.002]$ \\
+Top 1,000, $k = 30$ & $-0.018$ & $[-0.035, -0.001]$ \\
+\hline
+\multicolumn{3}{l}{\textit{Score fusion}} \\
+B2 + Full summary (0.5/0.5) & $+0.001$ & $[-0.010, 0.012]$ \\
+\hline
+\end{tabular}
+\par\vspace{2pt}
+{\footnotesize Reference: B2 in record order, nDCG@10 0.815, both
+directions. $^{*}$Holm $p \leq 0.01$.}
+\end{table}
+
+\subsubsection{Preliminary Run}
+The first run compared the three systems on the 60 test queries of the
+earlier tree, judged by \texttt{gemma4-31b-it} and
+\texttt{llama4-maverick-17b} ($\kappa = 0.547$). B2 led B1+ by 0.117
+nDCG@10 when ranking postings for a resume and by 0.195 when ranking
+resumes for a posting ($p < 0.001$ in both), but Full fell below B2 by
+0.037 and 0.036 ($p = 0.097$ and $0.165$, uncorrected). Two features of
+that run made the Full minus B2 gap unclear. First, B2 listed
+the skills in Full's cluster order, so skills of one cluster sat next to
+each other and B2 received part of the taxonomy through word order. The
+substitution test showed this leak. In grouped order, the share of B2's
+original top 10 that stayed in the top 10 was 0.055 higher under a
+related swap than under an unrelated one, compared with 0.004 in record
+order. Second, Full inserted a cluster header before each group of
+skills, so its text differed from B2's in both the added
+names and the split skill list. As a result, all later experiments used
+B2 in record order as the reference. Since the preliminary run had used
+the test queries, design choices moved to the separate selection set.
+
+\subsubsection{Text Format}
+With the taxonomy fixed, we rewrote Full's text in four other formats
+and embedded each again [Table~\ref{tab:design}]. Against B2 in record
+order, the header format lost 0.056 (Holm $p = 0.003$), and removing
+only the Other label did not help ($-0.061$). Formats that keep B2's
+skill list unchanged and add the taxonomy separately did much better: a
+Skill areas line before the skills ($-0.019$), the three most frequent
+unlisted skills of each of the document's top three clusters after them
+($-0.013$), and one Skill areas line after them with each cluster's
+skill count ($-0.009$, Holm $p = 1.0$). This indicates that the loss came
+mainly from interleaving headers with the skills, since the same cluster
+information on its own line cost little. Following this pattern, sorting
+B2's own skills by cluster lowered B2 by 0.028, even without any cluster
+names. We chose the summary format, which brings Full level with B2 but
+not above it.
+
+\subsubsection{Skills Retained and Number of Clusters}
+We rebuilt the taxonomy with the top 2,000 and 3,000 skills ($k = 10$)
+and with $k = 30$ on the top 1,000. More skills reduce the share of
+skill mentions under Other, from 34.7\% of resume and 46.2\% of posting
+mentions at 1,000 skills to 27.3\% and 38.2\% at 2,000 and 23.6\% and
+33.5\% at 3,000. In the header format, all three variants lost as much as
+the original tree or more ($-0.057$ to $-0.073$). Because the format
+could hide a gain, the same trees were also written in the summary
+format. This recovered 0.04 to 0.05 for every tree, but none came closer
+to B2 than the original taxonomy ($-0.016$ to $-0.019$, against
+$-0.009$), and none of these losses was significant over both directions
+after the Holm correction. The losses sit in the posting-to-resume direction (top 3,000: $-0.036$, Holm
+$p = 0.007$), while all four summary trees are within 0.004 of B2 in
+the resume-to-posting direction. One likely reason is that the added
+skills are rarer and finer clusters split broad areas, so two related
+documents share fewer area names. We therefore kept the top 1,000
+skills and $k = 10$, which is also the setting used for the final tree
+(Section~IV).
+
+\subsubsection{Score Fusion}
+We also combined systems at score time, as weighted sums of per-query
+z-scores and as reciprocal-rank fusion.
+% TODO: cite reciprocal-rank fusion (Cormack et al., 2009); no key in refs.bib
+On the earlier tree, with B2 in grouped order as the reference, no
+combination beat B2. B2 with Full at weights 0.7/0.3 and 0.5/0.5 lost
+0.007 and 0.010 (not significant), and every combination that included
+B1+ lost 0.036 to 0.071 (Holm $p = 0.002$). This likely occurs because B1+
+alone was 0.191 below B2, so any weight on it promotes documents that
+share words with the query but not its role. With the chosen formats, an equal
+fusion of B2 and Full summary gained only 0.001. Since fusion needs both
+document embeddings at query time, we kept the single systems.
+
+\subsubsection{Other Choices}
+The B1+ weight test is given in Section~IV. Trees with $k = 15$ and $k = 40$ and an LLM
+relabeling of skills outside the taxonomy were planned in the same
+experiment but never built, so they have no ranking result. The
+embedding model was not compared for ranking either.
+% TODO: confirm whether the 4B to 8B embedding switch (status.json, 2026-11-08) should be mentioned in Section IV as a hosting choice
+These choices were then confirmed once on the test queries
+(Section~VI-X).
+% TODO: replace VI-X with the results subsection reference
+It is also worth noting that the experiments used the earlier tree and
+judge pair, and that the judges reward a matching role more than the
+listed skills, so a skill-level gain from a larger taxonomy may not
+appear in nDCG@10 at all.
