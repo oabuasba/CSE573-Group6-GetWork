@@ -1,0 +1,1020 @@
+% CSE 573 Group 6 final report. Target length: 5-10 pages.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{placeins}
+\usepackage{float}
+\usetikzlibrary{positioning,fit}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{8pt plus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+\begin{document}
+
+% DRAFT title: may change before submission.
+\title{GetWork: Two-Way Resume and Job Matching with Skill Clusters}
+
+\author{\IEEEauthorblockN{Omar Abuasba}
+\IEEEauthorblockA{\textit{School of Computing and Augmented Intelligence} \\
+\textit{Arizona State University} \\
+Tempe, AZ, USA \\
+\texttt{oabuasba@asu.edu}}
+\and
+\IEEEauthorblockN{Prathyush Vasa}
+\IEEEauthorblockA{\textit{School of Computing and Augmented Intelligence} \\
+\textit{Arizona State University} \\
+Tempe, AZ, USA \\
+\texttt{vprathyu@asu.edu}}
+}
+
+\maketitle
+
+\noindent{\footnotesize\textit{Disclosure: Claude Code (Anthropic), an AI
+coding assistant, was used in generating the codebase and in drafting
+this report.}}
+\vspace{4pt}
+
+\begin{abstract}
+Job seekers and recruiters often name the same skill in different
+words, so keyword matching gives a related skill, such as Vue for a
+posting that asks for React, the same zero credit as an unrelated one.
+We present GetWork, a framework that matches resumes and job postings in
+both directions. It builds a skill taxonomy by
+clustering the embeddings of the 1,000 most frequent skills from two
+public corpora, and adds the cluster names of each document to its
+embedded text. We compare a keyword baseline (B1+), an embedding
+baseline without the taxonomy (B2) and the full system (Full) on 60 test
+queries, with relevance labels from two LLM judges and a human check of
+400 pairs by both authors. B2 leads B1+ by 0.177 nDCG@10, while Full
+scores 0.006 below B2, a gap that is not significant. The authors showed
+fair agreement ($\kappa = 0.288$), and both embedding systems ranked
+above B1+ under the judges and under each author's labels. Overall,
+embeddings improve ranking substantially, and the taxonomy performs on
+par with the embedding baseline in ranking. By supplying related skills,
+the taxonomy can instead support the match explanations and a dot plot
+of candidate skills, roles that nDCG@10 does not measure.
+\end{abstract}
+
+% Proposed keywords. The paper currently has no IEEEkeywords block (it was
+% removed from the template); uncomment to add one after the abstract.
+% \begin{IEEEkeywords}
+% job matching, skill taxonomy, text embeddings, clustering,
+% information retrieval, LLM relevance judgments
+% \end{IEEEkeywords}
+
+\section{Introduction}
+Job seekers and recruiters face the same matching problem from opposite
+ends. A candidate reads through many postings to find the few that fit,
+and a recruiter reviews many applicants to find those who satisfy the
+requirements of a posting. The main obstacle in both cases is
+vocabulary, since the two documents often name the same skill
+differently. For example, a resume that describes single-page
+applications written in Vue and a posting that asks for React experience
+refer to very similar work, but have little wording in common. If a
+matching system fails to recognize this, the recruiter may never see a
+qualified candidate, and the candidate may never see a posting they
+could fill.
+
+Current matching tools fall into two broad groups. Applicant tracking
+systems commonly rely on keyword screening, ranking each applicant by
+how many of the exact terms of the posting appear in the resume. Such
+scores are easy to interpret, but related skills earn nothing, so a
+qualified applicant who describes a skill in other terms can be ranked
+low. Conversely, embedding-based methods encode each
+document as a vector, which allows them to measure semantic similarity
+rather than literal overlap \cite{lavi2021consultantbert}. However, one
+vector per document says little about why a match was made. Furthermore,
+most job recommender systems search in one direction only, even though
+prior work has stressed that the problem is reciprocal
+\cite{deruijt2021review}.
+
+This work presents GetWork, a framework that matches in both directions
+for software engineering and adjacent IT fields. Instead of matching on keywords alone, we
+build a skill taxonomy from the corpus itself by clustering the
+embeddings of its skills. Each skill in a document is placed under its
+cluster name before the document is embedded, so related skills (e.g.,
+React and Vue, when they fall in the same cluster) share a cluster label
+in the embedded text, which can bring the two document embeddings
+closer. For each match, an explanation lists which
+skills the two documents share, which are related through a common
+cluster, and which are missing.
+
+We compare a keyword baseline with two embedding systems, one without
+and one with the taxonomy, using relevance labels from two LLM judges
+and a human check of those labels by both authors. Section~II defines
+the task formally and states the research question that this comparison
+is designed to answer.
+
+\section{Problem Statement}
+We treat two-way matching as a ranking task. Let $R$ be a set of resumes
+and $P$ a set of job postings, where each document $d \in R \cup P$ is
+described by a title, an experience level and a skill set $S(d)$. Given
+a resume $r \in R$, the task is to return the top-$k$ postings from $P$,
+and given a posting $p \in P$, the top-$k$ resumes from $R$. Both
+directions use the same scoring function $s(r, p)$. The scope is limited
+to IT roles, and a pair is matched only on skills, title and experience
+level, so salary, location and work type are outside the task.
+
+The issue we address lies in how skills are compared. A relevant pair
+can have little or no exact overlap $S(r) \cap S(p)$ when the two
+documents name related skills differently. As a result, a score built
+only on exact overlap gives a related skill the same zero credit as an
+unrelated one. Our keyword baseline (B1+) represents this form of
+keyword matching, which is common in current practice. It combines the
+Jaccard similarity of the two skill sets, $|S(r) \cap S(p)| / |S(r) \cup
+S(p)|$, with title overlap and a seniority match. This captures skills
+named in the same words and agreement in role and level. However, B1+
+cannot give credit to related skills, so a resume that lists Vue gains
+nothing toward a posting that asks for React.
+
+We examine two systems that address this issue. The first (B2) follows
+the standard embedding approach: it writes the title, experience level
+and skills of each document as text, embeds that text, and ranks pairs
+by cosine similarity. Differently worded but related skills can then lie
+close together in the embedding space, although no explicit link between
+them is given. The second is the full system (Full), which is GetWork
+itself. It embeds the same text with the corpus-generated cluster label
+of each skill added, so related skills share an explicit label, which
+can bring the document embeddings closer. The same clusters also produce
+the explanation of each match, which lists shared, related and missing
+skills. Since each system
+differs from the previous one in one respect, B1+ against B2 isolates
+the effect of the embeddings, and B2 against Full isolates the effect of
+the taxonomy.
+
+The research question of this work is the following: does organizing
+resumes and postings around a skill taxonomy generated from the corpus
+rank matches better in both directions than keyword matching and
+embedding matching without the taxonomy? We answer it by comparing the
+three systems on the same queries in both directions. Each retrieved
+pair is labeled not relevant (0), partially relevant (1) or relevant
+(2), and ranking quality is measured with the normalized discounted
+cumulative gain at rank 10 (nDCG@10) \cite{jarvelin2002ndcg}, which
+gives partially relevant results part of the gain. This comparison is
+reported in Section~VI.
+
+\section{Related Works}
+Prior work relevant to GetWork falls into two areas: (1) commercial job
+matching platforms and (2) person-job fit models. We review each in turn
+and note how our approach relates to or differs from it.
+
+\subsection{Commercial Job Matching Platforms}
+Large job platforms match candidates and postings on skills rather than
+on exact keywords, and LinkedIn has published several of the systems
+behind this. Kenthapadi et al.\ \cite{kenthapadi2017jymbii} described the
+system that recommends job postings to members, and Geyik et al.\
+\cite{geyik2018talent} described the search and recommendation systems
+that help recruiters find candidates, so the platform serves both sides
+of the match, although through separate systems. Shi et al.\
+\cite{shi2020job2skills} presented Job2Skills, which extracts the skills
+a posting targets and weights each skill by how central it is to the
+posting and by supply and demand in the job market. Deployed on all 20
+million job postings at LinkedIn, it increased job applications from
+recommendations by 1.92\%.
+
+These systems show that skill-based matching is used in practice at
+large scale. However, they are trained on member profiles, application
+histories and recruiter activity that are not public, so their matching
+quality cannot be measured or reproduced outside the company.
+Differing from these platforms, GetWork generates its skill clusters
+from two public corpora with no manual curation of the clusters, and
+only a short reviewed alias list normalizes spellings. We evaluate its effect on
+ranking quality directly against keyword and embedding baselines.
+
+\subsection{Person-Job Fit}
+Keyword screening remains common in applicant tracking systems, where
+an applicant is ranked by the exact terms of the posting that appear in
+the resume. Such filters give no credit to relevant experience that is
+described in other terms. This is the behavior that our keyword baseline (B1+) is designed to represent.
+Learned models of person-job fit address it by mapping both documents
+into a shared representation. Zhu et al.\ \cite{zhu2018pjfnn} proposed
+PJFNN, a convolutional network that encodes job requirements and
+candidate experience jointly and predicts whether a candidate fits a
+job, and Qin et al.\ \cite{qin2018apjfnn} extended this idea with
+attention over individual requirements and abilities (APJFNN). Both
+models are trained on historical application and hiring records from a
+large company. Such records are not public, and our corpora carry no
+hiring outcomes, so we do not train a fit model and instead rank pairs
+with a scoring function that needs no labels.
+
+To our knowledge, no prior work combines a skill taxonomy generated
+from the corpus with two-way resume and posting retrieval, and
+evaluates both directions against a keyword baseline and an embedding
+baseline without the taxonomy.
+
+\section{System Architecture \& Algorithms}
+
+\subsection{Overview}
+
+GetWork runs in two phases [Fig.~\ref{fig:pipeline}]. The build phase
+runs once over the corpus and writes each result to disk as an artifact.
+Each artifact records the versions of its inputs, and a later stage
+refuses inputs whose versions disagree, so a document labeled with one
+taxonomy is never ranked against documents labeled with another. The
+query phase loads these artifacts and serves both directions with the
+same scoring function. Shaded boxes in Fig.~\ref{fig:pipeline} contain
+an LLM call. The final comparison and the human check come from one tree,
+a complete build of all artifacts, rebuilt from scratch on all 37,195 structured records (28,779 resumes
+and 8,416 postings), while the preliminary run and design experiments
+of Section~VI used an earlier, smaller tree.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  stage/.style={draw, rounded corners=2pt, align=center,
+    minimum width=2.45cm, minimum height=0.72cm, inner sep=2pt},
+  llm/.style={stage, fill=black!10},
+  arr/.style={-latex, thick},
+  phase/.style={draw, dashed, rounded corners=3pt, inner sep=4pt},
+  node distance=0.45cm and 0.32cm]
+\node[stage] (pre) {Preprocessing};
+\node[llm, right=of pre] (str) {LLM\\structuring};
+\node[stage, right=of str] (ali) {Alias\\normalization};
+\node[stage, below=of ali] (emb) {Skill\\embedding};
+\node[stage, left=of emb] (clu) {Clustering\\($k$-means)};
+\node[llm, left=of clu] (nam) {Cluster\\naming};
+\node[stage, below=of nam] (ass) {Cluster\\assignment};
+\node[stage, right=of ass] (doc) {Document text\\and embedding};
+\node[stage, right=of doc] (art) {Artifacts};
+\node[stage, below=0.95cm of ass] (web) {Web app\\(FastAPI, React)};
+\node[stage, right=of web] (ret) {Two-way\\retrieval};
+\node[llm, right=of ret] (exp) {Explanation\\and agent};
+\draw[arr] (pre) -- (str);
+\draw[arr] (str) -- (ali);
+\draw[arr] (ali) -- (emb);
+\draw[arr] (emb) -- (clu);
+\draw[arr] (clu) -- (nam);
+\draw[arr] (nam) -- (ass);
+\draw[arr] (ass) -- (doc);
+\draw[arr] (doc) -- (art);
+\draw[arr] (web) -- (ret);
+\draw[arr] (ret) -- (exp);
+\draw[arr] (art) -- (ret);
+\node[phase, fit=(pre)(ali)(ass)(art)] (build) {};
+\node[phase, fit=(web)(exp)] (query) {};
+\node[anchor=south west, font=\scriptsize\itshape, inner sep=1pt]
+  at (build.north west) {Build phase (runs once)};
+\node[anchor=north west, font=\scriptsize\itshape, inner sep=1pt]
+  at (query.south west) {Query phase (per request)};
+\end{tikzpicture}
+\caption{GetWork pipeline}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Structuring and Skill Normalization}
+
+An LLM first converts each filtered document into a fixed schema
+(Section~V). We use the model served as \texttt{qwen38-27b} on ASU
+Voyager, an OpenAI-compatible service, with temperature 0, reasoning
+disabled and a strict JSON response schema.
+% TODO: confirm the full public name of qwen38-27b and a citation for it
+Skills are stored as written. The alias table then maps each spelling to
+a canonical skill in three layers. First, every spelling is reduced to a
+normalized key by Unicode NFKC normalization, whitespace collapsing,
+case folding and removal of trailing punctuation only, so that .NET, C++
+and C\# keep their symbols. Spellings with the same key form one group,
+shown under its most frequent form. Second, a reviewed list of 59
+version families folds versioned spellings into the product name (e.g.,
+Windows~7 and Windows Server 2008 R2 to Windows). Only listed products
+fold, since stripping all trailing numbers would also merge distinct
+skills such as EC2 or ISO 27001. Third, 38 curated pairs (e.g., k8s to
+Kubernetes) override both layers. Lookup is an exact match on the key.
+On the final corpus, the table maps 172,609 raw forms to 144,220 keys,
+which reduces the distinct skills of resumes from 153,247 to 123,955 and
+of postings from 30,673 to 26,351.
+
+\subsection{Skill Taxonomy}
+
+The taxonomy covers the 1,000 canonical skills with the highest document
+frequency across both corpora (counted once per document, in at least
+two documents). These account for 63.8\% of all skill mentions, out of
+139,916 distinct skills. Each skill is embedded on its own with
+Qwen3-Embedding-8B \cite{zhang2025qwen3embedding} through the Voyager
+embeddings API, giving a 4,096-dimensional vector that we normalize to
+unit length.
+
+The vectors are reduced to five dimensions with UMAP
+\cite{mcinnes2018umap} (15 neighbors, cosine metric), and 29
+configurations are clustered with scikit-learn
+\cite{pedregosa2011sklearn}: 18 of DBSCAN \cite{ester1996dbscan}, five
+of HDBSCAN \cite{campello2013hdbscan} and six of $k$-means with $k$ from
+10 to 60 \cite{lloyd1982kmeans}.
+Each is scored by its noise fraction and its mean silhouette
+\cite{rousseeuw1987silhouette}, computed with cosine distance in the
+original space over clustered skills only. The automatic rule (highest
+silhouette with at most 30\% noise) selects DBSCAN with 35 clusters and
+a silhouette of 0.20, but it labels 27.3\% of the skills as noise. We
+instead select $k$-means with $k = 10$ by hand, the setting of our
+earlier, smaller tree, in which 30 clusters ranked no better than 10
+[Table~\ref{tab:design}]. Its silhouette is lower (0.074), and is the
+lowest of the six $k$-means runs (up to 0.140 at $k = 60$), but every
+skill receives a cluster,
+with sizes from 31 to 164 skills. The low value indicates that the skill
+space has no sharp boundaries, so the clusters are best read as broad
+skill areas.
+
+The same LLM names each cluster from its 25 most frequent skills. A
+deterministic check rejects a name that is a member skill or a list of
+members, and the model is asked again with the reason, for at most
+three attempts in total. A
+fit review then rewrites names that the model judges a poor description
+of the cluster's 10 most frequent skills, and an overlap review renames
+names that are easy to confuse. The fit review rewrote 4 of the 10 names
+(e.g., Desktop Applications became Microsoft and Adobe Suites). These
+reviews are performed by a model, not by a human.
+
+Each document skill is then assigned to its cluster by direct lookup.
+Skills outside the 1,000 go to an Other group without an LLM call, so
+they count for exact matches but add no cluster label. This
+lookup-only mode needs no model calls and is reproducible, but it limits
+coverage, since 34.9\% of resume skill mentions and 48.6\% of posting
+skill mentions fall under Other.
+
+\subsection{Document Representation}
+
+Each document is written as short labeled text. B2 uses three lines:
+the title, the experience level and the skills in the order the LLM
+returned them. Full adds one line that names each cluster in the
+document with its number of skills, ordered by count, with Other left
+out. For example, one posting is written for Full as
+\begin{center}
+\begin{minipage}{0.95\columnwidth}
+\footnotesize
+\texttt{Title: Software Support Specialist}\\
+\texttt{Level: Entry level}\\
+\texttt{Skills: PHP, JavaScript, Web Development,}\\
+\texttt{\hspace*{1em}Spanish, Portuguese}\\
+\texttt{Skill areas: Front-end Development (2),}\\
+\texttt{\hspace*{1em}Server-Side Programming (1)}
+\end{minipage}
+\end{center}
+and for B2 without the last line. B2 and Full therefore differ only in
+the cluster line. B2 keeps the skills in record order, since sorting
+them by cluster would leak part of the taxonomy into the baseline.
+
+The level uses the six-level LinkedIn scale plus Not specified. A
+posting keeps its listed level when given (6,041 of 8,416) and otherwise
+derives it from the minimum years required. A resume derives its level
+from the total years of experience: under 2 years is Entry level, 2 to
+under 5 is Associate, and 5 or more is Mid-Senior level. The 743
+resumes without a value for years are Not specified. Because
+Internship, Director and Executive are never derived, resume levels are
+coarser than posting levels.
+
+Both texts of every document are embedded with the same
+Qwen3-Embedding-8B model, without an instruction prefix, giving 74,390
+unit-length vectors of 4,096 dimensions. Resumes and postings share one
+model and one format, and thus one embedding space.
+
+\subsection{Two-Way Retrieval}
+
+Since every vector has unit length, cosine similarity reduces to an
+inner product, and the scores are $C = \hat{R}\hat{P}^{\top}$ for the
+28,779 resume vectors $\hat{R}$ and the 8,416 posting vectors $\hat{P}$.
+The top-$k$ postings for a resume are the largest entries of its row,
+and the top-$k$ resumes for a posting those of its column. We compute
+this exactly with NumPy in blocks of 512 query rows, with $k = 10$ for
+all three systems in both directions.
+
+B1+ scores each pair with the components of Section~II as
+\begin{equation}
+s_{\mathrm{B1+}} = 0.7\,J_{\mathrm{skill}} + 0.15\,J_{\mathrm{title}}
+  + 0.15\,L,
+\end{equation}
+where $J_{\mathrm{skill}}$ is the Jaccard similarity of the normalized
+skill keys, $J_{\mathrm{title}}$ that of the lower-cased title words
+without 11 stop words, and $L = 1 - |\Delta|/5$ for a difference of
+$|\Delta|$ steps on the six-level scale (0.5 when a level is Not
+specified). Five other weightings were tested on a
+separate set of selection queries, with the earlier tree and judge pair
+(Section~\ref{sec:design}), and the best raised nDCG@10 by only
+0.005 (not significant), so these defaults were kept.
+
+The web app (Section~\ref{sec:ui}) serves the query phase as a local FastAPI
+process. A new document is structured by the LLM if given as free text,
+assigned to clusters by lookup only, written in the format of the tree,
+embedded with the same model and ranked against the stored vectors of
+the other side.
+
+\subsection{Explanations and Conversational Agent}
+
+The explanation shown with each match is rule-based. It compares the
+final skill sets of the pair by normalized key and lists (1) shared
+skills, (2) related skills, unmatched skills of the two documents in the
+same cluster other than Other (e.g., Vue.js on the resume and React on
+the posting, both in Front-end Development), and (3) missing posting
+skills with no shared or related counterpart. It also compares the two
+levels and lists shared title words. Since this evidence is computed
+from the records, every skill it names appears in the structured record
+of one of the two documents, shown under its normalized canonical name.
+For the dot plot (Section~\ref{sec:ui}), an LLM
+(\texttt{deepseek-v4-1-flash}) rated each taxonomy skill, one call per
+cluster, by the typical time to reach working proficiency (433 easy, 506
+medium and 61 hard), for display only.
+
+Follow-up questions go to a conversational agent built with LangGraph,
+whose model is served by ASU Voyager and is, by
+default, the structuring model. The model calls four read-only tools
+(document skills, a comparison of two matches, a cluster lookup and the
+top matches of a document) through JSON actions, within 4 tool steps, 6
+model calls and 60 seconds. Code turns the two documents into facts
+placed in the prompt, and the model replies in plain text of at most
+4,000 characters. The reply is not checked before it is shown, and
+skills it names that appear in neither document are only logged, so the
+agent can still introduce errors. On the earlier tree, two LLM judges
+rated the faithfulness of 40 agent explanations at 4.65 and 4.88 of 5,
+but about 7.5\% named a tool found in neither document. The agent
+therefore supplements the displayed explanation but does not write it.
+
+\section{Datasets}
+We draw on two public datasets, one for each side of the match
+[Table~\ref{tab:datasets}]. Candidates come from the IT resume corpus of
+Jiechieu and Tsopze \cite{jiechieu2021skills}, which holds 29,783
+anonymized resumes gathered from online job sites. Each resume is free
+text tagged with one or more of 10 IT occupations, ranging from
+developer roles to database, systems and network administrators,
+security analysts and project managers. Because the whole corpus lies
+within software engineering and adjacent fields, the resume side needs
+no domain filter, and the labels give an outside reference for the
+skill clusters (although 745 cleaned resumes carry no label).
+
+Employers are represented by the LinkedIn Job Postings dataset
+\cite{arshkon2024linkedin}, which holds 123,849 postings from 2023 and
+2024. Each posting has a title, description, location, work type,
+experience level and, where given, a salary range, and separate tables
+link it to its company, industries and job functions. The descriptions
+carry the wording that a resume must be matched against. However, the
+dataset spans all occupations, and its job functions are broad
+categories such as Information Technology, so the IT subset must be
+selected by a rule-based filter on the title.
+ 
+This filter is the first preprocessing step and applies only to
+postings. It keeps a posting whose
+title matches one of six job families (software, database, systems
+administration, networking, security and project management), which
+mirror the ten resume occupations rather than software alone. Sales and
+recruiting titles are excluded, and project-management titles also need
+a technical word or a technology industry. The filter keeps 9,224
+postings, roughly 7.4\% of the dataset. Both sides then pass the same
+quality rules, which drop documents with fewer than 50 words, corrupted
+text, or a non-English detection probability of at least 0.90.
+Duplicates are matched after case and whitespace normalization rather
+than only as exact copies, which removes 770 resumes (their labels are
+merged into the kept copy) and 638 postings.
+
+Finally, an LLM converts each document into a fixed schema of title,
+skills, work history, education and years of experience, from which the
+experience level is later derived (Section~IV-D).
+Invalid output is retried at most twice (three attempts in total) with the validation error
+returned to the model, and documents that still fail are dropped. As a
+result, 63 resumes and 7 postings have no structured record, 12 of the
+resumes because the final pass stopped after repeated failures. This
+leaves 28,779 resumes and 8,416 postings.
+
+\begin{table}[t]
+\caption{Dataset sources and document counts by preprocessing stage}
+\label{tab:datasets}
+\centering
+\begin{tabular}{lcc}
+\hline
+ & \textbf{Resumes} & \textbf{Job postings} \\
+\hline
+Source & Jiechieu \& Tsopze & LinkedIn (Kaggle) \\
+Period & before 2021 & 2023--2024 \\
+Labels & 10 IT occupations & Industries, functions \\
+\hline
+Raw & 29,783 & 123,849 \\
+In IT domain & -- & 9,224 \\
+After quality filters & 29,612 & 9,061 \\
+After deduplication & 28,842 & 8,423 \\
+Structured & 28,779 & 8,416 \\
+\hline
+\end{tabular}
+\par\vspace{2pt}
+{\footnotesize A dash (--) indicates that the step does not apply.}
+\end{table}
+
+
+It is also worth noting that the resumes predate 2021, while the
+postings come from 2023 and 2024, so newer tools may appear often in
+postings but rarely in resumes. We treat this gap as a realistic source
+of vocabulary mismatch. Of the 1,000 most frequent skills in the final
+corpus, 9.6\% occur in only one dataset, although this figure does not
+separate the effect of time from ordinary differences in how candidates
+and employers write.
+
+\section{Evaluations}
+% Draft v1 of the opening part of Section VI (Evaluations): setup only,
+% no results. Body only; the \section line is in the main file.
+The evaluation consists of (1) a comparison of B1+, B2 and Full
+(Section~II) on the same test queries in both directions, using
+relevance labels from two LLM judges, (2) a human check of those labels
+by both authors, and (3) design experiments on a separate selection set
+that fixed the configuration of Full.
+
+\subsection{Test Queries and Pooling}
+\label{sec:finalconfig}
+
+Queries were drawn once with a fixed seed, with 10 resumes and 10
+postings for development and 30 of each for testing. Resume queries are
+stratified by their first occupation label (nine distinct labels occur),
+and unlabeled resumes are never sampled. Posting queries are drawn from
+a seeded pool of 5,000 of the 8,416 postings, against which each resume
+query is ranked, while each posting query is ranked against all 28,779
+resumes. The judging rubric was frozen after the development set was
+judged, and design choices were made on a selection set of 50
+resumes and 50 postings, so no system design choice was tuned on the
+test queries after the preliminary run, apart from the judge pair and a
+format check.
+
+The queries were first drawn for an earlier, smaller build. For the
+final tree (Section~IV), the 60 test queries were pinned rather than
+drawn again, since a new stratified draw on the larger corpus would have
+replaced most resume queries. The top-10 lists of the three systems are
+pooled, deduplicated and judged without system names, ranks or scores
+\cite{zobel1998pooling}. This gives 17 to 26 pairs per query and 1,293
+pairs in total.
+
+The test queries were nonetheless used more than once. The preliminary
+run used them (Section~\ref{sec:design}), the judge pair was chosen on
+their pairs from the earlier build (Section~VI-B), and the formats chosen
+on the selection set were checked once on them, with the trees of the
+earlier build and the final judge pair. In that check, Full in the
+summary format (one Skill areas line, Section~IV-D) scored 0.010 nDCG@10 below B2 in record order (95\% CI
+$[-0.025, +0.005]$, Holm $p = 0.23$), and the final run followed with no
+further changes.
+
+\subsection{Relevance Labels from LLM Judges}
+
+Each pooled pair is labeled by two LLM judges, an approach that has
+agreed well with human labels in web search \cite{thomas2024llmrel} and
+that Section~VI-F tests for our task. The judges come
+from different model families and are served on ASU Voyager as
+\texttt{gemma4-31b-it} (Google) and \texttt{granite41-30b} (IBM).
+Neither judge is the model used for structuring, cluster naming or the
+chat agent, since LLM evaluators tend to favor text they generated
+themselves \cite{panickssery2024self}. The judges read the cleaned
+document text, cut at 20,000 characters, rather than the structured
+records. Under the frozen \texttt{judge\_v1} rubric, each judge returns
+a label, a seniority-mismatch flag and a one-sentence rationale. A
+flagged label is capped at 1 in code, and the final label is the lower
+of the two capped labels.
+
+The judge pair was chosen among five judges from different families on
+the test pairs of the earlier build, by their agreement, the system
+order each produced and probes with known correct behavior (four probes
+for \texttt{gemma4-31b-it} and \texttt{llama4-maverick-17b}, and only the
+unrelated-pair and skill-deletion probes for the other three). Deleting
+the posting's skills from the resume of a label-2 pair indicated that the
+judges reward a matching role more than the listed skills. \texttt{granite41-30b} lowered its label most often
+under deletion (45\%), while two rubric revisions (v3 and v4) did not
+correct this behavior in \texttt{llama4-maverick-17b}, so
+\texttt{judge\_v1} was kept and \texttt{granite41-30b} replaced
+\texttt{llama4-maverick-17b} as the second judge.
+
+\subsection{Human Check}
+
+Both authors labeled the same 400 pooled pairs of the final systems,
+taken as whole queries so that ranking metrics remain computable. Test
+queries were added in a seeded order, alternating directions, until
+their pooled pairs numbered exactly 400, which gave 19 queries (10
+resume and 9 posting queries). The authors saw the same cut text as the
+judges, but no system names, ranks or judge labels, and applied the
+seniority cap by hand. Labels were not adjudicated.
+
+Agreement between the authors, between each judge and each author, and
+between the final label and each author is measured with Cohen's
+$\kappa$ \cite{cohen1960kappa}. The unweighted $\kappa$ is the headline
+statistic, with a 95\% bootstrap interval that resamples whole queries
+(2,000 draws), since pairs of one query are not independent, and
+quadratic-weighted $\kappa$ beside it. The proposal set a target of
+$\kappa \geq 0.6$, the lower bound of substantial agreement
+\cite{landis1977kappa}. Under a fallback rule fixed before labeling, the
+judges are treated as reliable if their mean $\kappa$ against the
+authors reaches 0.6. Otherwise, if the authors reach 0.6, the rubric is
+revised once on half of the human set and agreement is reported on the
+other half, and if neither does, the task is treated as subjective and
+both label sources are reported. The ranking metrics, the system gaps
+and Kendall's $\tau$ \cite{kendall1938tau} of the system order are then
+recomputed under each author's labels.
+
+\subsection{Metrics and Statistics}
+
+Ranking quality is measured with nDCG@10 \cite{jarvelin2002ndcg}, with
+the ideal ranking taken from all pooled labels of the query, and with
+precision at 10 (P@10) and mean reciprocal rank (MRR), for which only a
+label of 2 counts as relevant. Each metric is reported per direction and
+over all 60 queries. With B2 as the reference, B2 minus B1+ isolates the
+embeddings and Full minus B2 isolates the taxonomy. Each gap receives a
+95\% percentile bootstrap interval over queries
+\cite{efron1979bootstrap} and a two-sided paired sign-flip randomization
+test on per-query differences \cite{smucker2007significance}, with 5,000
+resamples each. The p-values are adjusted with the Holm correction for
+the two comparisons against B2 \cite{holm1979}.
+Under the human labels, 10,000 resamples are used, and $\tau$ is always
+shown with the gaps, since for three systems it takes only the values
+$1$, $1/3$, $-1/3$ and $-1$. It is also worth noting that 30 queries
+per direction, and about ten per direction in the human check, give wide
+intervals, so small gaps between systems should be read as descriptive
+rather than conclusive.
+
+% Sources: eval/preliminary_results/report.md,
+% eval/plus/README.md and eval/plus/experiments/{variants,fusion}/.
+\subsection{Design Experiments}
+\label{sec:design}
+
+The design experiments followed a preliminary run on the 60 test
+queries of the earlier tree. This run was judged by
+\texttt{gemma4-31b-it} and \texttt{llama4-maverick-17b}
+($\kappa = 0.547$), and B2 led B1+ by
+0.117 and 0.195 nDCG@10 for resume and posting queries ($p < 0.001$),
+but Full fell 0.037 and 0.036 below B2 ($p = 0.097$ and $0.165$,
+uncorrected). Two flaws made this gap unclear. First, B2 listed the
+skills in Full's cluster order and so received part of the taxonomy
+through word order. In a judge-free substitution test that swaps one
+resume skill for a related or an unrelated one (e.g., React to Vue.js or
+Java), six such pairs on 30 resumes each, the share of B2's top 10 that
+stayed in the top 10 was
+0.055 higher under a related than an unrelated swap in this order,
+against 0.004 in record order. Second, Full inserted a cluster header
+before each group of skills, so its text differed from B2's in both the
+added names and the split skill list. As a result, B2 was
+moved to record order, and design choices were moved to a selection set
+of 50 resume and 50 posting queries, ranked on the earlier tree
+(10,567 resumes, top 1,000 skills, $k = 10$) and judged by the same
+pair. Each variant was compared with B2 using the paired tests above,
+within one experiment only, since the ideal ranking of nDCG@10 depends
+on the pool of every system [Table~\ref{tab:design}].
+
+\begin{table}[!htb]
+\caption{Design variants against B2 on the selection queries}
+\label{tab:design}
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\hline
+\textbf{Variant} & \textbf{$\Delta$nDCG@10} & \textbf{95\% CI} \\
+\hline
+\multicolumn{3}{l}{\textit{Text format (top 1,000, $k = 10$)}} \\
+Full, cluster headers (earlier) & $-0.056^{*}$ & $[-0.084, -0.030]$ \\
+Full, headers without Other & $-0.061^{*}$ & $[-0.088, -0.035]$ \\
+Full, skill areas first & $-0.019$ & $[-0.041, 0.000]$ \\
+Full, related skills added & $-0.013$ & $[-0.035, 0.008]$ \\
+Full, summary (chosen) & $-0.009$ & $[-0.026, 0.009]$ \\
+B2, grouped order (earlier) & $-0.028$ & $[-0.054, -0.005]$ \\
+\hline
+\multicolumn{3}{l}{\textit{Taxonomy size, header format}} \\
+Top 2,000, $k = 10$ & $-0.057^{*}$ & $[-0.081, -0.034]$ \\
+Top 3,000, $k = 10$ & $-0.064^{*}$ & $[-0.096, -0.034]$ \\
+Top 1,000, $k = 30$ & $-0.073^{*}$ & $[-0.101, -0.047]$ \\
+\hline
+\multicolumn{3}{l}{\textit{Taxonomy size, summary format}} \\
+Top 2,000, $k = 10$ & $-0.016$ & $[-0.035, 0.001]$ \\
+Top 3,000, $k = 10$ & $-0.019$ & $[-0.035, -0.002]$ \\
+Top 1,000, $k = 30$ & $-0.018$ & $[-0.035, -0.001]$ \\
+\hline
+\multicolumn{3}{l}{\textit{Score fusion}} \\
+B2 + Full summary (0.5/0.5) & $+0.001$ & $[-0.010, 0.012]$ \\
+\hline
+\end{tabular}
+\par\vspace{2pt}
+{\footnotesize Reference: B2 in record order, nDCG@10 0.815, both
+directions. $^{*}$Holm $p \leq 0.01$.}
+\end{table}
+
+The header format lost 0.056 against B2 (Holm $p = 0.003$), while one
+Skill areas line after an unchanged skill list, with each cluster's
+skill count, cost only 0.009 (Holm $p = 1.0$). This indicates that the
+loss came mainly from interleaving headers with the skills, which is
+consistent with the 0.028 that B2 itself lost when its skills were
+sorted by cluster. We chose this summary format, which brings Full level
+with B2 but not above it. In the substitution test, Full in this format
+kept 0.036 more of its top 10 under a related than an unrelated swap,
+against 0.004 for B2 in record order (difference $+0.032$, $p = 0.001$),
+so Full treats related skills as closer.
+
+Larger taxonomies did not help either. The top 2,000 and 3,000 skills
+lower the share of resume and posting skill mentions under Other from
+34.7\% and 46.2\% to as low as 23.6\% and 33.5\%, but in the summary
+format these trees and $k = 30$ lost 0.016 to 0.019, against 0.009 for
+the original. The losses sit in the posting-to-resume direction (top
+3,000: $-0.036$, Holm $p = 0.007$), likely because rarer skills and
+finer clusters leave related documents fewer area names in common, so
+we kept the top 1,000 skills and $k = 10$.
+
+Score fusion, by weighted z-scores or reciprocal-rank fusion
+\cite{cormack2009rrf}, gained nothing.
+An equal fusion of B2 and Full summary gained 0.001, and against B2 in
+grouped order every combination that included B1+ lost 0.036 to 0.071
+(Holm $p = 0.002$),
+likely because any weight on B1+ promotes documents that share words
+with the query but not its role. Trees with $k = 15$ and $k = 40$ and an
+LLM relabeling of skills outside the taxonomy were not completed, and
+the embedding model was not compared for ranking.
+% TODO: confirm whether the 4B to 8B embedding switch (status.json, 2026-11-08) should be mentioned in Section IV as a hosting choice
+It is also worth noting that these experiments used the earlier tree and
+judge pair, so they guided the design but are not final results.
+
+\subsection{Results}
+
+\subsubsection{Final Comparison}
+
+Table~\ref{tab:final} gives the three systems on the 60 test queries.
+The embedding representation gives a large and significant gain over
+keyword matching. Over both directions, B2 leads B1+ by 0.177 nDCG@10
+(Holm $p < 0.001$) and nearly doubles P@10, from 0.207 to 0.395. Full
+ranks at the same level as B2, 0.006 below it (Holm $p = 0.54$), and the
+interval places any true difference within roughly 0.03 of zero.
+% 5,000: the smallest p in eval/final/results.json is 1/5001 (0.00019996).
+
+\begin{table}[!htb]
+\caption{Final comparison on the 60 test queries}
+\label{tab:final}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\hline
+\textbf{System} & \textbf{nDCG@10} & \textbf{P@10} & \textbf{MRR} \\
+\hline
+\multicolumn{4}{l}{\textit{Both directions (60 queries)}} \\
+B1+ & 0.676 & 0.207 & 0.401 \\
+B2 & 0.853 & 0.395 & 0.640 \\
+Full & 0.847 & 0.377 & 0.633 \\
+B2 $-$ B1+ & \multicolumn{3}{l}{$+0.177$ $[+0.128, +0.231]$, $p < 0.001$} \\
+Full $-$ B2 & \multicolumn{3}{l}{$-0.006$ $[-0.025, +0.012]$, $p = 0.54$} \\
+\hline
+\multicolumn{4}{l}{\textit{Resume to posting (30 queries)}} \\
+B1+ & 0.709 & 0.253 & 0.541 \\
+B2 & 0.837 & 0.427 & 0.646 \\
+Full & 0.821 & 0.393 & 0.632 \\
+B2 $-$ B1+ & \multicolumn{3}{l}{$+0.127$ $[+0.073, +0.184]$, $p < 0.001$} \\
+Full $-$ B2 & \multicolumn{3}{l}{$-0.015$ $[-0.036, +0.006]$, $p = 0.17$} \\
+\hline
+\multicolumn{4}{l}{\textit{Posting to resume (30 queries)}} \\
+B1+ & 0.643 & 0.160 & 0.262 \\
+B2 & 0.870 & 0.363 & 0.634 \\
+Full & 0.873 & 0.360 & 0.635 \\
+B2 $-$ B1+ & \multicolumn{3}{l}{$+0.227$ $[+0.150, +0.315]$, $p < 0.001$} \\
+Full $-$ B2 & \multicolumn{3}{l}{$+0.003$ $[-0.028, +0.035]$, $p = 0.86$} \\
+\hline
+\end{tabular}
+\par\vspace{2pt}
+{\footnotesize Gaps are in nDCG@10, with 95\% CI and Holm-corrected
+$p$.}
+\end{table}
+
+The gain from embeddings is largest for posting queries (0.227, against
+0.127 for resume queries), mostly because B1+ falls in the
+posting-to-resume direction while B2 rises slightly. A likely reason is
+that a posting query is ranked against all 28,779 resumes rather than
+5,000 postings (Section~VI-A), so more documents share words with the
+query without sharing its role, which is the failure of B1+ noted in
+Section~\ref{sec:design}.
+
+Full and B2 are level in both directions, and neither directional gap is
+significant. This is consistent with the confirmation check ($-0.010$,
+Section~\ref{sec:finalconfig}) and the selection set ($-0.009$,
+Table~\ref{tab:design}), and much smaller than the loss in the
+preliminary run. This parity can be explained by what the cluster line
+adds. The ten clusters are broad skill areas (Section~IV-C), so
+documents of one role tend to share the same few area names, and the
+embedding of their skills already captures much of this role-level
+grouping. As a result, the line is largely redundant for ranking.
+Furthermore, skills outside the 1,000 (34.9\% of resume and 48.6\% of
+posting skill mentions) do not enter the line, and the judges weigh a
+matching role more than the listed skills (Section~VI-B), so a gain at
+the skill level may not appear in nDCG@10.
+
+Overall, in answer to our research question (Section~II), the
+corpus-generated taxonomy performs on par with the embedding baseline in
+ranking, with no significant difference in either direction, while both
+embedding systems rank clearly above keyword matching. The taxonomy can
+instead support the explanations, where it supplies the related skills
+(Section~IV-F), and the dot plot of candidate skills
+(Section~\ref{sec:ui}), neither of which nDCG@10 measures.
+
+\subsubsection{Human Check}
+
+The two authors agreed on 226 of the 400 pairs (56.5\%), with
+$\kappa = 0.288$ (95\% CI $[0.122, 0.452]$) and a quadratic-weighted
+$\kappa$ of 0.446. This is fair agreement on the scale of
+\cite{landis1977kappa}, which reflects that graded relevance between a
+partial and a full match is subjective. The authors largely agreed on
+which pairs were unrelated, and differed mainly on where partial
+relevance ends and full relevance begins.
+
+Each judge agreed with the authors at a level similar to, or slightly
+above, the agreement between the authors, with a mean $\kappa$ of 0.352
+between each judge and each author. Since neither this mean nor the author agreement
+reaches 0.6, the fallback rule (Section~VI-C) classifies the task as
+subjective, so the rubric was not revised and both label sources are
+reported. The final min-of-two label agrees with each author
+($\kappa = 0.413$ and 0.440) more closely than the authors agree with
+each other, since its 124 label-2 pairs fall between the authors' 200
+and 108.
+
+\begin{table}[!htb]
+\caption{nDCG@10 under each label source on the human set}
+\label{tab:human}
+\centering
+\footnotesize
+\begin{tabular}{llccc}
+\hline
+\textbf{Labels} & \textbf{Direction} & \textbf{B1+} & \textbf{B2} &
+\textbf{Full} \\
+\hline
+Judges & Resume to posting & 0.740 & 0.821 & 0.814 \\
+ & Posting to resume & 0.624 & 0.914 & 0.913 \\
+Omar & Resume to posting & 0.719 & 0.839 & 0.807 \\
+ & Posting to resume & 0.715 & 0.906 & 0.896 \\
+Prathyush & Resume to posting & 0.715 & 0.775 & 0.784 \\
+ & Posting to resume & 0.548 & 0.781 & 0.791 \\
+\hline
+\end{tabular}
+\par\vspace{2pt}
+{\footnotesize 10 resume and 9 posting queries. Judges: min-of-two
+label.}
+\end{table}
+
+Table~\ref{tab:human} recomputes nDCG@10 on the 19 queries of the human
+set under each label source. Since these cover 19 of the 60 queries,
+they are compared with the judge rows of Table~\ref{tab:human} rather
+than with Table~\ref{tab:final}. B2 ranks above B1+ under every source
+in both directions, by 0.060 to 0.290, while Full and B2 stay within
+0.032 of each other and no Full minus B2 gap is significant (the
+largest has $p = 0.086$, uncorrected). The only change in order is that
+the second author's labels place Full slightly above B2, so Kendall's
+$\tau$ against the judge order is $1/3$ in each direction, while the
+first author's order agrees fully ($\tau = 1$). With about ten queries
+per direction, these values are descriptive only.
+
+In summary, the order of the systems that matters for our conclusions
+holds under every label source: B2 and Full rank above B1+. The
+boundary between labels 1 and 2 is subjective for this task, and the
+gap between Full and B2 is smaller than the effect of changing the
+labeler, so the two systems are best read as level.
+
+
+\section{UI / Visualization Interface Designs}
+\label{sec:ui}
+The web app serves both search directions from one interface and uses
+the same three systems as the evaluation. Its React front end, built
+with Vite, is served by the FastAPI process of Section~IV-E. The visual
+design follows the public ASU brand guide, implemented as hand-written
+CSS with no ASU logos or code: maroon (\#8C1D40) for the home page
+banner, primary buttons and links, gold (\#FFC627) for the main action
+buttons, the current-page marker and shared skills, and the Arial type
+stack. The figures follow the path for finding
+candidates: the home page (Fig.~\ref{fig:homepage}), the input
+page, where the user chooses the ranking method (Full, B2 or B1+) and the
+number of results (5, 10 or 20) (Fig.~\ref{fig:candidate_upload}), the
+structured posting (Fig.~\ref{fig:understood}), a ranked candidate with
+its explanation (Fig.~\ref{fig:rank1}), the dot plot
+(Fig.~\ref{fig:easy-med-hard}) and the chat (Fig.~\ref{fig:chat}). The
+path for finding jobs is the same but has no dot plot.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{figures/homepage.png}
+\caption{Home page in the maroon and gold theme, with entry points for
+finding jobs for a resume and candidates for a posting, and the four
+steps from a document to a ranked list.}
+\label{fig:homepage}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{figures/candidate_upload.png}
+\caption{Input page for finding candidates. A posting can be pasted
+with an optional job title, entered in a form, loaded from a .txt or
+.md file or picked from the corpus examples, and the number of results
+and the ranking method can be chosen.}
+\label{fig:candidate_upload}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{figures/understood.png}
+\caption{Structured record of the submitted posting, with its title,
+level, years of experience and skills grouped under their cluster
+names, so the user can check what was understood before trusting the
+ranking. Here, MongoDB falls under Distributed Systems, which sets the
+resume skills that can count as related.}
+\label{fig:understood}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+{\footnotesize\textit{[This space is intentionally left blank]}}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{figures/rank1.png}
+\caption{Top-ranked candidate, with its similarity score and the
+rule-based explanation of Section~IV-F. Shared skills are marked with a
+check, related skills are listed under the cluster they share with the
+posting, and missing skills are listed when present (this candidate
+has none).}
+\label{fig:rank1}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{figures/easy-med-hard.png}
+\caption{Dot plot shown above the results of a candidate search. Rows
+are candidates in rank order and columns are the posting's skills,
+grouped as Easy, Medium, Hard or Unrated by the LLM rating of
+Section~IV-F. Dots mark shared (filled), related (half-filled) or
+missing (dashed) skills by shape and color. The fourth candidate shares
+9 of 17 skills, one more than the first, but misses 6, including Azure
+and Google Cloud Platform in Hard, whereas the first misses none.}
+\label{fig:easy-med-hard}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+{\footnotesize\textit{[This space is intentionally left blank]}}
+\end{figure}
+
+
+\vspace{8pt}
+\begin{center}
+{\footnotesize\textit{[This space is intentionally left blank]}}
+\end{center}
+\FloatBarrier
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{figures/chat.png}
+\caption{Chat opened on one match, placing the conversational agent of
+Section~IV-F (left) next to the result card (right). A notice below the
+input states that the assistant can be wrong.}
+\label{fig:chat}
+\end{figure}
+
+\section{Division of Work and Team Members' Contributions}
+As a two-person group, we worked jointly on every part of the project, and no task was owned by one author alone. Design decisions, code, and results were reviewed together throughout. The major tasks were the following:
+\begin{itemize}
+    \item Collection and preprocessing of the resume and job-posting corpora (domain and quality filters, duplicate removal).
+    \item LLM structuring of resumes and postings into schema-valid records.
+    \item The skill alias table and the normalization of skill names.
+    \item The skill taxonomy, covering skill embedding, clustering, and cluster naming.
+    \item Cluster assignment of document skills by lookup, with skills outside the 1,000 placed in an Other group without an LLM call.
+    \item Document embedding and two-way retrieval with the B1+, B2, and Full systems.
+    \item Match explanations and the conversational agent.
+    \item The web application (FastAPI and React), including the skill dot plot.
+    \item Evaluation, covering query sampling, pooling, LLM judges, ranking metrics, and the human labeling check.
+    \item The final report and presentation.
+\end{itemize}
+For the human check, both authors labeled the same 400 resume-posting pairs independently, which allowed the agreement between the two authors to be measured.
+Over the course of the project, we made about 89,500 requests to the ASU Voyager API, using about 250 million tokens.
+
+\section{Conclusions}
+We presented GetWork, a two-way matching framework that clusters corpus
+skills into a taxonomy and adds the cluster names of each document to
+its embedded text (Full), and compared it with a keyword baseline (B1+)
+and an embedding baseline without the taxonomy (B2). Both embedding
+systems ranked clearly above keyword matching, with B2 leading B1+ by
+0.177 nDCG@10. In answer to our research question, the taxonomy
+performs on par with the embedding baseline in ranking, with Full 0.006
+below B2 and no significant difference, for the reasons discussed in
+Section~VI-F.
+
+The human check supports this order, as B2 and Full ranked above B1+
+under the judge labels and under each author's labels. The authors
+showed fair agreement ($\kappa = 0.288$), which indicates that the
+boundary between labels 1 and 2 is subjective, and the gap between Full
+and B2 is smaller than the effect of changing the labeler. The taxonomy
+can support the explanations and the dot plot by supplying related
+skills, but neither role is measured by nDCG@10, and the difficulty levels of
+the dot plot have not been validated.
+
+These findings come from a single corpus pair in one domain (IT),
+labels from LLM judges, a human set of 400 pairs and design choices
+made on an earlier tree. Further work is needed in three directions.
+First, the explanations and the dot plot should be evaluated with job
+seekers and recruiters, since this is where the taxonomy is expected to
+contribute.
+Second, a sharper rubric for label 2, or more annotators, is needed
+before a gap as small as the one between Full and B2 can be resolved.
+Third, future work could use the taxonomy at the skill level, for
+example by giving related skills partial credit in the score itself,
+and evaluate it with labels that weigh the listed skills more directly.
+
+% TODO: References (1 pt)
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
