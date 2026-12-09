@@ -1,0 +1,32 @@
+{
+  "description": "Final run: B1+, B2 (record order) and Full (summary format) of one tree on the pinned test queries, frozen judge_v1 rubric, judges gemma and kimi.",
+  "judges": [
+    {
+      "family": "google",
+      "id": "judge-a",
+      "model": "gemma4-31b-it"
+    },
+    {
+      "family": "moonshot",
+      "id": "judge-k",
+      "model": "kimi-k3-1-pro"
+    }
+  ],
+  "name": "final_kimi",
+  "queries": "test",
+  "reference": "B2",
+  "systems": {
+    "B1+": {
+      "system": "B1+",
+      "tree": "artifacts_final"
+    },
+    "B2": {
+      "system": "B2",
+      "tree": "artifacts_final"
+    },
+    "Full": {
+      "system": "Full",
+      "tree": "artifacts_final"
+    }
+  }
+}
