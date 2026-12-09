@@ -311,7 +311,7 @@ B1+, B2 and Full, no API calls): `[ARTIFACTS_DIR=...] [K=5] bash scripts/match_r
 ### 6.11 `scripts/run_pipeline.sh` (everything after structuring)
 
 ```
-[STRUCTURED_DIR=...] [ARTIFACTS_DIR=...] [PROCESSED_DIR=...] [CLUSTER_CONFIG_ID=...] \
+[STRUCTURED_DIR=...] [ARTIFACTS_DIR=...] [PROCESSED_DIR=...] [CLUSTER_CONFIG_ID=...] [TOP_N=...] \
 [NAME_METHOD=llm|heuristic] [NAME_WORKERS=4] [NAME_OVERLAP_ROUNDS=2] [NAME_FIT_ROUNDS=1] bash scripts/run_pipeline.sh [CONFIG_ID]
 ```
 
@@ -324,6 +324,7 @@ preprocessing, the structurer, or the web app. It changes to the repo root, so u
 | `ARTIFACTS_DIR` | `artifacts` | output tree for every step. **Set it** (for example `artifacts_trial/v6`) to land where the web app's default looks |
 | `PROCESSED_DIR` | `data/processed` | read by `relabel` and `doc-embed build` |
 | `CONFIG_ID` argument or `CLUSTER_CONFIG_ID` | `kmeans-01` (k=10, exactly 10 clusters, no noise) | what `taxonomy select --config-id` picks right after `grid`; the argument wins; grid's own pick is always overridden |
+| `TOP_N` | unset (`taxonomy counts` default, 1000) | optional positive integer passed as `taxonomy counts --top-n`; anything else exits 2 before any step. Kmeans ids in the default grid: `kmeans-01` k=10, `-02` 15, `-03` 20, `-04` 30, `-05` 40, `-06` 60 |
 | `NAME_METHOD` | `llm` | `heuristic` is for offline runs and adds `--allow-member-names` to `taxonomy build` |
 | `NAME_WORKERS` | `4` | passed as `taxonomy name --workers` |
 | `NAME_OVERLAP_ROUNDS` | `2` | passed as `--overlap-rounds` (`0` disables) |
@@ -344,10 +345,11 @@ Examples:
 ```
 bash scripts/run_pipeline.sh                                    # artifacts/, kmeans-01
 bash scripts/run_pipeline.sh kmeans-04                          # another configuration
+ARTIFACTS_DIR=artifacts_trial/v8 TOP_N=3000 bash scripts/run_pipeline.sh kmeans-04   # 3000 skills, k=30, fresh folder
 ARTIFACTS_DIR=artifacts_trial/v6 bash scripts/run_pipeline.sh 2>&1 | tee artifacts_trial/v6/pipeline_run.txt
 ```
 
-Log convention (`pipeline_run.txt`): the script itself writes no log. This repo's agent rules (`.claude/agents/orchestrator.md`) save the
+Log convention (`pipeline_run.txt`): the script itself writes no log. The development convention is to save the
 full console output of a run to `artifacts_trial/vN/pipeline_run.txt` (next unused `vN`, never overwriting an earlier log). Do the same
 with `tee` as above (create the folder first: `mkdir -p artifacts_trial/v6`).
 
@@ -525,6 +527,8 @@ P@10, MRR, judge and human agreement, the cluster ARI and a report.
   files are irreplaceable.
 - Only `evaluate judge` makes real Voyager calls (it reads `.env`). Those runs are user-run only.
 - `bash scripts/run_evaluation.sh STAGE` runs one stage; judge stages need `USER_RUN_JUDGE=1`.
+- `bash scripts/run_evaluation_preliminary.sh` runs a preliminary evaluation (default B1+
+  weights, no human check) to a report; same `USER_RUN_JUDGE=1` rule.
 
 ```
 uv run evaluate sample --artifacts-dir artifacts_trial/v6 --out-dir eval_out/v6
