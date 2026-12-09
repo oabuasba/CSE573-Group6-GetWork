@@ -261,3 +261,10 @@ eval/plus/batches/*/judge-*_*.jsonl
 eval/plus/batches/*/requests.jsonl
 eval/plus/batches/*/embed_*.jsonl
 eval/plus/batches/*/probes-*_*.jsonl
+
+docs/presentation
+
+artifacts_final
+
+# Overleaf paper clone (separate git repo)
+docs/overleaf/
