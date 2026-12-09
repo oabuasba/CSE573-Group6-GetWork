@@ -1,0 +1,49 @@
+{
+  "alias_table_version": "sha256:7be7479cb183",
+  "b2_order": "record",
+  "examples": [
+    {
+      "id": "r-00001",
+      "text_b2": "Title: Database Administrator\nLevel: Associate\nSkills: Database Administration, SQL Server, SQL, SQL Queries, Stored Procedures, Clustering, Backups, T-SQL, Virtualization, R2, Maintenance, Shipping, SSIS, SSRS, SQL Profiler, Windows, Idera SQLdm, ETL, Log Shipping, Database Mirroring, Always On Availability Group, High Availability, Disaster Recovery, SOX compliance",
+      "text_full": "Title: Database Administrator\nLevel: Associate\nSkills: Database Administration, SQL Server, SQL, SQL Queries, Stored Procedures, Clustering, Backups, T-SQL, Virtualization, R2, Maintenance, Shipping, SSIS, SSRS, SQL Profiler, Windows, Idera SQLdm, ETL, Log Shipping, Database Mirroring, Always On Availability Group, High Availability, Disaster Recovery, SOX compliance\nSkill areas: Database Management (9), Network Administration (2), Distributed Systems (1), Microsoft and Adobe Suites (1), Project Delivery Frameworks (1)"
+    },
+    {
+      "id": "r-00002",
+      "text_b2": "Title: Database Administrator\nLevel: Mid-Senior level\nSkills: SQL Server Management Studio, Visual Studio, SQL, Microsoft PowerPoint, Windows, Microsoft Office, Assembly Language, C, C#, Visual Basic, Java Programming, Microprocessors, Hardware/Systems Design, Digital Electronics, System organization, Microsoft Excel",
+      "text_full": "Title: Database Administrator\nLevel: Mid-Senior level\nSkills: SQL Server Management Studio, Visual Studio, SQL, Microsoft PowerPoint, Windows, Microsoft Office, Assembly Language, C, C#, Visual Basic, Java Programming, Microprocessors, Hardware/Systems Design, Digital Electronics, System organization, Microsoft Excel\nSkill areas: Microsoft and Adobe Suites (4), Server-Side Programming (4), Database Management (2)"
+    },
+    {
+      "id": "r-00003",
+      "text_b2": "Title: Oracle Database Administrator\nLevel: Associate\nSkills: Databases, Oracle, SQL, Linux, RMAN, Dataguard, Red Hat Enterprise Linux, UNIX, ASM, HTML, DBCA, Netca, Export/Import, SQL*Plus, Putty",
+      "text_full": "Title: Oracle Database Administrator\nLevel: Associate\nSkills: Databases, Oracle, SQL, Linux, RMAN, Dataguard, Red Hat Enterprise Linux, UNIX, ASM, HTML, DBCA, Netca, Export/Import, SQL*Plus, Putty\nSkill areas: Database Management (6), Linux Administration (3), Build and Test Automation (1), Front-end Development (1), Server-Side Programming (1)"
+    }
+  ],
+  "level_bands": [
+    2.0,
+    5.0
+  ],
+  "level_counts": {
+    "Associate": 7249,
+    "Director": 0,
+    "Entry level": 1801,
+    "Executive": 0,
+    "Internship": 0,
+    "Mid-Senior level": 18986,
+    "Not specified": 743
+  },
+  "level_source_counts": {
+    "listed": 0,
+    "missing": 743,
+    "years": 28036
+  },
+  "mean_skills": 40.534174224260745,
+  "n_documents": 28779,
+  "n_empty_skills": 100,
+  "other_share": 0.34917057640032473,
+  "relabel_backend": null,
+  "relabel_mode": "lookup_only",
+  "relabel_model": null,
+  "serialization_version": "ser_v1+summary",
+  "source": "resumes",
+  "taxonomy_version": "sha256:5b2b257c1e66"
+}

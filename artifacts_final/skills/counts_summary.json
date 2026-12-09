@@ -1,0 +1,14 @@
+{
+  "alias_table_version": "sha256:7be7479cb183",
+  "mention_coverage": 0.638447911273571,
+  "min_df": 2,
+  "n_distinct_skills": 139916,
+  "n_docs": {
+    "postings": 8416,
+    "resumes": 28779
+  },
+  "n_selected": 1000,
+  "one_corpus_only_fraction": 0.096,
+  "selected_skills_version": "sha256:80dc235fdc4c",
+  "top_n": 1000
+}

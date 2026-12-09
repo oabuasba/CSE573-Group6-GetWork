@@ -1,0 +1,11 @@
+cluster_id,name,size,top_members,method,status,model,backend,prompt_version
+0,Server-Side Programming,164,Java; Python; PHP; C++; C#,llm,ok,qwen38-27b,voyager,name_v2
+1,Build and Test Automation,101,Eclipse; Waterfall; ANT; Cassandra; TOAD,llm,ok,qwen38-27b,voyager,name_v2+refit_v1
+2,Linux Administration,31,Linux; UNIX; PowerShell; Bash; Shell Scripting,llm,ok,qwen38-27b,voyager,name_v2
+3,Microsoft and Adobe Suites,83,Windows; Microsoft Office; Active Directory; Excel; SharePoint,llm,ok,qwen38-27b,voyager,name_v2+refit_v1
+4,Distributed Systems,114,AWS; MongoDB; Docker; Azure; Log4j,llm,ok,qwen38-27b,voyager,name_v2+refit_v1
+5,Front-end Development,116,HTML; JavaScript; CSS; jQuery; XML,llm,ok,qwen38-27b,voyager,name_v2
+6,Database Management,99,SQL; MySQL; Oracle; SQL Server; Pl/sql,llm,ok,qwen38-27b,voyager,name_v2
+7,Project Delivery Frameworks,75,Agile; Scrum; Project Management; SDLC; ITIL,llm,ok,qwen38-27b,voyager,name_v2+refit_v1
+8,Network Administration,149,VMware; DNS; Tcp/ip; Cisco; DHCP,llm,ok,qwen38-27b,voyager,name_v2
+9,DevOps and Testing Tools,68,Git; JIRA; Jenkins; SVN; GitHub,llm,ok,qwen38-27b,voyager,name_v2

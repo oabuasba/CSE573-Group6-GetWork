@@ -1,0 +1,11 @@
+cluster_id,name,size,df_resumes,df_postings,n_both,n_resumes_only,n_postings_only
+0,Server-Side Programming,164,152295,9791,135,29,0
+1,Build and Test Automation,101,49284,1679,85,16,0
+2,Linux Administration,31,30371,2228,27,4,0
+3,Microsoft and Adobe Suites,83,75382,4184,78,5,0
+4,Distributed Systems,114,55757,12330,110,4,0
+5,Front-end Development,116,150399,8230,101,15,0
+6,Database Management,99,84370,5936,89,10,0
+7,Project Delivery Frameworks,75,38778,4904,70,5,0
+8,Network Administration,149,65984,5735,144,5,0
+9,DevOps and Testing Tools,68,56594,4581,65,3,0

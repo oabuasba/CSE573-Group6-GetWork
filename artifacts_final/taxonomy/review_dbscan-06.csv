@@ -1,0 +1,37 @@
+cluster_id,size,df_sum,members
+0,17,38721,HTML; XML; JSON; Dhtml; xHTML; XSLT; DOM; XSD; XSL; SAX; XPath; JAXP; DTD; html/css; XAML; Css/Css3; Html/Html5
+1,66,71374,SQL; MySQL; Oracle; SQL Server; Pl/sql; PostgreSQL; DB2; T-SQL; SSIS; MS Access; Access; SQLite; Database; SQL Developer; RMAN; Sybase; MS Sql; Teradata; SQLAlchemy; Oracle Database; Microsoft Access; Rdbms; SQL Server Management Studio; DBA; SQL Alchemy
+2,32,49661,Java; JSP; J2EE; Struts; Apache; Tomcat; Apache Tomcat; JBoss; Servlets; WebLogic; IIS; EJB; JSF; WebSphere; JSTL; LAMP; JNDI; Core Java; Web Logic; Nginx; JDK; WAMP; Java Beans; Web Sphere; Apache Web Server
+3,21,24266,Linux; UNIX; Ubuntu; Solaris; CentOS; AIX; Red Hat; Red Hat Linux; RHEL; HP-UX; Sun Solaris; Redhat; Unix/Linux; Debian; Fedora; Kali Linux; RedHat Linux; Linux/Unix; Novell; Red Hat Enterprise Linux; SUSE Linux
+4,22,27787,Git; SVN; GitHub; CVS; Bitbucket; Subversion; TFS; Bugzilla; GitLab; Perforce; VSS; Clear Case; ClearCase; Tortoise SVN; Team Foundation Server; Visual Source Safe; PVCS; Source Tree; Rational Clear Case; Version control; Git Hub; SourceTree
+5,17,22629,Microsoft Office; Excel; SharePoint; PowerPoint; Word; Microsoft Excel; MS Project; Microsoft Word; Microsoft Project; Microsoft Office Suite; MS Word; Microsoft SharePoint; MS Office Suite; Microsoft; Microsoft PowerPoint; Power Point; MS PowerPoint
+6,12,15816,Agile; Scrum; SDLC; Agile Methodology; Kanban; Agile Scrum; Agile Methodologies; Scrum Master; Agile/Scrum; Agile Development; Six Sigma; SAFe
+7,41,30414,AWS; Docker; Azure; S3; EC2; Kubernetes; Ansible; Google Cloud Platform; Heroku; Terraform; IAM; Lambda; EBS; Amazon EC2; SaaS; AWS ec2; OpenStack; Amazon S3; Amazon Web Services (AWS); AWS S3; AWS Lambda; Cloud Formation; ELB; CloudWatch; Cloud Computing
+8,35,55604,JavaScript; jQuery; Node.js; React; Angular; AngularJS; TypeScript; Angular JS; Redux; NPM; Angular.js; Backbone.js; React JS; Vue.js; Bower; ES6; Express.js; Backbone JS; React Native; RxJS; Require.js; Handlebars; Angular CLI; Express JS; jQuery Mobile
+9,88,46494,Eclipse; Waterfall; ANT; Cassandra; TOAD; Jasmine; LESS; Grunt; Remedy; Karma; Putty; Puppet; Chef; Nessus; RAD; R; Mocha; Rally; Jersey; Cucumber; Pig; Spyder; Swing; Pyramid; AWR
+10,16,16850,C#; MVC; ASP.NET; .NET; ASP; Entity Framework; ADO.Net; LINQ; ASP.NET MVC; .NET Framework; WPF; MVVM; .NET Core; C#.NET; Unity; Silverlight
+11,12,8151,VMware; Hyper-V; Virtualization; vSphere; VMware ESXi; VMware vSphere; Vagrant; ESXi; vCenter; VirtualBox; VMware ESX; KVM
+12,23,20314,Hibernate; Spring; JDBC; Spring Boot; Spring MVC; JPA; Spring Security; Spring Framework; Spring Batch; Spring AOP; iBatis; Spring IOC; Spring Cloud; Spring JDBC; Spring Core; Spring Data; HQL; Spring ORM; Spring Integration; Spring DAO; MyBatis; AOP; ORM
+13,23,14950,JUnit; Selenium; TDD; Postman; Mockito; Soap UI; SoapUI; Protractor; TestNG; PyUnit; testing; PyTest; Jest; JMeter; Unit Testing; Test Driven Development; NUnit; Selenium Web Driver; Selenium WebDriver; BDD; Rspec; Test-Driven Development; Robot Framework
+14,15,15189,SOAP; REST; REST API; Web Services; RESTful; RESTful web services; API; UDDI; Swagger; Web API; GraphQL; APIs; API Gateway; REST Web Services; RESTful services
+15,40,24967,DNS; Tcp/ip; DHCP; VPN; Networking; FTP; LAN; SSH; OSPF; BGP; WAN; VPC; Eigrp; Tcp; MPLS; VLAN; Ethernet; IPsec; NFS; NAS; UDP; VLANs; NAT; SFTP; Wireless
+16,22,12930,Photoshop; Visio; Adobe Photoshop; Dreamweaver; Illustrator; Flash; Adobe Dreamweaver; Adobe; Adobe Illustrator; InDesign; Adobe Creative Suite; Sketch; Graphic Design; Adobe Flash; AutoCAD; iText; Adobe Acrobat; After Effects; SVG; Axure; ActionScript; InVision
+17,10,8333,PowerShell; Bash; Shell Scripting; Scripting; UNIX Shell Scripting; Shell; Shell Scripts; Shell Script; UNIX Shell Scripts; Unix shell
+18,11,4916,JMS; RabbitMQ; SQS; Apache Camel; Rabbit MQ; IBM mq; Active MQ; ActiveMQ; Mule ESB; MQ Series; IBM MQ Series
+19,21,14083,Visual Studio; NetBeans; Sublime Text; PyCharm; IntelliJ; Notepad++; Android Studio; Net Beans; Visual Studio Code; Eclipse IDE; IntelliJ IDEA; WebStorm; Xcode; JDeveloper; Emacs; MyEclipse; JBuilder; Web Storm; Spring Tool Suite; VS Code; Vim
+20,15,6654,Security; Network Security; SIEM; Information Security; Disaster Recovery; Cyber Security; Risk Management; Data Guard; It Security; Incident Response; Cybersecurity; Penetration Testing; Risk Assessment; Vulnerability Management; IDS/IPS
+21,20,10060,Hadoop; Kafka; Spark; Hive; HDFS; HBase; Sqoop; PySpark; Apache Spark; MapReduce; Apache Cassandra; Apache Kafka; Flume; Oozie; Snowflake; Spark Streaming; Clustering; Cloudera; Spark SQL; Map Reduce
+22,10,6224,Exchange; Outlook; Microsoft Exchange; SMTP; Lotus Notes; Exchange Server; Microsoft Outlook; O365; MS Exchange; MS Outlook
+23,13,8112,Android; iOS; Mac; Mac OS; Mac OS X; MacOS; Mac OSX; Blackberry; Ionic; Objective-C; iPhone; OSX; Apple
+24,10,6829,WSDL; Jax-ws; JAXB; Jax-RS; WCF; Apache CXF; Jax-rpc; Apache Axis; Apache Axis2; CXF
+25,13,5085,CompTIA A+; CompTIA Security+; CCNA; Security+; Cissp; CompTIA Network+; Comptia; MCSE; Network+; CCNP; A+ Certified; CCNA Routing and Switching; MCSA
+26,16,5413,NIST; Hipaa; SSL; Fisma; PCI; SOX; FIPS 199; ISO 27001; PKI; Encryption; IDS; NIST 800-53; IPS; FedRAMP; PCI DSS; ISO
+27,14,5597,Project Management; Change Management; Training; Strategic Planning; Vendor Management; budget; PM; Program Management; Management; Process Improvement; Operations; Project; Estimating; Budgeting
+28,12,6149,SAP; Salesforce; ServiceNow; Service Now; CRM; ERP; Quickbooks; PeopleSoft; Sales; Salesforce.com; MailChimp; Zendesk
+29,12,4064,Citrix; Symantec; SonicWall; Veeam; NetApp; McAfee; Fortinet; Backup Exec; Cisco Meraki; NetBackup; Symantec Backup Exec; Symantec Endpoint Protection
+30,10,7550,NumPy; Pandas; Matplotlib; SciPy; Matlab; scikit-learn; TensorFlow; PyTables; Keras; NLTK
+31,8,1692,WinSCP; RDP; VNC; Remote Desktop; FileZilla; TeamViewer; LogMeIn; Bomgar
+32,11,2838,Data Analysis; Cognos; Business Intelligence; Data Modeling; Data Entry; Business Analysis; Business Objects; Data Warehousing; Big Data; Data Mining; Data Warehouse
+33,9,4606,Customer Service; Technical Support; Desktop Support; Help Desk; Troubleshooting; Service Desk; Tech Support; Maintenance; Computer Repair
+34,10,11590,Python; PyQt; wxPython; PyDev; PyScripter; PySide; PyStudio; Jython; PyJamas; QT
+-1,273,202900,Windows; CSS; JIRA; Bootstrap; Active Directory; PHP; AJAX; C++; Jenkins; MongoDB; C; Maven; Wordpress; Django; Cisco; SASS; UML; Perl; Flask; Log4j; Splunk; Tableau; Confluence; ITIL; Gulp

@@ -1,0 +1,54 @@
+[judge-a] judged 50/471 pairs (50 ok, 0 failed, 0 skipped as already done) elapsed 70s, ETA 591s
+[judge-a] judged 100/471 pairs (100 ok, 0 failed, 0 skipped as already done) elapsed 135s, ETA 502s
+[judge-a] judged 150/471 pairs (150 ok, 0 failed, 0 skipped as already done) elapsed 205s, ETA 438s
+[judge-a] judged 200/471 pairs (200 ok, 0 failed, 0 skipped as already done) elapsed 276s, ETA 373s
+[judge-a] judged 250/471 pairs (250 ok, 0 failed, 0 skipped as already done) elapsed 349s, ETA 308s
+[judge-a] judged 300/471 pairs (300 ok, 0 failed, 0 skipped as already done) elapsed 415s, ETA 236s
+[judge-a] judged 350/471 pairs (350 ok, 0 failed, 0 skipped as already done) elapsed 477s, ETA 165s
+[judge-a] judged 400/471 pairs (400 ok, 0 failed, 0 skipped as already done) elapsed 537s, ETA 95s
+[judge-a] judged 450/471 pairs (450 ok, 0 failed, 0 skipped as already done) elapsed 593s, ETA 28s
+[judge-a] judged 471/471 pairs (471 ok, 0 failed, 0 skipped as already done) elapsed 620s
+[judge-a gemma4-31b-it] judged 471 ok, 0 failed
+[judge-c] judged 50/471 pairs (50 ok, 0 failed, 0 skipped as already done) elapsed 49s, ETA 410s
+[judge-c] judged 100/471 pairs (100 ok, 0 failed, 0 skipped as already done) elapsed 86s, ETA 319s
+[judge-c] judged 150/471 pairs (150 ok, 0 failed, 0 skipped as already done) elapsed 124s, ETA 265s
+[judge-c] judged 200/471 pairs (200 ok, 0 failed, 0 skipped as already done) elapsed 160s, ETA 216s
+[judge-c] judged 250/471 pairs (250 ok, 0 failed, 0 skipped as already done) elapsed 200s, ETA 177s
+[judge-c] judged 300/471 pairs (300 ok, 0 failed, 0 skipped as already done) elapsed 238s, ETA 136s
+[judge-c] judged 350/471 pairs (350 ok, 0 failed, 0 skipped as already done) elapsed 275s, ETA 95s
+[judge-c] judged 400/471 pairs (400 ok, 0 failed, 0 skipped as already done) elapsed 311s, ETA 55s
+[judge-c] judged 450/471 pairs (450 ok, 0 failed, 0 skipped as already done) elapsed 346s, ETA 16s
+[judge-c] judged 471/471 pairs (471 ok, 0 failed, 0 skipped as already done) elapsed 363s
+[judge-c granite41-30b] judged 471 ok, 0 failed
+job final: 3 systems, 60 queries (test), 1293 pooled pairs, 822 already labeled, 471 new pairs = 942 judge calls; judges gemma4-31b-it + granite41-30b
+# Experiment: final (test queries, reference B2)
+
+Judges (min of two): gemma4-31b-it + granite41-30b
+
+Final run: B1+, B2 (record order) and Full (summary format) of one tree on the pinned test queries, frozen judge_v1 rubric, judges gemma and granite.
+
+## both
+
+| System | nDCG@10 | P@10 | MRR | nDCG vs ref | 95% CI | p | p (Holm) |
+|---|---|---|---|---|---|---|---|
+| B2 | 0.853 | 0.395 | 0.640 | reference | | |  |
+| Full | 0.847 | 0.377 | 0.633 | -0.006 | [-0.025, 0.012] | 0.536 | 0.536 |
+| B1+ | 0.676 | 0.207 | 0.401 | -0.177 | [-0.231, -0.128] | <0.001 | <0.001 |
+
+## resume_to_posting
+
+| System | nDCG@10 | P@10 | MRR | nDCG vs ref | 95% CI | p | p (Holm) |
+|---|---|---|---|---|---|---|---|
+| B2 | 0.837 | 0.427 | 0.646 | reference | | |  |
+| Full | 0.821 | 0.393 | 0.632 | -0.015 | [-0.036, 0.006] | 0.167 | 0.167 |
+| B1+ | 0.709 | 0.253 | 0.541 | -0.127 | [-0.184, -0.073] | <0.001 | <0.001 |
+
+## posting_to_resume
+
+| System | nDCG@10 | P@10 | MRR | nDCG vs ref | 95% CI | p | p (Holm) |
+|---|---|---|---|---|---|---|---|
+| Full | 0.873 | 0.360 | 0.635 | 0.003 | [-0.028, 0.035] | 0.856 | 0.856 |
+| B2 | 0.870 | 0.363 | 0.634 | reference | | |  |
+| B1+ | 0.643 | 0.160 | 0.262 | -0.227 | [-0.315, -0.150] | <0.001 | <0.001 |
+
+wrote eval/final/leaderboard.md

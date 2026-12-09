@@ -264,7 +264,14 @@ eval/plus/batches/*/probes-*_*.jsonl
 
 docs/presentation
 
-artifacts_final
+# artifacts_final holds the final build without the large document embeddings and the large JSONL copies
+# (the parquet copies are kept); the replication README says how to regenerate them.
+artifacts_final/documents/**/*.npy
+artifacts_final/documents/**/*.jsonl
+artifacts_final/canonical/resumes/resumes_canonical.jsonl
+artifacts_final/relabeled/resumes/resumes_relabeled.jsonl
+artifacts_final/skills/_embed_cache/
+artifacts_final/_old_grouped_headers/
 
 # Overleaf paper clone (separate git repo)
 docs/overleaf/

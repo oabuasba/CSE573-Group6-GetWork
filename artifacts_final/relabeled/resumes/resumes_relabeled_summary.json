@@ -1,0 +1,29 @@
+{
+  "alias_table_version": "sha256:7be7479cb183",
+  "incomplete_by_reason": {
+    "few_skills": 2661,
+    "low_coverage": 6086,
+    "no_skills": 100
+  },
+  "mean_known_fraction": 0.646904224046772,
+  "n_incomplete": 8847,
+  "n_records": 28779,
+  "n_reextract_failed": 0,
+  "n_reextracted": 0,
+  "n_skills_final": 1166533,
+  "n_unseen_distinct": 122955,
+  "n_unseen_unresolved": 0,
+  "p10_threshold": 9,
+  "relabel_backend": null,
+  "relabel_mode": "lookup_only",
+  "relabel_model": null,
+  "relabel_prompt_version": null,
+  "source": "resumes",
+  "taxonomy_version": "sha256:5b2b257c1e66",
+  "via_counts": {
+    "default": 407319,
+    "llm": 0,
+    "noise": 0,
+    "taxonomy": 759214
+  }
+}
