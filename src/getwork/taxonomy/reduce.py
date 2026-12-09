@@ -1,4 +1,4 @@
-"""UMAP reduction of the skill vectors (TX-3); the reducer is injectable (TX-8)."""
+"""UMAP reduction of the skill vectors; the reducer is injectable."""
 
 from __future__ import annotations
 

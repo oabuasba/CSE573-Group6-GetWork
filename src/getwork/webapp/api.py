@@ -1,4 +1,4 @@
-"""FastAPI app over an Engine and an Explainer (CC-18, ADR-16, ADR-17)."""
+"""FastAPI app over an Engine and an Explainer."""
 
 import logging
 import traceback
@@ -88,7 +88,7 @@ def _install_error_handlers(app: FastAPI, secrets: Sequence[str]) -> None:
 def _skill_difficulty(
     index: DifficultyIndex | None, direction: models.Direction, query: models.DocumentView
 ) -> models.SkillDifficulty | None:
-    """Ratings of the query posting's skills; only candidate searches carry them (ADR-43)."""
+    """Ratings of the query posting's skills; only candidate searches carry them."""
     if index is None or direction != "posting_to_resume":
         return None
     return models.SkillDifficulty(

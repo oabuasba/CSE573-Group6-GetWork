@@ -72,7 +72,7 @@ def _setup(result: Mapping) -> list[str]:
         f"- queries: {result['n_queries']}; complete queries: "
         + ", ".join(f"{d} {complete[d]}" for d in DIRECTIONS),
         f"- final systems: {SYSTEM_NOTE}",
-        f"- mapping used (CC-6 id = name in topk.json): {mapping}", "",
+        f"- mapping used (id = name in topk.json): {mapping}", "",
     ]  # fmt: skip
 
 

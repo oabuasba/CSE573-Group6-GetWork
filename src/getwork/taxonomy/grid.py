@@ -1,4 +1,4 @@
-"""The clustering grid: configurations, running them and scoring the labels (TX-3, TX-4)."""
+"""The clustering grid: configurations, running them and scoring the labels."""
 
 from __future__ import annotations
 
@@ -111,7 +111,7 @@ class ConfigResult:
 def score_labels(
     labels: np.ndarray, vectors: np.ndarray
 ) -> tuple[int, float, float | None, float]:
-    """Silhouette is cosine, on the original vectors, for clustered rows only (TX-4)."""
+    """Silhouette is cosine, on the original vectors, for clustered rows only."""
     from sklearn import metrics
 
     clustered = labels >= 0

@@ -1,9 +1,8 @@
 # Pipeline run v7
 
-The artifact tree behind the preliminary evaluation and the slides: alias table, canonical
+The artifact tree behind the preliminary evaluation: alias table, canonical
 records, skill vectors, taxonomy (k-means, 10 clusters), relabeled records, document records,
-and top-k retrieval results for B1+, B2 and Full. Built from `data/structured` (10,567 resumes,
-8,416 postings) with `pipeline_run.txt` as the log of the original run (it was produced under
+and top-k retrieval results for B1+, B2 and Full. Built from an earlier structured set of 10,567 resumes and 8,416 postings (`data/structured` now holds 28,779 resumes) with `pipeline_run.txt` as the log of the original run (it was produced under
 `artifacts_trial/v7`, so the log shows that path).
 
 ## Committed

@@ -6,11 +6,11 @@ See `src/getwork/evaluation/README.md` for the commands.
 
 ## `preliminary_results/`
 
-The run reported in the slides: artifacts `data/pipeline_run_v7`, two LLM judges (Gemma 4 31B
+The preliminary run: artifacts `data/pipeline_run_v7`, two LLM judges (Gemma 4 31B
 and Llama 4 Maverick 17B), rubric judge_v1 frozen before the test stage, 10 + 10 dev and
 30 + 30 test queries, B1+ with default weights. Produced by
-`scripts/bash/run_evaluation_preliminary.sh` (log: `v7_rubric_run.log`, not committed because of the `*.log` ignore rule). The deck reads
-`metrics.json` and `agreement.json` from here.
+`scripts/bash/run_evaluation_preliminary.sh` (log: `v7_rubric_run.log`, not committed because of the `*.log` ignore rule). Its results are
+`metrics.json` and `agreement.json`.
 
 ## `plus/`
 

@@ -1,4 +1,4 @@
-"""Pair ids, pair tables and the blind rows that judges and annotators see (CC-8)."""
+"""Pair ids, pair tables and the blind rows that judges and annotators see."""
 
 from __future__ import annotations
 

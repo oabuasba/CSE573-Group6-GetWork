@@ -1,4 +1,4 @@
-"""Built-in demo data and DemoEngine: no artifacts, no key, no GPU (ADR-15)."""
+"""Built-in demo data and DemoEngine: no artifacts, no key, no GPU."""
 
 from collections.abc import Collection
 
@@ -139,7 +139,7 @@ def _notes(query: models.DocumentView) -> list[models.Note]:
 
 
 def _form_level(form: models.FormQuery, side: models.Side) -> tuple[str, str]:
-    """Postings use the listed level, resumes derive it from years (CC-16)."""
+    """Postings use the listed level, resumes derive it from years."""
     if side == "posting":
         listed = levels.normalize_listed_level(form.level)
         return (listed, "listed") if listed else (levels.NOT_SPECIFIED, "missing")

@@ -1,4 +1,4 @@
-"""Fit review of cluster names: a judge lists names that do not describe their members, then renames (ADR-26)."""
+"""Fit review of cluster names: a judge lists names that do not describe their members, then renames."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Pydantic types of the web API (CC-18). Must not import FastAPI."""
+"""Pydantic types of the web API. Must not import FastAPI."""
 
 from typing import Annotated, Any, Literal, Union
 
@@ -13,7 +13,7 @@ from pydantic import (
 
 Side = Literal["resume", "posting"]
 Direction = Literal["resume_to_posting", "posting_to_resume"]
-SystemId = Literal["B1+", "B2", "Full"]  # CC-6 ids
+SystemId = Literal["B1+", "B2", "Full"]
 Via = Literal["taxonomy", "noise", "llm", "default"]
 Difficulty = Literal["easy", "medium", "hard"]
 
@@ -56,7 +56,7 @@ class TextQuery(_Req):
 class FormQuery(_Req):
     kind: Literal["form"]
     title: str = Field(default="", max_length=200)
-    level: str | None = Field(default=None, max_length=40)  # postings only (CC-16 DE-3)
+    level: str | None = Field(default=None, max_length=40)  # postings only
     years_experience: float | None = Field(default=None, ge=0, le=60)
     skills: list[str] = Field(default_factory=list, max_length=MAX_SKILLS)
 
@@ -88,7 +88,7 @@ class DocumentView(BaseModel):
     id: str | None  # None for a document built from the query
     side: Side
     title: str | None
-    level: str  # a CC-16 level or "Not specified"
+    level: str  # a level name or "Not specified"
     level_source: str | None  # "listed" | "years" | "missing" | None
     years_experience: float | None
     skills: list[DocSkill] = Field(max_length=200)
@@ -131,7 +131,7 @@ class Match(BaseModel):
     score: float
     document: DocumentView
     evidence: Evidence
-    display_name: str | None = None  # placeholder name, resume matches only (CC-21)
+    display_name: str | None = None  # placeholder name, resume matches only
 
 
 class Note(BaseModel):
@@ -155,7 +155,7 @@ class Provenance(BaseModel):
 
 
 class SkillDifficulty(BaseModel):
-    """Difficulty ratings of the query posting's skills, posting_to_resume only (CC-22, ADR-43)."""
+    """Difficulty ratings of the query posting's skills, posting_to_resume only."""
 
     version: str  # RatingsFile.version
     prompt_version: str

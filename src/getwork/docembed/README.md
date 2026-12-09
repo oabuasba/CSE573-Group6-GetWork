@@ -41,7 +41,7 @@ full-corpus run.
 ## B2 order (Q-10)
 
 `--b2-order grouped` (default) keeps the Full text's grouped skill order, which is literally
-"the same text without the labels" (ADR-5) but lets adjacency carry some cluster information to
+"the same text without the labels" but lets adjacency carry some cluster information to
 B2. `--b2-order record` keeps each record's own skill order for a cleaner ablation. The choice is
 stored in every summary and vector meta and must match across sources.
 

@@ -1,4 +1,4 @@
-// Pure helpers for the skill dot plot on candidate results (skill-dot-plot spec, ADR-43).
+// Pure helpers for the skill dot plot on candidate results.
 import { UNNAMED_CANDIDATE } from "./candidateCopy.js";
 
 export const LEVELS = ["easy", "medium", "hard", "unrated"];

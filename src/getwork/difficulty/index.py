@@ -1,4 +1,4 @@
-"""Lookup over a skill difficulty ratings file, loaded once by the web app (CC-22, ADR-43).
+"""Lookup over a skill difficulty ratings file, loaded once by the web app.
 
 No imports from getwork.llm, getwork.webapp or openai: the web app imports this module.
 """

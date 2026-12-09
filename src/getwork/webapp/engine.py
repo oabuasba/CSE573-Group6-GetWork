@@ -1,4 +1,4 @@
-"""The Engine protocol: where documents and vectors come from (CC-18, ADR-15)."""
+"""The Engine protocol: where documents and vectors come from."""
 
 from dataclasses import dataclass
 from typing import Protocol

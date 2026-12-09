@@ -26,7 +26,7 @@ class PoolPair:
 class QueryPool:
     direction: str
     query_id: str
-    top: dict[str, list[str]]  # CC-6 id -> the 10 pair ids in rank order
+    top: dict[str, list[str]]  # system id -> the 10 pair ids in rank order
     pool: list[str]  # sorted distinct union of the three top lists
 
 

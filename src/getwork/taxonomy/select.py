@@ -1,4 +1,4 @@
-"""Automatic configuration choice under the ADR-6 noise cap (TX-5)."""
+"""Automatic configuration choice under the noise cap."""
 
 from __future__ import annotations
 

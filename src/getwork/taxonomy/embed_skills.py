@@ -1,4 +1,4 @@
-"""Embed the selected skills, each alone and unprefixed (TX-2), into row-aligned vector files."""
+"""Embed the selected skills, each alone and unprefixed, into row-aligned vector files."""
 
 from __future__ import annotations
 

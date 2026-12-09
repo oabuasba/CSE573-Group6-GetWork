@@ -1,4 +1,4 @@
-"""Relabeled records (CC-15): per-skill clusters, final skill sets, outputs and their reader."""
+"""Relabeled records: per-skill clusters, final skill sets, outputs and their reader."""
 
 from __future__ import annotations
 

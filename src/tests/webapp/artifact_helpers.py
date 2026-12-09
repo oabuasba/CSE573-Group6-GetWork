@@ -18,7 +18,7 @@ P10 = 3
 
 
 def _use_valid_via(root: Path) -> None:
-    """The retrieval helper labels clusters via "lookup"; the API only knows the CC-15 values."""
+    """The retrieval helper labels clusters via "lookup"; the API only knows the relabeled cluster values."""
     for source in paths.SOURCES:
         path = paths.documents_dir(root, source) / f"{source}_documents.jsonl"
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]

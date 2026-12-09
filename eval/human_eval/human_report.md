@@ -20,7 +20,7 @@ decision: subjective
 - common pairs: 400
 - queries: 19; complete queries: resume_to_posting 10, posting_to_resume 9
 - final systems: B1+, B2 = B2 record, Full = Full summary (the final systems of one regenerated tree)
-- mapping used (CC-6 id = name in topk.json): B1+ = B1+, B2 = B2, Full = Full
+- mapping used (id = name in topk.json): B1+ = B1+, B2 = B2, Full = Full
 
 ## Authors against each other
 

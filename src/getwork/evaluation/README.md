@@ -27,14 +27,14 @@ Every command also takes `--out-dir` (default `eval/run`), `--artifacts-dir` and
 
 ## What is measured
 
-Three systems rank the same candidates: B1+ (skill and title Jaccard plus level; ADR-8), B2
-(embedding of the flat skill list) and Full (embedding of the cluster-count document; ADR-1).
+Three systems rank the same candidates: B1+ (skill and title Jaccard plus level), B2
+(embedding of the flat skill list) and Full (embedding of the cluster-count document).
 Pairs are judged blind: the judges never see which system retrieved a pair. The judges come
 from different model families than the pipeline. The metrics, the pool and the human-check rule are defined in the paper (`docs/overleaf/conference_101719.tex`, Section VI).
 The pool is described everywhere as "software and adjacent IT postings".
 
 The existing retrieval README says `retrieve run` saves ranked lists "that evaluation pools and
-judges". Evaluation does not use those files (ADR-37); it ranks again inside its own pool.
+judges". Evaluation does not use those files; it ranks again inside its own pool.
 
 ## Safety rules
 

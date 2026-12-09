@@ -1,4 +1,4 @@
-"""The grid and select subcommands (TX-3 to TX-5)."""
+"""The grid and select subcommands."""
 
 from __future__ import annotations
 

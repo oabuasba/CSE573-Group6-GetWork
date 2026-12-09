@@ -3,7 +3,7 @@
 The candidates dot plot groups a posting's skills by difficulty (Easy, Medium, Hard, Unrated).
 The levels come from this offline step: the `skill-difficulty` command rates every skill in the
 tree's taxonomy (the top 1,000 skills) as `easy`, `medium` or `hard` with a language model, one
-call per cluster (ADR-43, CC-22). Difficulty is presentation only. It never feeds rankings,
+call per cluster. Difficulty is presentation only. It never feeds rankings,
 scores, documents, the agent or the evaluation.
 
 Difficulty means the typical time an IT professional needs to reach working proficiency in the

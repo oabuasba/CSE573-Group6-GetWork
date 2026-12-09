@@ -1,4 +1,4 @@
-"""Document-frequency counts of canonical skills and the top-N selection (TX-1)."""
+"""Document-frequency counts of canonical skills and the top-N selection."""
 
 from __future__ import annotations
 

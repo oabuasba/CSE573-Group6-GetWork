@@ -267,7 +267,7 @@ def build_agent(
     environ: Mapping[str, str],
     llm_client: LLMClient | None,
 ) -> AgentParts:
-    """The chat service over one client (ADR-21: the structuring backend and model unless
+    """The chat service over one client (the structuring backend and model unless
     --agent-backend or --agent-model say otherwise), and the secrets to redact. Imports the agent lazily."""
     from getwork.agent import explainer, graph, state, turn, vocab
 

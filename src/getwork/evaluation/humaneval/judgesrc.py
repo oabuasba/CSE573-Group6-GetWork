@@ -118,7 +118,7 @@ def read_sources(
 def combine(
     rule: str, maps: Mapping[str, Mapping[str, int]], pair_ids: Iterable[str]
 ) -> dict[str, int]:
-    """Minimum of the two judges' labels (CC-7) for pairs both labeled."""
+    """Minimum of the two judges' labels for pairs both labeled."""
     if rule not in PAIR_RULES:
         raise ValueError(f"unknown rule {rule!r}; choose from {list(PAIR_RULES)}")
     first, second = PAIR_RULES[rule]

@@ -1,4 +1,4 @@
-"""Full and B2 document texts (CC-4): the same fields, with and without cluster labels."""
+"""Full and B2 document texts: the same fields, with and without cluster labels."""
 
 from __future__ import annotations
 

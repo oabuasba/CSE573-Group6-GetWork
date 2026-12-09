@@ -14,7 +14,6 @@ REQUIRED_STRINGS = [
     "taxonomy grid",
     "cluster_names.csv",
     "artifacts_trial",
-    "ADR-6",
 ]
 
 

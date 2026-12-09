@@ -1,6 +1,6 @@
 # Skill taxonomy runbook
 
-The taxonomy maps every canonical skill to a named cluster (ADR-6). Related skills then earn
+The taxonomy maps every canonical skill to a named cluster. Related skills then earn
 partial credit in the Full system. The `taxonomy` command counts canonical skills across both
 corpora, keeps the most frequent, embeds each one alone, reduces with UMAP, searches a clustering
 grid (DBSCAN, HDBSCAN, k-means), picks the highest mean silhouette under a noise cap, and writes

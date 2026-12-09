@@ -1,4 +1,4 @@
-"""Skill difficulty ratings file (CC-22): shape, content version, write and validated read."""
+"""Skill difficulty ratings file: shape, content version, write and validated read."""
 
 from __future__ import annotations
 

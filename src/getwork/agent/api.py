@@ -1,4 +1,4 @@
-"""POST /api/chat and the AgentFailure handler, added on top of the web-app app (CC-19)."""
+"""POST /api/chat and the AgentFailure handler, added on top of the web-app app."""
 
 import logging
 from collections.abc import Sequence

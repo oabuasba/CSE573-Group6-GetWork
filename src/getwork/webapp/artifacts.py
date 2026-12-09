@@ -1,4 +1,4 @@
-"""ArtifactEngine: serves real artifacts from a run folder (ADR-12, ADR-15)."""
+"""ArtifactEngine: serves real artifacts from a run folder."""
 
 import logging
 import re
@@ -100,7 +100,7 @@ class EmbedResources:
 
 @dataclass
 class _Embedder:
-    """Lazy, cached, lock-protected embedding client (CC-13)."""
+    """Lazy, cached, lock-protected embedding client."""
 
     resources: EmbedResources
     lock: threading.Lock = field(default_factory=threading.Lock)

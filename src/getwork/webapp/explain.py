@@ -1,4 +1,4 @@
-"""Evidence from two final skill sets and the deterministic explainer (CC-18, ADR-16)."""
+"""Evidence from two final skill sets and the deterministic explainer."""
 
 from typing import Protocol
 

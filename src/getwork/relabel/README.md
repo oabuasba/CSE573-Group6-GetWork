@@ -40,7 +40,7 @@ Per source under `relabeled/<source>/`: `<source>_relabeled.jsonl`, `.parquet`,
 `--use-llm` also `relabeled/_cache/unseen_assignments.json` and `reextract.json`. Rerunning with
 the same inputs and a warm cache gives byte-identical files.
 
-Record fields added to the canonical ones (CC-15): `added_skills`, `skill_clusters`
+Record fields added to the canonical ones: `added_skills`, `skill_clusters`
 (`skill`, `cluster`, `via` in taxonomy/noise/llm/default), `incomplete_reason`, `reextracted`,
 `relabel_mode`, `taxonomy_version`, `relabel_model`, `relabel_backend`,
 `relabel_prompt_version`.

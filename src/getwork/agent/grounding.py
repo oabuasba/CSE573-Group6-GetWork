@@ -1,4 +1,4 @@
-"""Reads skill names from text (ADR-35); pure functions, no I/O."""
+"""Reads skill names from text; pure functions, no I/O."""
 
 import re
 from collections.abc import Iterable, Mapping, Sequence

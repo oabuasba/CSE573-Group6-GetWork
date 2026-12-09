@@ -1,4 +1,4 @@
-"""Rank the sampled queries inside the capped posting pool with the retrieval code (ADR-37)."""
+"""Rank the sampled queries inside the capped posting pool with the retrieval code."""
 
 from __future__ import annotations
 

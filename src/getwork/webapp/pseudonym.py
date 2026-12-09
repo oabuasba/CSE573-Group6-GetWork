@@ -1,4 +1,4 @@
-"""Placeholder candidate names for the demo (ADR-40, CC-21).
+"""Placeholder candidate names for the demo.
 
 The resume corpus has no names, so the UI shows a name derived from the resume id. It is
 computed at display time, never stored, embedded, ranked on or sent to the chat agent.

@@ -1,4 +1,4 @@
-"""Code-generated facts: the only statements a claim may rest on (ADR-20)."""
+"""Code-generated facts: the only statements a claim may rest on."""
 
 from collections.abc import Sequence
 from dataclasses import dataclass, field

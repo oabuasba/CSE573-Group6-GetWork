@@ -86,13 +86,13 @@ scan only recognises skills in the taxonomy or alias table.
 
 ## MA-6 Configuration rules
 
-- Backend and model: by default the agent uses the structuring backend (Voyager) and model (ADR-21).
+- Backend and model: by default the agent uses the structuring backend (Voyager) and model.
   `--agent-backend` and `--agent-model` override them; `--agent-timeout` sets the wall-clock limit.
 - `--agent-backend local` reads `LOCAL_LLM_BASE_URL` (and `LOCAL_LLM_MODEL`, `LOCAL_LLM_API_KEY`) and
   works with any OpenAI-compatible server, including CreateAI.
 - Voyager settings come from `VOYAGER_API_KEY`, `VOYAGER_BASE_URL`, `VOYAGER_MODEL` and `LLM_BACKEND`
   in the environment or `.env`; this document lists names only.
-- The agent model must differ from both judge models (ADR-10). This is a configuration rule, not checked
+- The agent model must differ from both judge models. This is a configuration rule, not checked
   in code.
 - On a 12 GB card do not run a local LLM server and the local embedding model together.
 - What is sent to the model: the structured fields only (titles, levels, skills with their clusters, the

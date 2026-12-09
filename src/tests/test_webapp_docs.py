@@ -25,7 +25,7 @@ def test_runbook_headings_and_commands() -> None:
 
 def test_readme_and_gitignore() -> None:
     readme = (REPO / "README.md").read_text(encoding="utf-8")
-    row = next(line for line in readme.splitlines() if line.startswith("| Web app"))
-    assert row.rstrip().endswith("| Built |") and "webapp serve --demo" in row
+    assert "uv run webapp serve --demo" in readme
+    assert "npm --prefix src/web run build" in readme
     ignored = (REPO / ".gitignore").read_text(encoding="utf-8").splitlines()
     assert "node_modules/" in ignored and "src/web/dist/" in ignored

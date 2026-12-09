@@ -1,4 +1,4 @@
-"""The name and build subcommands (TX-6, TX-7): editable cluster names, then taxonomy.json."""
+"""The name and build subcommands: editable cluster names, then taxonomy.json."""
 
 from __future__ import annotations
 
@@ -142,7 +142,7 @@ def _reviewed_names(
 def _apply_review_statuses(
     status: dict[int, str], fit_result: fit.FitResult | None, review: overlap.ReviewResult | None
 ) -> dict[int, str]:
-    """Overlap, then weak_fit, only over ok (weak_fit also over overlap): precedence of ADR-26."""
+    """Overlap, then weak_fit, only over ok (weak_fit also over overlap): the order in which the reviews apply."""
     upgraded = dict(status)
     for cluster_id in review.unresolved if review is not None else ():
         if upgraded[cluster_id] == "ok":

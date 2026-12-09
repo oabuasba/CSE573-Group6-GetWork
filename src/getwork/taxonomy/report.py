@@ -1,4 +1,4 @@
-"""Grid, context, selection and review files (ADR-6: the chosen configuration is an artifact)."""
+"""Grid, context, selection and review files."""
 
 from __future__ import annotations
 

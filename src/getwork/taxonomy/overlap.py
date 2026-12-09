@@ -1,4 +1,4 @@
-"""Overlap review of cluster names: word-overlap rules, an LLM judge, and renaming (ADR-25)."""
+"""Overlap review of cluster names: word-overlap rules, an LLM judge, and renaming."""
 
 from __future__ import annotations
 
