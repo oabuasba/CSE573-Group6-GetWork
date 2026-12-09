@@ -1,0 +1,14 @@
+{
+  "alias_table_version": "sha256:7be7479cb183",
+  "dim": 4096,
+  "embedding": {
+    "backend": "voyager",
+    "dim": 4096,
+    "dtype": null,
+    "max_seq_length": null,
+    "model": "qwen3-embedding-8b"
+  },
+  "kind": "skills",
+  "n": 1000,
+  "selected_skills_version": "sha256:80dc235fdc4c"
+}

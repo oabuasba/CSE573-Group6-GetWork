@@ -1,0 +1,1001 @@
+skill,cluster_id,cluster,difficulty,batch_id
+Java,0,Server-Side Programming,medium,c0
+Python,0,Server-Side Programming,medium,c0
+PHP,0,Server-Side Programming,medium,c0
+C++,0,Server-Side Programming,hard,c0
+C#,0,Server-Side Programming,medium,c0
+JSP,0,Server-Side Programming,easy,c0
+C,0,Server-Side Programming,medium,c0
+Maven,0,Server-Side Programming,easy,c0
+J2EE,0,Server-Side Programming,hard,c0
+Spring,0,Server-Side Programming,medium,c0
+Wordpress,0,Server-Side Programming,easy,c0
+Visual Studio,0,Server-Side Programming,easy,c0
+Django,0,Server-Side Programming,medium,c0
+MVC,0,Server-Side Programming,medium,c0
+Struts,0,Server-Side Programming,medium,c0
+Apache,0,Server-Side Programming,easy,c0
+Tomcat,0,Server-Side Programming,easy,c0
+Apache Tomcat,0,Server-Side Programming,easy,c0
+JBoss,0,Server-Side Programming,medium,c0
+Servlets,0,Server-Side Programming,easy,c0
+ASP.NET,0,Server-Side Programming,medium,c0
+.NET,0,Server-Side Programming,medium,c0
+Perl,0,Server-Side Programming,medium,c0
+Spring Boot,0,Server-Side Programming,medium,c0
+Spring MVC,0,Server-Side Programming,medium,c0
+Flask,0,Server-Side Programming,easy,c0
+JMS,0,Server-Side Programming,medium,c0
+WebLogic,0,Server-Side Programming,medium,c0
+IIS,0,Server-Side Programming,easy,c0
+EJB,0,Server-Side Programming,medium,c0
+NumPy,0,Server-Side Programming,easy,c0
+NetBeans,0,Server-Side Programming,easy,c0
+JSF,0,Server-Side Programming,medium,c0
+Pandas,0,Server-Side Programming,easy,c0
+Sublime Text,0,Server-Side Programming,easy,c0
+PyCharm,0,Server-Side Programming,easy,c0
+Matplotlib,0,Server-Side Programming,easy,c0
+WebSphere,0,Server-Side Programming,medium,c0
+JSTL,0,Server-Side Programming,easy,c0
+ASP,0,Server-Side Programming,easy,c0
+IntelliJ,0,Server-Side Programming,easy,c0
+Ruby,0,Server-Side Programming,medium,c0
+SciPy,0,Server-Side Programming,easy,c0
+Scala,0,Server-Side Programming,medium,c0
+Visual Basic,0,Server-Side Programming,medium,c0
+LAMP,0,Server-Side Programming,medium,c0
+JNDI,0,Server-Side Programming,easy,c0
+Drupal,0,Server-Side Programming,medium,c0
+Core Java,0,Server-Side Programming,medium,c0
+Gradle,0,Server-Side Programming,easy,c0
+Spring Security,0,Server-Side Programming,medium,c0
+Notepad++,0,Server-Side Programming,easy,c0
+VB.Net,0,Server-Side Programming,medium,c0
+Web Logic,0,Server-Side Programming,medium,c0
+Nginx,0,Server-Side Programming,easy,c0
+RabbitMQ,0,Server-Side Programming,medium,c0
+Matlab,0,Server-Side Programming,medium,c0
+Go,0,Server-Side Programming,medium,c0
+Ruby on Rails,0,Server-Side Programming,medium,c0
+VB,0,Server-Side Programming,medium,c0
+C/C++,0,Server-Side Programming,hard,c0
+Entity Framework,0,Server-Side Programming,medium,c0
+JDK,0,Server-Side Programming,easy,c0
+Spring Framework,0,Server-Side Programming,medium,c0
+Spring Batch,0,Server-Side Programming,medium,c0
+Spring AOP,0,Server-Side Programming,medium,c0
+ADO.Net,0,Server-Side Programming,easy,c0
+PyQt,0,Server-Side Programming,medium,c0
+Swift,0,Server-Side Programming,medium,c0
+Android Studio,0,Server-Side Programming,easy,c0
+LINQ,0,Server-Side Programming,easy,c0
+WAMP,0,Server-Side Programming,easy,c0
+Cobol,0,Server-Side Programming,medium,c0
+Net Beans,0,Server-Side Programming,easy,c0
+Java Beans,0,Server-Side Programming,easy,c0
+Joomla,0,Server-Side Programming,medium,c0
+Visual Studio Code,0,Server-Side Programming,easy,c0
+Eclipse IDE,0,Server-Side Programming,easy,c0
+Web Sphere,0,Server-Side Programming,medium,c0
+ASM,0,Server-Side Programming,hard,c0
+Laravel,0,Server-Side Programming,medium,c0
+Groovy,0,Server-Side Programming,medium,c0
+IBM WebSphere,0,Server-Side Programming,medium,c0
+Apache Web Server,0,Server-Side Programming,easy,c0
+ASP.NET MVC,0,Server-Side Programming,medium,c0
+Spring IOC,0,Server-Side Programming,medium,c0
+.NET Framework,0,Server-Side Programming,medium,c0
+IntelliJ IDEA,0,Server-Side Programming,easy,c0
+Servlet,0,Server-Side Programming,easy,c0
+WPF,0,Server-Side Programming,medium,c0
+VBA,0,Server-Side Programming,easy,c0
+WebStorm,0,Server-Side Programming,easy,c0
+Apache Camel,0,Server-Side Programming,medium,c0
+VBScript,0,Server-Side Programming,easy,c0
+Xcode,0,Server-Side Programming,easy,c0
+GWT,0,Server-Side Programming,medium,c0
+Microsoft Visual Studio,0,Server-Side Programming,easy,c0
+wxPython,0,Server-Side Programming,medium,c0
+ColdFusion,0,Server-Side Programming,medium,c0
+scikit-learn,0,Server-Side Programming,medium,c0
+Spring Cloud,0,Server-Side Programming,medium,c0
+CMS,0,Server-Side Programming,easy,c0
+Magento,0,Server-Side Programming,medium,c0
+MVVM,0,Server-Side Programming,medium,c0
+IBM Web Sphere,0,Server-Side Programming,medium,c0
+.NET Core,0,Server-Side Programming,medium,c0
+PyDev,0,Server-Side Programming,easy,c0
+JCL,0,Server-Side Programming,medium,c0
+PyScripter,0,Server-Side Programming,easy,c0
+PyTables,0,Server-Side Programming,easy,c0
+PySide,0,Server-Side Programming,medium,c0
+Spring Core,0,Server-Side Programming,medium,c0
+AS400,0,Server-Side Programming,medium,c0
+Glassfish,0,Server-Side Programming,easy,c0
+Webapp2,0,Server-Side Programming,easy,c0
+PyStudio,0,Server-Side Programming,easy,c0
+C#.NET,0,Server-Side Programming,medium,c0
+JDeveloper,0,Server-Side Programming,easy,c0
+Rabbit MQ,0,Server-Side Programming,medium,c0
+Kotlin,0,Server-Side Programming,medium,c0
+Shopify,0,Server-Side Programming,easy,c0
+Emacs,0,Server-Side Programming,easy,c0
+MyEclipse,0,Server-Side Programming,easy,c0
+JavaBeans,0,Server-Side Programming,easy,c0
+Unity,0,Server-Side Programming,medium,c0
+Zope,0,Server-Side Programming,medium,c0
+Drools,0,Server-Side Programming,medium,c0
+CherryPy,0,Server-Side Programming,easy,c0
+IBM mq,0,Server-Side Programming,medium,c0
+Django Rest Framework,0,Server-Side Programming,medium,c0
+MS Visual Studio,0,Server-Side Programming,easy,c0
+Java/J2EE,0,Server-Side Programming,hard,c0
+WebSphere Application Server,0,Server-Side Programming,medium,c0
+Jinja2,0,Server-Side Programming,easy,c0
+Active MQ,0,Server-Side Programming,medium,c0
+ActiveMQ,0,Server-Side Programming,medium,c0
+IBM,0,Server-Side Programming,medium,c0
+JBuilder,0,Server-Side Programming,easy,c0
+CICS,0,Server-Side Programming,medium,c0
+CodeIgniter,0,Server-Side Programming,medium,c0
+Rails,0,Server-Side Programming,medium,c0
+VB Script,0,Server-Side Programming,easy,c0
+Jython,0,Server-Side Programming,medium,c0
+Spring Integration,0,Server-Side Programming,medium,c0
+Web Storm,0,Server-Side Programming,easy,c0
+Web2py,0,Server-Side Programming,easy,c0
+Spring Tool Suite,0,Server-Side Programming,easy,c0
+Apache Server,0,Server-Side Programming,easy,c0
+PyJamas,0,Server-Side Programming,medium,c0
+Mule ESB,0,Server-Side Programming,medium,c0
+QT,0,Server-Side Programming,medium,c0
+Rational Application Developer,0,Server-Side Programming,easy,c0
+VS Code,0,Server-Side Programming,easy,c0
+Apache Ant,0,Server-Side Programming,easy,c0
+Grails,0,Server-Side Programming,medium,c0
+Silverlight,0,Server-Side Programming,medium,c0
+ILOG,0,Server-Side Programming,medium,c0
+WooCommerce,0,Server-Side Programming,easy,c0
+AOP,0,Server-Side Programming,medium,c0
+MQ Series,0,Server-Side Programming,medium,c0
+Java J2Ee,0,Server-Side Programming,hard,c0
+NLTK,0,Server-Side Programming,easy,c0
+IBM MQ Series,0,Server-Side Programming,medium,c0
+Vim,0,Server-Side Programming,easy,c0
+Eclipse,1,Build and Test Automation,easy,c1
+Waterfall,1,Build and Test Automation,easy,c1
+ANT,1,Build and Test Automation,easy,c1
+Cassandra,1,Build and Test Automation,medium,c1
+TOAD,1,Build and Test Automation,easy,c1
+Jasmine,1,Build and Test Automation,easy,c1
+LESS,1,Build and Test Automation,easy,c1
+Grunt,1,Build and Test Automation,easy,c1
+Remedy,1,Build and Test Automation,easy,c1
+Karma,1,Build and Test Automation,easy,c1
+Putty,1,Build and Test Automation,easy,c1
+Puppet,1,Build and Test Automation,medium,c1
+Express,1,Build and Test Automation,easy,c1
+Chef,1,Build and Test Automation,medium,c1
+Nessus,1,Build and Test Automation,easy,c1
+RAD,1,Build and Test Automation,easy,c1
+R,1,Build and Test Automation,medium,c1
+DOJO,1,Build and Test Automation,medium,c1
+Mocha,1,Build and Test Automation,easy,c1
+D3.js,1,Build and Test Automation,medium,c1
+Rally,1,Build and Test Automation,easy,c1
+Jersey,1,Build and Test Automation,medium,c1
+Cucumber,1,Build and Test Automation,easy,c1
+Pig,1,Build and Test Automation,medium,c1
+Spyder,1,Build and Test Automation,easy,c1
+Swing,1,Build and Test Automation,medium,c1
+Pyramid,1,Build and Test Automation,medium,c1
+AWR,1,Build and Test Automation,medium,c1
+Sublime,1,Build and Test Automation,easy,c1
+Atom,1,Build and Test Automation,easy,c1
+Pickle,1,Build and Test Automation,easy,c1
+Bamboo,1,Build and Test Automation,easy,c1
+ADDM,1,Build and Test Automation,medium,c1
+Lan/wan,1,Build and Test Automation,medium,c1
+Babel,1,Build and Test Automation,easy,c1
+Juniper,1,Build and Test Automation,medium,c1
+RAC,1,Build and Test Automation,hard,c1
+Celery,1,Build and Test Automation,medium,c1
+Nexus,1,Build and Test Automation,easy,c1
+Erwin,1,Build and Test Automation,medium,c1
+Redshift,1,Build and Test Automation,medium,c1
+Cloud Watch,1,Build and Test Automation,easy,c1
+RMI,1,Build and Test Automation,medium,c1
+Hudson,1,Build and Test Automation,easy,c1
+Mercurial,1,Build and Test Automation,easy,c1
+Flux,1,Build and Test Automation,medium,c1
+Data Pump,1,Build and Test Automation,medium,c1
+Apex,1,Build and Test Automation,medium,c1
+Chai,1,Build and Test Automation,easy,c1
+Zookeeper,1,Build and Test Automation,medium,c1
+Axis,1,Build and Test Automation,medium,c1
+Flex,1,Build and Test Automation,medium,c1
+Bit Bucket,1,Build and Test Automation,easy,c1
+Brackets,1,Build and Test Automation,easy,c1
+High Charts,1,Build and Test Automation,easy,c1
+Palo Alto,1,Build and Test Automation,medium,c1
+RIP,1,Build and Test Automation,easy,c1
+Foundation,1,Build and Test Automation,easy,c1
+DTS,1,Build and Test Automation,medium,c1
+Mainframe,1,Build and Test Automation,hard,c1
+Fiddler,1,Build and Test Automation,easy,c1
+Radius,1,Build and Test Automation,easy,c1
+Backbone,1,Build and Test Automation,medium,c1
+DAO,1,Build and Test Automation,easy,c1
+RAID,1,Build and Test Automation,easy,c1
+Stash,1,Build and Test Automation,easy,c1
+WSAD,1,Build and Test Automation,easy,c1
+My Eclipse,1,Build and Test Automation,easy,c1
+Sonar,1,Build and Test Automation,easy,c1
+ASH,1,Build and Test Automation,medium,c1
+Route 53,1,Build and Test Automation,easy,c1
+AD,1,Build and Test Automation,medium,c1
+Epic,1,Build and Test Automation,medium,c1
+Triggers,1,Build and Test Automation,easy,c1
+Impala,1,Build and Test Automation,medium,c1
+GPO,1,Build and Test Automation,easy,c1
+Golden Gate,1,Build and Test Automation,medium,c1
+Tiles,1,Build and Test Automation,easy,c1
+Clear Quest,1,Build and Test Automation,easy,c1
+Checkpoint,1,Build and Test Automation,medium,c1
+Fabric,1,Build and Test Automation,medium,c1
+D3,1,Build and Test Automation,medium,c1
+Meraki,1,Build and Test Automation,easy,c1
+Clarity,1,Build and Test Automation,easy,c1
+Opatch,1,Build and Test Automation,easy,c1
+Ghost,1,Build and Test Automation,easy,c1
+Collections,1,Build and Test Automation,easy,c1
+Solar Winds,1,Build and Test Automation,easy,c1
+Samba,1,Build and Test Automation,easy,c1
+Fireworks,1,Build and Test Automation,easy,c1
+Highcharts,1,Build and Test Automation,easy,c1
+Storm,1,Build and Test Automation,medium,c1
+Enzyme,1,Build and Test Automation,easy,c1
+Veritas,1,Build and Test Automation,medium,c1
+Glacier,1,Build and Test Automation,easy,c1
+Tornado,1,Build and Test Automation,medium,c1
+JEE,1,Build and Test Automation,hard,c1
+T1,1,Build and Test Automation,easy,c1
+Factory,1,Build and Test Automation,easy,c1
+Twisted,1,Build and Test Automation,medium,c1
+DLP,1,Build and Test Automation,medium,c1
+Linux,2,Linux Administration,medium,c2
+UNIX,2,Linux Administration,medium,c2
+PowerShell,2,Linux Administration,medium,c2
+Bash,2,Linux Administration,medium,c2
+Shell Scripting,2,Linux Administration,medium,c2
+Ubuntu,2,Linux Administration,easy,c2
+Solaris,2,Linux Administration,medium,c2
+CentOS,2,Linux Administration,easy,c2
+AIX,2,Linux Administration,medium,c2
+Red Hat,2,Linux Administration,medium,c2
+Scripting,2,Linux Administration,medium,c2
+Red Hat Linux,2,Linux Administration,medium,c2
+UNIX Shell Scripting,2,Linux Administration,medium,c2
+RHEL,2,Linux Administration,medium,c2
+HP-UX,2,Linux Administration,medium,c2
+Sun Solaris,2,Linux Administration,medium,c2
+Shell,2,Linux Administration,medium,c2
+Redhat,2,Linux Administration,medium,c2
+Unix/Linux,2,Linux Administration,medium,c2
+Debian,2,Linux Administration,easy,c2
+Shell Scripts,2,Linux Administration,medium,c2
+Shell Script,2,Linux Administration,medium,c2
+Fedora,2,Linux Administration,easy,c2
+Kali Linux,2,Linux Administration,easy,c2
+RedHat Linux,2,Linux Administration,medium,c2
+UNIX Shell Scripts,2,Linux Administration,medium,c2
+Linux/Unix,2,Linux Administration,medium,c2
+Novell,2,Linux Administration,medium,c2
+Unix shell,2,Linux Administration,medium,c2
+Red Hat Enterprise Linux,2,Linux Administration,medium,c2
+SUSE Linux,2,Linux Administration,easy,c2
+Windows,3,Microsoft and Adobe Suites,easy,c3
+Microsoft Office,3,Microsoft and Adobe Suites,easy,c3
+Active Directory,3,Microsoft and Adobe Suites,medium,c3
+Excel,3,Microsoft and Adobe Suites,easy,c3
+SharePoint,3,Microsoft and Adobe Suites,medium,c3
+Photoshop,3,Microsoft and Adobe Suites,medium,c3
+UML,3,Microsoft and Adobe Suites,medium,c3
+Android,3,Microsoft and Adobe Suites,medium,c3
+Exchange,3,Microsoft and Adobe Suites,medium,c3
+Visio,3,Microsoft and Adobe Suites,easy,c3
+PowerPoint,3,Microsoft and Adobe Suites,easy,c3
+Word,3,Microsoft and Adobe Suites,easy,c3
+Outlook,3,Microsoft and Adobe Suites,easy,c3
+iOS,3,Microsoft and Adobe Suites,medium,c3
+Mac,3,Microsoft and Adobe Suites,easy,c3
+Microsoft Excel,3,Microsoft and Adobe Suites,easy,c3
+Adobe Photoshop,3,Microsoft and Adobe Suites,medium,c3
+Dreamweaver,3,Microsoft and Adobe Suites,easy,c3
+LDAP,3,Microsoft and Adobe Suites,medium,c3
+Illustrator,3,Microsoft and Adobe Suites,medium,c3
+Rational Rose,3,Microsoft and Adobe Suites,medium,c3
+Mac OS,3,Microsoft and Adobe Suites,easy,c3
+MS Project,3,Microsoft and Adobe Suites,easy,c3
+Flash,3,Microsoft and Adobe Suites,medium,c3
+Microsoft Word,3,Microsoft and Adobe Suites,easy,c3
+Microsoft Project,3,Microsoft and Adobe Suites,easy,c3
+Object-Oriented Programming,3,Microsoft and Adobe Suites,medium,c3
+Microsoft Office Suite,3,Microsoft and Adobe Suites,easy,c3
+MS Visio,3,Microsoft and Adobe Suites,easy,c3
+Microsoft Exchange,3,Microsoft and Adobe Suites,medium,c3
+SMTP,3,Microsoft and Adobe Suites,easy,c3
+Microsoft Visio,3,Microsoft and Adobe Suites,easy,c3
+Mac OS X,3,Microsoft and Adobe Suites,easy,c3
+Group Policy,3,Microsoft and Adobe Suites,medium,c3
+Design Patterns,3,Microsoft and Adobe Suites,medium,c3
+WSUS,3,Microsoft and Adobe Suites,easy,c3
+Adobe Dreamweaver,3,Microsoft and Adobe Suites,easy,c3
+Adobe,3,Microsoft and Adobe Suites,medium,c3
+Lotus Notes,3,Microsoft and Adobe Suites,easy,c3
+Adobe Illustrator,3,Microsoft and Adobe Suites,medium,c3
+InDesign,3,Microsoft and Adobe Suites,medium,c3
+Adobe Creative Suite,3,Microsoft and Adobe Suites,medium,c3
+MacOS,3,Microsoft and Adobe Suites,easy,c3
+Sketch,3,Microsoft and Adobe Suites,easy,c3
+MS Word,3,Microsoft and Adobe Suites,easy,c3
+Mac OSX,3,Microsoft and Adobe Suites,easy,c3
+Graphic Design,3,Microsoft and Adobe Suites,medium,c3
+Adobe Flash,3,Microsoft and Adobe Suites,medium,c3
+OOAD,3,Microsoft and Adobe Suites,medium,c3
+Exchange Server,3,Microsoft and Adobe Suites,medium,c3
+AutoCAD,3,Microsoft and Adobe Suites,medium,c3
+Windows OS,3,Microsoft and Adobe Suites,easy,c3
+Microsoft SharePoint,3,Microsoft and Adobe Suites,medium,c3
+WINS,3,Microsoft and Adobe Suites,easy,c3
+RUP,3,Microsoft and Adobe Suites,medium,c3
+MS Office Suite,3,Microsoft and Adobe Suites,easy,c3
+Blackberry,3,Microsoft and Adobe Suites,easy,c3
+Microsoft Outlook,3,Microsoft and Adobe Suites,easy,c3
+XP,3,Microsoft and Adobe Suites,easy,c3
+Ionic,3,Microsoft and Adobe Suites,medium,c3
+Objective-C,3,Microsoft and Adobe Suites,medium,c3
+Microsoft,3,Microsoft and Adobe Suites,easy,c3
+DOS,3,Microsoft and Adobe Suites,easy,c3
+O365,3,Microsoft and Adobe Suites,medium,c3
+Microsoft PowerPoint,3,Microsoft and Adobe Suites,easy,c3
+Android SDK,3,Microsoft and Adobe Suites,medium,c3
+Windows Servers,3,Microsoft and Adobe Suites,medium,c3
+Microsoft Active Directory,3,Microsoft and Adobe Suites,medium,c3
+iPhone,3,Microsoft and Adobe Suites,easy,c3
+Power Point,3,Microsoft and Adobe Suites,easy,c3
+iText,3,Microsoft and Adobe Suites,easy,c3
+Adobe Acrobat,3,Microsoft and Adobe Suites,easy,c3
+MS Exchange,3,Microsoft and Adobe Suites,medium,c3
+MS PowerPoint,3,Microsoft and Adobe Suites,easy,c3
+After Effects,3,Microsoft and Adobe Suites,medium,c3
+SVG,3,Microsoft and Adobe Suites,easy,c3
+Axure,3,Microsoft and Adobe Suites,easy,c3
+OSX,3,Microsoft and Adobe Suites,easy,c3
+ActionScript,3,Microsoft and Adobe Suites,medium,c3
+InVision,3,Microsoft and Adobe Suites,easy,c3
+Vista,3,Microsoft and Adobe Suites,easy,c3
+Apple,3,Microsoft and Adobe Suites,easy,c3
+MS Outlook,3,Microsoft and Adobe Suites,easy,c3
+AWS,4,Distributed Systems,hard,c4
+MongoDB,4,Distributed Systems,medium,c4
+Docker,4,Distributed Systems,medium,c4
+Azure,4,Distributed Systems,hard,c4
+Log4j,4,Distributed Systems,easy,c4
+Splunk,4,Distributed Systems,medium,c4
+S3,4,Distributed Systems,easy,c4
+EC2,4,Distributed Systems,easy,c4
+Kubernetes,4,Distributed Systems,hard,c4
+Hadoop,4,Distributed Systems,hard,c4
+Ansible,4,Distributed Systems,medium,c4
+Kafka,4,Distributed Systems,hard,c4
+Spark,4,Distributed Systems,hard,c4
+Redis,4,Distributed Systems,medium,c4
+Mongo DB,4,Distributed Systems,medium,c4
+Google Analytics,4,Distributed Systems,easy,c4
+Google Cloud Platform,4,Distributed Systems,hard,c4
+Hive,4,Distributed Systems,medium,c4
+RDS,4,Distributed Systems,easy,c4
+SEO,4,Distributed Systems,medium,c4
+DevOps,4,Distributed Systems,hard,c4
+NoSQL,4,Distributed Systems,medium,c4
+Heroku,4,Distributed Systems,easy,c4
+SOA,4,Distributed Systems,medium,c4
+CI/CD,4,Distributed Systems,medium,c4
+Terraform,4,Distributed Systems,medium,c4
+HDFS,4,Distributed Systems,medium,c4
+IAM,4,Distributed Systems,medium,c4
+Elastic Search,4,Distributed Systems,medium,c4
+Microservices,4,Distributed Systems,hard,c4
+Lambda,4,Distributed Systems,easy,c4
+EBS,4,Distributed Systems,easy,c4
+HBase,4,Distributed Systems,hard,c4
+DynamoDB,4,Distributed Systems,medium,c4
+Amazon EC2,4,Distributed Systems,easy,c4
+Machine Learning,4,Distributed Systems,hard,c4
+Elasticsearch,4,Distributed Systems,medium,c4
+Sqoop,4,Distributed Systems,easy,c4
+SaaS,4,Distributed Systems,easy,c4
+AWS ec2,4,Distributed Systems,easy,c4
+OpenStack,4,Distributed Systems,hard,c4
+SAN,4,Distributed Systems,medium,c4
+SQS,4,Distributed Systems,easy,c4
+PySpark,4,Distributed Systems,medium,c4
+Apache Spark,4,Distributed Systems,hard,c4
+Amazon S3,4,Distributed Systems,easy,c4
+MapReduce,4,Distributed Systems,medium,c4
+Firebase,4,Distributed Systems,medium,c4
+SNS,4,Distributed Systems,easy,c4
+Amazon Web Services (AWS),4,Distributed Systems,hard,c4
+AWS S3,4,Distributed Systems,easy,c4
+Kibana,4,Distributed Systems,easy,c4
+AWS Lambda,4,Distributed Systems,easy,c4
+Singleton,4,Distributed Systems,easy,c4
+OAuth,4,Distributed Systems,medium,c4
+Mongoose,4,Distributed Systems,easy,c4
+Cloud Formation,4,Distributed Systems,medium,c4
+ELB,4,Distributed Systems,easy,c4
+TensorFlow,4,Distributed Systems,hard,c4
+Apache Cassandra,4,Distributed Systems,hard,c4
+Apache Kafka,4,Distributed Systems,hard,c4
+Flume,4,Distributed Systems,medium,c4
+CloudWatch,4,Distributed Systems,easy,c4
+Oozie,4,Distributed Systems,medium,c4
+Multithreading,4,Distributed Systems,hard,c4
+Cloud Computing,4,Distributed Systems,medium,c4
+SSO,4,Distributed Systems,medium,c4
+Dynamo DB,4,Distributed Systems,medium,c4
+Solr,4,Distributed Systems,medium,c4
+Open stack,4,Distributed Systems,hard,c4
+Snowflake,4,Distributed Systems,medium,c4
+data structures,4,Distributed Systems,medium,c4
+Route53,4,Distributed Systems,easy,c4
+Amazon AWS,4,Distributed Systems,hard,c4
+Facebook,4,Distributed Systems,easy,c4
+CloudFormation,4,Distributed Systems,medium,c4
+Deployment,4,Distributed Systems,easy,c4
+Pivotal Cloud Foundry,4,Distributed Systems,medium,c4
+Elastic Beanstalk,4,Distributed Systems,easy,c4
+Grafana,4,Distributed Systems,easy,c4
+Amazon SQS,4,Distributed Systems,easy,c4
+Micro Services,4,Distributed Systems,hard,c4
+Twitter,4,Distributed Systems,easy,c4
+SAML,4,Distributed Systems,medium,c4
+Spark Streaming,4,Distributed Systems,hard,c4
+Google Maps API,4,Distributed Systems,easy,c4
+Clustering,4,Distributed Systems,medium,c4
+Multi-Threading,4,Distributed Systems,hard,c4
+IaaS,4,Distributed Systems,easy,c4
+Logstash,4,Distributed Systems,medium,c4
+PaaS,4,Distributed Systems,easy,c4
+algorithms,4,Distributed Systems,hard,c4
+OpenShift,4,Distributed Systems,hard,c4
+AWS rds,4,Distributed Systems,easy,c4
+Cloudera,4,Distributed Systems,hard,c4
+Dynatrace,4,Distributed Systems,medium,c4
+Integration,4,Distributed Systems,medium,c4
+Google Adwords,4,Distributed Systems,easy,c4
+Cloud,4,Distributed Systems,medium,c4
+Spark SQL,4,Distributed Systems,medium,c4
+ECS,4,Distributed Systems,medium,c4
+Social Media Marketing,4,Distributed Systems,easy,c4
+CouchDB,4,Distributed Systems,medium,c4
+Map Reduce,4,Distributed Systems,medium,c4
+Digital Marketing,4,Distributed Systems,easy,c4
+CloudFront,4,Distributed Systems,easy,c4
+Keras,4,Distributed Systems,medium,c4
+SOSL,4,Distributed Systems,easy,c4
+Search Engine Optimization,4,Distributed Systems,medium,c4
+Data Center,4,Distributed Systems,medium,c4
+Cloud Foundry,4,Distributed Systems,medium,c4
+Cloud Front,4,Distributed Systems,easy,c4
+Amazon RDS,4,Distributed Systems,easy,c4
+JWT,4,Distributed Systems,easy,c4
+HTML,5,Front-end Development,easy,c5
+JavaScript,5,Front-end Development,medium,c5
+CSS,5,Front-end Development,easy,c5
+jQuery,5,Front-end Development,easy,c5
+XML,5,Front-end Development,easy,c5
+Bootstrap,5,Front-end Development,easy,c5
+AJAX,5,Front-end Development,easy,c5
+JSON,5,Front-end Development,easy,c5
+Node.js,5,Front-end Development,medium,c5
+React,5,Front-end Development,medium,c5
+SOAP,5,Front-end Development,medium,c5
+Angular,5,Front-end Development,medium,c5
+AngularJS,5,Front-end Development,medium,c5
+REST,5,Front-end Development,easy,c5
+Dhtml,5,Front-end Development,easy,c5
+SASS,5,Front-end Development,easy,c5
+xHTML,5,Front-end Development,easy,c5
+TypeScript,5,Front-end Development,medium,c5
+XSLT,5,Front-end Development,medium,c5
+REST API,5,Front-end Development,easy,c5
+WSDL,5,Front-end Development,easy,c5
+Web Services,5,Front-end Development,medium,c5
+Angular JS,5,Front-end Development,medium,c5
+Redux,5,Front-end Development,medium,c5
+DOM,5,Front-end Development,easy,c5
+NPM,5,Front-end Development,easy,c5
+Gulp,5,Front-end Development,easy,c5
+Front End,5,Front-end Development,medium,c5
+Angular.js,5,Front-end Development,medium,c5
+Java Script,5,Front-end Development,medium,c5
+Jax-ws,5,Front-end Development,medium,c5
+JAXB,5,Front-end Development,medium,c5
+Backbone.js,5,Front-end Development,medium,c5
+Jax-RS,5,Front-end Development,medium,c5
+Webpack,5,Front-end Development,medium,c5
+React JS,5,Front-end Development,medium,c5
+Beautiful Soup,5,Front-end Development,easy,c5
+XSD,5,Front-end Development,easy,c5
+HTTP,5,Front-end Development,easy,c5
+UI,5,Front-end Development,easy,c5
+XSL,5,Front-end Development,medium,c5
+RESTful,5,Front-end Development,easy,c5
+Vue.js,5,Front-end Development,medium,c5
+RESTful web services,5,Front-end Development,medium,c5
+Bower,5,Front-end Development,easy,c5
+ES6,5,Front-end Development,medium,c5
+API,5,Front-end Development,easy,c5
+WCF,5,Front-end Development,medium,c5
+Front-End,5,Front-end Development,medium,c5
+SAX,5,Front-end Development,easy,c5
+urllib2,5,Front-end Development,easy,c5
+XPath,5,Front-end Development,easy,c5
+Apache CXF,5,Front-end Development,medium,c5
+Express.js,5,Front-end Development,medium,c5
+UDDI,5,Front-end Development,easy,c5
+python-twitter,5,Front-end Development,easy,c5
+SCSS,5,Front-end Development,easy,c5
+Swagger,5,Front-end Development,easy,c5
+Web Design,5,Front-end Development,medium,c5
+Backbone JS,5,Front-end Development,medium,c5
+Web Development,5,Front-end Development,medium,c5
+jQuery UI,5,Front-end Development,easy,c5
+Web API,5,Front-end Development,easy,c5
+JAXP,5,Front-end Development,medium,c5
+React Native,5,Front-end Development,medium,c5
+Ext JS,5,Front-end Development,medium,c5
+ExtJS,5,Front-end Development,medium,c5
+requests,5,Front-end Development,easy,c5
+Jax-rpc,5,Front-end Development,medium,c5
+DTD,5,Front-end Development,easy,c5
+Twitter Bootstrap,5,Front-end Development,easy,c5
+GraphQL,5,Front-end Development,medium,c5
+Apache Axis,5,Front-end Development,medium,c5
+User Interface,5,Front-end Development,easy,c5
+RxJS,5,Front-end Development,medium,c5
+html/css,5,Front-end Development,easy,c5
+Yarn,5,Front-end Development,easy,c5
+Responsive Web Design,5,Front-end Development,easy,c5
+CSV,5,Front-end Development,easy,c5
+PyQuery,5,Front-end Development,easy,c5
+Responsive Design,5,Front-end Development,easy,c5
+Require.js,5,Front-end Development,easy,c5
+UX,5,Front-end Development,medium,c5
+urllib,5,Front-end Development,easy,c5
+APIs,5,Front-end Development,easy,c5
+API Gateway,5,Front-end Development,medium,c5
+Handlebars,5,Front-end Development,easy,c5
+Angular CLI,5,Front-end Development,easy,c5
+Web pack,5,Front-end Development,medium,c5
+Express JS,5,Front-end Development,medium,c5
+Http/Https,5,Front-end Development,easy,c5
+Ext.js,5,Front-end Development,medium,c5
+REST Web Services,5,Front-end Development,medium,c5
+jQuery Mobile,5,Front-end Development,easy,c5
+ExpressJS,5,Front-end Development,medium,c5
+HTTPs,5,Front-end Development,easy,c5
+RESTful services,5,Front-end Development,medium,c5
+MEAN stack,5,Front-end Development,hard,c5
+Angular Material,5,Front-end Development,easy,c5
+Kendo UI,5,Front-end Development,medium,c5
+Ember.js,5,Front-end Development,medium,c5
+YAML,5,Front-end Development,easy,c5
+Knockout.js,5,Front-end Development,medium,c5
+BackboneJS,5,Front-end Development,medium,c5
+JSX,5,Front-end Development,easy,c5
+XAML,5,Front-end Development,medium,c5
+Apache Axis2,5,Front-end Development,medium,c5
+BeautifulSoup,5,Front-end Development,easy,c5
+Cordova,5,Front-end Development,medium,c5
+Socket.io,5,Front-end Development,medium,c5
+PhoneGap,5,Front-end Development,medium,c5
+React-Router,5,Front-end Development,easy,c5
+Css/Css3,5,Front-end Development,easy,c5
+CXF,5,Front-end Development,medium,c5
+Html/Html5,5,Front-end Development,easy,c5
+HTTPLib2,5,Front-end Development,easy,c5
+SQL,6,Database Management,medium,c6
+MySQL,6,Database Management,medium,c6
+Oracle,6,Database Management,hard,c6
+SQL Server,6,Database Management,medium,c6
+Pl/sql,6,Database Management,medium,c6
+PostgreSQL,6,Database Management,medium,c6
+Hibernate,6,Database Management,medium,c6
+JDBC,6,Database Management,easy,c6
+DB2,6,Database Management,medium,c6
+T-SQL,6,Database Management,medium,c6
+Tableau,6,Database Management,medium,c6
+SSIS,6,Database Management,medium,c6
+MS Access,6,Database Management,easy,c6
+Access,6,Database Management,easy,c6
+SSRS,6,Database Management,medium,c6
+SQLite,6,Database Management,easy,c6
+JPA,6,Database Management,medium,c6
+Database,6,Database Management,medium,c6
+ETL,6,Database Management,medium,c6
+SQL Developer,6,Database Management,easy,c6
+RMAN,6,Database Management,medium,c6
+Crystal Reports,6,Database Management,medium,c6
+Sybase,6,Database Management,medium,c6
+MS Sql,6,Database Management,medium,c6
+SAS,6,Database Management,hard,c6
+Power BI,6,Database Management,medium,c6
+Teradata,6,Database Management,medium,c6
+SQLAlchemy,6,Database Management,medium,c6
+Oracle Database,6,Database Management,hard,c6
+Microsoft Access,6,Database Management,easy,c6
+Data Analysis,6,Database Management,medium,c6
+iBatis,6,Database Management,easy,c6
+Informatica,6,Database Management,medium,c6
+Rdbms,6,Database Management,medium,c6
+SQL Server Management Studio,6,Database Management,easy,c6
+DBA,6,Database Management,hard,c6
+SQL Alchemy,6,Database Management,medium,c6
+Stored Procedures,6,Database Management,medium,c6
+My SQL,6,Database Management,medium,c6
+Explain Plan,6,Database Management,easy,c6
+SQL*Loader,6,Database Management,easy,c6
+Tkprof,6,Database Management,easy,c6
+Cognos,6,Database Management,medium,c6
+SSAS,6,Database Management,medium,c6
+SQL*Plus,6,Database Management,easy,c6
+Business Intelligence,6,Database Management,medium,c6
+Data Modeling,6,Database Management,medium,c6
+Sql Dba,6,Database Management,hard,c6
+Databases,6,Database Management,medium,c6
+Spring JDBC,6,Database Management,easy,c6
+IBM Db2,6,Database Management,medium,c6
+Data Entry,6,Database Management,easy,c6
+Database Administration,6,Database Management,hard,c6
+Statspack,6,Database Management,easy,c6
+Spring Data,6,Database Management,medium,c6
+Jasper Reports,6,Database Management,medium,c6
+Database Management,6,Database Management,medium,c6
+Oracle SQL Developer,6,Database Management,easy,c6
+ODBC,6,Database Management,easy,c6
+PlSql,6,Database Management,medium,c6
+SQL Profiler,6,Database Management,easy,c6
+Database design,6,Database Management,medium,c6
+Python-MySQL connector,6,Database Management,easy,c6
+HQL,6,Database Management,easy,c6
+Business Analysis,6,Database Management,medium,c6
+Oracle Dba,6,Database Management,hard,c6
+Oracle SQL,6,Database Management,medium,c6
+SQL Loader,6,Database Management,easy,c6
+Oracle Enterprise Manager,6,Database Management,medium,c6
+PostgresSQL,6,Database Management,medium,c6
+MySQL Workbench,6,Database Management,easy,c6
+Performance Tuning,6,Database Management,hard,c6
+Business Objects,6,Database Management,medium,c6
+Data Warehousing,6,Database Management,medium,c6
+Spring ORM,6,Database Management,medium,c6
+SOQL,6,Database Management,easy,c6
+Big Data,6,Database Management,hard,c6
+Oracle DB,6,Database Management,hard,c6
+Oracle RAC,6,Database Management,hard,c6
+Sqlite3,6,Database Management,easy,c6
+Spring DAO,6,Database Management,easy,c6
+Microsoft SQL,6,Database Management,medium,c6
+ADO,6,Database Management,easy,c6
+DBCA,6,Database Management,easy,c6
+Django ORM,6,Database Management,medium,c6
+SSMS,6,Database Management,easy,c6
+Sql Database,6,Database Management,medium,c6
+Datapump,6,Database Management,easy,c6
+Informix,6,Database Management,medium,c6
+Oracle PL/SQL,6,Database Management,medium,c6
+MyBatis,6,Database Management,medium,c6
+SQL Trace,6,Database Management,easy,c6
+Data Mining,6,Database Management,hard,c6
+Data Warehouse,6,Database Management,medium,c6
+TSQL,6,Database Management,medium,c6
+Exadata,6,Database Management,hard,c6
+ORM,6,Database Management,medium,c6
+MariaDB,6,Database Management,medium,c6
+PowerBI,6,Database Management,medium,c6
+Agile,7,Project Delivery Frameworks,medium,c7
+Scrum,7,Project Delivery Frameworks,easy,c7
+Project Management,7,Project Delivery Frameworks,medium,c7
+SDLC,7,Project Delivery Frameworks,easy,c7
+ITIL,7,Project Delivery Frameworks,medium,c7
+System Administrator,7,Project Delivery Frameworks,medium,c7
+SAP,7,Project Delivery Frameworks,hard,c7
+Salesforce,7,Project Delivery Frameworks,medium,c7
+Customer Service,7,Project Delivery Frameworks,easy,c7
+ServiceNow,7,Project Delivery Frameworks,medium,c7
+SCCM,7,Project Delivery Frameworks,medium,c7
+System Admin,7,Project Delivery Frameworks,medium,c7
+Technical Support,7,Project Delivery Frameworks,easy,c7
+PMP,7,Project Delivery Frameworks,medium,c7
+Network Administration,7,Project Delivery Frameworks,medium,c7
+Desktop Support,7,Project Delivery Frameworks,easy,c7
+Help Desk,7,Project Delivery Frameworks,easy,c7
+Service Now,7,Project Delivery Frameworks,medium,c7
+Agile Methodology,7,Project Delivery Frameworks,medium,c7
+Change Management,7,Project Delivery Frameworks,medium,c7
+Kanban,7,Project Delivery Frameworks,easy,c7
+Software Development,7,Project Delivery Frameworks,hard,c7
+Agile Scrum,7,Project Delivery Frameworks,medium,c7
+Information Technology,7,Project Delivery Frameworks,medium,c7
+Agile Methodologies,7,Project Delivery Frameworks,medium,c7
+CRM,7,Project Delivery Frameworks,easy,c7
+Training,7,Project Delivery Frameworks,easy,c7
+Troubleshooting,7,Project Delivery Frameworks,easy,c7
+SOX,7,Project Delivery Frameworks,medium,c7
+ERP,7,Project Delivery Frameworks,hard,c7
+Strategic Planning,7,Project Delivery Frameworks,medium,c7
+Scheduling,7,Project Delivery Frameworks,easy,c7
+Scrum Master,7,Project Delivery Frameworks,medium,c7
+Quickbooks,7,Project Delivery Frameworks,easy,c7
+System Administration,7,Project Delivery Frameworks,medium,c7
+PeopleSoft,7,Project Delivery Frameworks,hard,c7
+Marketing,7,Project Delivery Frameworks,medium,c7
+Service Desk,7,Project Delivery Frameworks,easy,c7
+Vendor Management,7,Project Delivery Frameworks,easy,c7
+Agile/Scrum,7,Project Delivery Frameworks,medium,c7
+EMR,7,Project Delivery Frameworks,medium,c7
+Tech Support,7,Project Delivery Frameworks,easy,c7
+Maintenance,7,Project Delivery Frameworks,easy,c7
+budget,7,Project Delivery Frameworks,easy,c7
+PM,7,Project Delivery Frameworks,medium,c7
+Program Management,7,Project Delivery Frameworks,hard,c7
+Sales,7,Project Delivery Frameworks,easy,c7
+BMC Remedy,7,Project Delivery Frameworks,medium,c7
+CSM,7,Project Delivery Frameworks,medium,c7
+Project Management Professional (PMP),7,Project Delivery Frameworks,medium,c7
+Linux Administrator,7,Project Delivery Frameworks,medium,c7
+SCOM,7,Project Delivery Frameworks,medium,c7
+Management,7,Project Delivery Frameworks,medium,c7
+Autosys,7,Project Delivery Frameworks,medium,c7
+Process Improvement,7,Project Delivery Frameworks,medium,c7
+Operations,7,Project Delivery Frameworks,medium,c7
+Cobit,7,Project Delivery Frameworks,medium,c7
+IT Management,7,Project Delivery Frameworks,hard,c7
+ITSM,7,Project Delivery Frameworks,medium,c7
+Agile Development,7,Project Delivery Frameworks,medium,c7
+Project,7,Project Delivery Frameworks,medium,c7
+Computer Repair,7,Project Delivery Frameworks,easy,c7
+Salesforce.com,7,Project Delivery Frameworks,medium,c7
+EDI,7,Project Delivery Frameworks,medium,c7
+MailChimp,7,Project Delivery Frameworks,easy,c7
+Estimating,7,Project Delivery Frameworks,easy,c7
+Spiceworks,7,Project Delivery Frameworks,easy,c7
+Zendesk,7,Project Delivery Frameworks,easy,c7
+Six Sigma,7,Project Delivery Frameworks,medium,c7
+MDM,7,Project Delivery Frameworks,medium,c7
+Cron,7,Project Delivery Frameworks,easy,c7
+Visualforce,7,Project Delivery Frameworks,medium,c7
+Budgeting,7,Project Delivery Frameworks,easy,c7
+Crontab,7,Project Delivery Frameworks,easy,c7
+SAFe,7,Project Delivery Frameworks,medium,c7
+VMware,8,Network Administration,medium,c8
+DNS,8,Network Administration,medium,c8
+Tcp/ip,8,Network Administration,medium,c8
+Cisco,8,Network Administration,medium,c8
+DHCP,8,Network Administration,easy,c8
+VPN,8,Network Administration,medium,c8
+Networking,8,Network Administration,medium,c8
+Security,8,Network Administration,medium,c8
+Citrix,8,Network Administration,medium,c8
+Wireshark,8,Network Administration,medium,c8
+VOIP,8,Network Administration,medium,c8
+Firewalls,8,Network Administration,medium,c8
+FTP,8,Network Administration,easy,c8
+LAN,8,Network Administration,easy,c8
+Hyper-V,8,Network Administration,medium,c8
+CompTIA A+,8,Network Administration,easy,c8
+SSH,8,Network Administration,easy,c8
+CompTIA Security+,8,Network Administration,medium,c8
+OSPF,8,Network Administration,medium,c8
+BGP,8,Network Administration,hard,c8
+NIST,8,Network Administration,medium,c8
+Hipaa,8,Network Administration,easy,c8
+WAN,8,Network Administration,medium,c8
+Solarwinds,8,Network Administration,medium,c8
+Network Security,8,Network Administration,medium,c8
+VPC,8,Network Administration,medium,c8
+Nagios,8,Network Administration,medium,c8
+Eigrp,8,Network Administration,medium,c8
+SSL,8,Network Administration,medium,c8
+SIEM,8,Network Administration,medium,c8
+Information Security,8,Network Administration,medium,c8
+CCNA,8,Network Administration,medium,c8
+SNMP,8,Network Administration,easy,c8
+Disaster Recovery,8,Network Administration,medium,c8
+Tcp,8,Network Administration,easy,c8
+Security+,8,Network Administration,medium,c8
+Cisco Routers,8,Network Administration,medium,c8
+Cissp,8,Network Administration,hard,c8
+Cisco switches,8,Network Administration,medium,c8
+MPLS,8,Network Administration,hard,c8
+VLAN,8,Network Administration,easy,c8
+Cyber Security,8,Network Administration,medium,c8
+Firewall,8,Network Administration,medium,c8
+Routers,8,Network Administration,medium,c8
+Fisma,8,Network Administration,easy,c8
+Risk Management,8,Network Administration,medium,c8
+Switches,8,Network Administration,medium,c8
+Virtualization,8,Network Administration,medium,c8
+HP,8,Network Administration,easy,c8
+CompTIA Network+,8,Network Administration,easy,c8
+Nmap,8,Network Administration,easy,c8
+Dell,8,Network Administration,easy,c8
+PCI,8,Network Administration,easy,c8
+Cisco ASA,8,Network Administration,medium,c8
+Data Guard,8,Network Administration,medium,c8
+Ethernet,8,Network Administration,easy,c8
+IPsec,8,Network Administration,medium,c8
+Symantec,8,Network Administration,easy,c8
+vSphere,8,Network Administration,medium,c8
+NFS,8,Network Administration,easy,c8
+OEM,8,Network Administration,easy,c8
+VMware ESXi,8,Network Administration,medium,c8
+NAS,8,Network Administration,easy,c8
+WinSCP,8,Network Administration,easy,c8
+Cisco IOS,8,Network Administration,medium,c8
+SonicWall,8,Network Administration,medium,c8
+UDP,8,Network Administration,easy,c8
+VLANs,8,Network Administration,easy,c8
+VMware vSphere,8,Network Administration,medium,c8
+NAT,8,Network Administration,easy,c8
+Veeam,8,Network Administration,medium,c8
+SFTP,8,Network Administration,easy,c8
+Vagrant,8,Network Administration,easy,c8
+NetApp,8,Network Administration,medium,c8
+ESXi,8,Network Administration,medium,c8
+Wireless,8,Network Administration,medium,c8
+Comptia,8,Network Administration,easy,c8
+STP,8,Network Administration,medium,c8
+Snort,8,Network Administration,medium,c8
+McAfee,8,Network Administration,easy,c8
+RSA,8,Network Administration,medium,c8
+Avaya,8,Network Administration,medium,c8
+HSRP,8,Network Administration,medium,c8
+Telnet,8,Network Administration,easy,c8
+STS,8,Network Administration,easy,c8
+It Security,8,Network Administration,medium,c8
+WebEx,8,Network Administration,easy,c8
+FIPS 199,8,Network Administration,easy,c8
+VTP,8,Network Administration,easy,c8
+ISO 27001,8,Network Administration,medium,c8
+Fortinet,8,Network Administration,medium,c8
+Metasploit,8,Network Administration,medium,c8
+vCenter,8,Network Administration,medium,c8
+RDP,8,Network Administration,easy,c8
+MCSE,8,Network Administration,hard,c8
+Qualys,8,Network Administration,medium,c8
+Backup Exec,8,Network Administration,medium,c8
+PKI,8,Network Administration,medium,c8
+Encryption,8,Network Administration,medium,c8
+IDS,8,Network Administration,medium,c8
+NIST 800-53,8,Network Administration,medium,c8
+Switching,8,Network Administration,medium,c8
+IPS,8,Network Administration,medium,c8
+IPv6,8,Network Administration,medium,c8
+Cisco Meraki,8,Network Administration,medium,c8
+Network+,8,Network Administration,easy,c8
+Incident Response,8,Network Administration,medium,c8
+VNC,8,Network Administration,easy,c8
+EMC,8,Network Administration,medium,c8
+Skype for Business,8,Network Administration,easy,c8
+Servers,8,Network Administration,medium,c8
+VirtualBox,8,Network Administration,easy,c8
+CCNP,8,Network Administration,hard,c8
+Cybersecurity,8,Network Administration,medium,c8
+iSCSI,8,Network Administration,medium,c8
+Remote Desktop,8,Network Administration,easy,c8
+Router,8,Network Administration,medium,c8
+FedRAMP,8,Network Administration,easy,c8
+FileZilla,8,Network Administration,easy,c8
+NetBackup,8,Network Administration,medium,c8
+network,8,Network Administration,medium,c8
+Symantec Backup Exec,8,Network Administration,medium,c8
+Printers,8,Network Administration,easy,c8
+Penetration Testing,8,Network Administration,hard,c8
+PCI DSS,8,Network Administration,medium,c8
+Symantec Endpoint Protection,8,Network Administration,easy,c8
+TeamViewer,8,Network Administration,easy,c8
+Risk Assessment,8,Network Administration,medium,c8
+VMware ESX,8,Network Administration,medium,c8
+KVM,8,Network Administration,medium,c8
+QoS,8,Network Administration,medium,c8
+A+ Certified,8,Network Administration,easy,c8
+Routing,8,Network Administration,medium,c8
+LogMeIn,8,Network Administration,easy,c8
+Frame Relay,8,Network Administration,medium,c8
+ISO,8,Network Administration,medium,c8
+SIP,8,Network Administration,medium,c8
+Skype,8,Network Administration,easy,c8
+Vulnerability Management,8,Network Administration,medium,c8
+NET,8,Network Administration,medium,c8
+Cisco Call Manager,8,Network Administration,medium,c8
+IPv4,8,Network Administration,easy,c8
+IDS/IPS,8,Network Administration,medium,c8
+tcpdump,8,Network Administration,easy,c8
+Bomgar,8,Network Administration,easy,c8
+CCNA Routing and Switching,8,Network Administration,medium,c8
+NTP,8,Network Administration,easy,c8
+VRRP,8,Network Administration,medium,c8
+MCSA,8,Network Administration,medium,c8
+Git,9,DevOps and Testing Tools,medium,c9
+JIRA,9,DevOps and Testing Tools,easy,c9
+Jenkins,9,DevOps and Testing Tools,medium,c9
+SVN,9,DevOps and Testing Tools,easy,c9
+GitHub,9,DevOps and Testing Tools,easy,c9
+JUnit,9,DevOps and Testing Tools,easy,c9
+CVS,9,DevOps and Testing Tools,easy,c9
+Selenium,9,DevOps and Testing Tools,medium,c9
+Confluence,9,DevOps and Testing Tools,easy,c9
+TDD,9,DevOps and Testing Tools,medium,c9
+Bitbucket,9,DevOps and Testing Tools,easy,c9
+Subversion,9,DevOps and Testing Tools,easy,c9
+TFS,9,DevOps and Testing Tools,medium,c9
+Postman,9,DevOps and Testing Tools,easy,c9
+Mockito,9,DevOps and Testing Tools,easy,c9
+Bugzilla,9,DevOps and Testing Tools,easy,c9
+Firebug,9,DevOps and Testing Tools,easy,c9
+Soap UI,9,DevOps and Testing Tools,easy,c9
+SoapUI,9,DevOps and Testing Tools,easy,c9
+GitLab,9,DevOps and Testing Tools,medium,c9
+Perforce,9,DevOps and Testing Tools,easy,c9
+VSS,9,DevOps and Testing Tools,easy,c9
+Clear Case,9,DevOps and Testing Tools,easy,c9
+Protractor,9,DevOps and Testing Tools,medium,c9
+TestNG,9,DevOps and Testing Tools,easy,c9
+PyUnit,9,DevOps and Testing Tools,easy,c9
+testing,9,DevOps and Testing Tools,medium,c9
+PyTest,9,DevOps and Testing Tools,easy,c9
+ClearCase,9,DevOps and Testing Tools,easy,c9
+Tortoise SVN,9,DevOps and Testing Tools,easy,c9
+Jest,9,DevOps and Testing Tools,easy,c9
+Slack,9,DevOps and Testing Tools,easy,c9
+JMeter,9,DevOps and Testing Tools,medium,c9
+Team Foundation Server,9,DevOps and Testing Tools,medium,c9
+Azure DevOps,9,DevOps and Testing Tools,medium,c9
+Unit Testing,9,DevOps and Testing Tools,easy,c9
+Test Driven Development,9,DevOps and Testing Tools,medium,c9
+Gerrit,9,DevOps and Testing Tools,easy,c9
+Documentation,9,DevOps and Testing Tools,easy,c9
+Quality Center,9,DevOps and Testing Tools,easy,c9
+Trello,9,DevOps and Testing Tools,easy,c9
+HP Quality Center,9,DevOps and Testing Tools,easy,c9
+SonarQube,9,DevOps and Testing Tools,easy,c9
+Safari,9,DevOps and Testing Tools,easy,c9
+Chrome,9,DevOps and Testing Tools,easy,c9
+Firefox,9,DevOps and Testing Tools,easy,c9
+Internet Explorer,9,DevOps and Testing Tools,easy,c9
+Visual Source Safe,9,DevOps and Testing Tools,easy,c9
+NUnit,9,DevOps and Testing Tools,easy,c9
+Quality Assurance,9,DevOps and Testing Tools,medium,c9
+Replication,9,DevOps and Testing Tools,medium,c9
+Continuous Integration,9,DevOps and Testing Tools,medium,c9
+Selenium Web Driver,9,DevOps and Testing Tools,medium,c9
+Selenium WebDriver,9,DevOps and Testing Tools,medium,c9
+BDD,9,DevOps and Testing Tools,medium,c9
+PVCS,9,DevOps and Testing Tools,easy,c9
+Source Tree,9,DevOps and Testing Tools,easy,c9
+Rspec,9,DevOps and Testing Tools,easy,c9
+Chrome Developer Tools,9,DevOps and Testing Tools,easy,c9
+Rational Clear Case,9,DevOps and Testing Tools,easy,c9
+Version control,9,DevOps and Testing Tools,easy,c9
+Git Hub,9,DevOps and Testing Tools,easy,c9
+Test-Driven Development,9,DevOps and Testing Tools,medium,c9
+Robot Framework,9,DevOps and Testing Tools,medium,c9
+SourceTree,9,DevOps and Testing Tools,easy,c9
+Artifactory,9,DevOps and Testing Tools,easy,c9
+Asana,9,DevOps and Testing Tools,easy,c9
+Google Chrome,9,DevOps and Testing Tools,easy,c9

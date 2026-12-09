@@ -1,0 +1,7124 @@
+{
+  "alias_table_version": "sha256:7be7479cb183",
+  "backend": "voyager",
+  "batches": [
+    {
+      "batch_id": "c0",
+      "calls": 1,
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "last_error": "",
+      "n_skills": 164,
+      "reason": "",
+      "status": "ok"
+    },
+    {
+      "batch_id": "c1",
+      "calls": 1,
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "last_error": "",
+      "n_skills": 101,
+      "reason": "",
+      "status": "ok"
+    },
+    {
+      "batch_id": "c2",
+      "calls": 1,
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "last_error": "",
+      "n_skills": 31,
+      "reason": "",
+      "status": "ok"
+    },
+    {
+      "batch_id": "c3",
+      "calls": 1,
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "last_error": "",
+      "n_skills": 83,
+      "reason": "",
+      "status": "ok"
+    },
+    {
+      "batch_id": "c4",
+      "calls": 1,
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "last_error": "",
+      "n_skills": 114,
+      "reason": "",
+      "status": "ok"
+    },
+    {
+      "batch_id": "c5",
+      "calls": 1,
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "last_error": "",
+      "n_skills": 116,
+      "reason": "",
+      "status": "ok"
+    },
+    {
+      "batch_id": "c6",
+      "calls": 1,
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "last_error": "",
+      "n_skills": 99,
+      "reason": "",
+      "status": "ok"
+    },
+    {
+      "batch_id": "c7",
+      "calls": 1,
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "last_error": "",
+      "n_skills": 75,
+      "reason": "",
+      "status": "ok"
+    },
+    {
+      "batch_id": "c8",
+      "calls": 1,
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "last_error": "",
+      "n_skills": 149,
+      "reason": "",
+      "status": "ok"
+    },
+    {
+      "batch_id": "c9",
+      "calls": 1,
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "last_error": "",
+      "n_skills": 68,
+      "reason": "",
+      "status": "ok"
+    }
+  ],
+  "counts": {
+    "easy": 433,
+    "hard": 61,
+    "medium": 506,
+    "unrated": 0
+  },
+  "format": "skill_difficulty_v1",
+  "model": "deepseek-v4-1-flash",
+  "n_skills": 1000,
+  "prompt_sha256": "6f6be2851741c2a1fe0c06d4b572a9baab10ab7f18925a3cf2b98caaf43c515c",
+  "prompt_version": "difficulty_v1",
+  "ratings": [
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Java"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Python"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "PHP"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "hard",
+      "skill": "C++"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "C#"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "JSP"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "C"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Maven"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "hard",
+      "skill": "J2EE"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Spring"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Wordpress"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Visual Studio"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Django"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "MVC"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Struts"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Apache"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Tomcat"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Apache Tomcat"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "JBoss"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Servlets"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "ASP.NET"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": ".NET"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Perl"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Spring Boot"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Spring MVC"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Flask"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "JMS"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "WebLogic"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "IIS"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "EJB"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "NumPy"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "NetBeans"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "JSF"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Pandas"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Sublime Text"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "PyCharm"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Matplotlib"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "WebSphere"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "JSTL"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "ASP"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "IntelliJ"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Ruby"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "SciPy"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Scala"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Visual Basic"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "LAMP"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "JNDI"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Drupal"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Core Java"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Gradle"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Spring Security"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Notepad++"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "VB.Net"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Web Logic"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Nginx"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "RabbitMQ"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Matlab"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Go"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Ruby on Rails"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "VB"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "hard",
+      "skill": "C/C++"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Entity Framework"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "JDK"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Spring Framework"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Spring Batch"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Spring AOP"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "ADO.Net"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "PyQt"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Swift"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Android Studio"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "LINQ"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "WAMP"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Cobol"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Net Beans"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Java Beans"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Joomla"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Visual Studio Code"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Eclipse IDE"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Web Sphere"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "hard",
+      "skill": "ASM"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Laravel"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Groovy"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "IBM WebSphere"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Apache Web Server"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "ASP.NET MVC"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Spring IOC"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": ".NET Framework"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "IntelliJ IDEA"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Servlet"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "WPF"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "VBA"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "WebStorm"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Apache Camel"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "VBScript"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Xcode"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "GWT"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Microsoft Visual Studio"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "wxPython"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "ColdFusion"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "scikit-learn"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Spring Cloud"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "CMS"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Magento"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "MVVM"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "IBM Web Sphere"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": ".NET Core"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "PyDev"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "JCL"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "PyScripter"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "PyTables"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "PySide"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Spring Core"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "AS400"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Glassfish"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Webapp2"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "PyStudio"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "C#.NET"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "JDeveloper"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Rabbit MQ"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Kotlin"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Shopify"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Emacs"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "MyEclipse"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "JavaBeans"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Unity"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Zope"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Drools"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "CherryPy"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "IBM mq"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Django Rest Framework"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "MS Visual Studio"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "hard",
+      "skill": "Java/J2EE"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "WebSphere Application Server"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Jinja2"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Active MQ"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "ActiveMQ"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "IBM"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "JBuilder"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "CICS"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "CodeIgniter"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Rails"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "VB Script"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Jython"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Spring Integration"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Web Storm"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Web2py"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Spring Tool Suite"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Apache Server"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "PyJamas"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Mule ESB"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "QT"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Rational Application Developer"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "VS Code"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Apache Ant"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Grails"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "Silverlight"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "ILOG"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "WooCommerce"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "AOP"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "MQ Series"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "hard",
+      "skill": "Java J2Ee"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "NLTK"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "medium",
+      "skill": "IBM MQ Series"
+    },
+    {
+      "batch_id": "c0",
+      "cluster": "Server-Side Programming",
+      "cluster_id": 0,
+      "difficulty": "easy",
+      "skill": "Vim"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Eclipse"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Waterfall"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "ANT"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Cassandra"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "TOAD"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Jasmine"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "LESS"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Grunt"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Remedy"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Karma"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Putty"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Puppet"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Express"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Chef"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Nessus"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "RAD"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "R"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "DOJO"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Mocha"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "D3.js"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Rally"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Jersey"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Cucumber"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Pig"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Spyder"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Swing"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Pyramid"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "AWR"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Sublime"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Atom"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Pickle"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Bamboo"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "ADDM"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Lan/wan"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Babel"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Juniper"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "hard",
+      "skill": "RAC"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Celery"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Nexus"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Erwin"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Redshift"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Cloud Watch"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "RMI"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Hudson"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Mercurial"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Flux"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Data Pump"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Apex"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Chai"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Zookeeper"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Axis"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Flex"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Bit Bucket"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Brackets"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "High Charts"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Palo Alto"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "RIP"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Foundation"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "DTS"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "hard",
+      "skill": "Mainframe"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Fiddler"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Radius"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Backbone"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "DAO"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "RAID"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Stash"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "WSAD"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "My Eclipse"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Sonar"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "ASH"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Route 53"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "AD"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Epic"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Triggers"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Impala"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "GPO"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Golden Gate"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Tiles"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Clear Quest"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Checkpoint"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Fabric"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "D3"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Meraki"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Clarity"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Opatch"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Ghost"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Collections"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Solar Winds"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Samba"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Fireworks"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Highcharts"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Storm"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Enzyme"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Veritas"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Glacier"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Tornado"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "hard",
+      "skill": "JEE"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "T1"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "easy",
+      "skill": "Factory"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "Twisted"
+    },
+    {
+      "batch_id": "c1",
+      "cluster": "Build and Test Automation",
+      "cluster_id": 1,
+      "difficulty": "medium",
+      "skill": "DLP"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Linux"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "UNIX"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "PowerShell"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Bash"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Shell Scripting"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "easy",
+      "skill": "Ubuntu"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Solaris"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "easy",
+      "skill": "CentOS"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "AIX"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Red Hat"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Scripting"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Red Hat Linux"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "UNIX Shell Scripting"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "RHEL"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "HP-UX"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Sun Solaris"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Shell"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Redhat"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Unix/Linux"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "easy",
+      "skill": "Debian"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Shell Scripts"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Shell Script"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "easy",
+      "skill": "Fedora"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "easy",
+      "skill": "Kali Linux"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "RedHat Linux"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "UNIX Shell Scripts"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Linux/Unix"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Novell"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Unix shell"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "medium",
+      "skill": "Red Hat Enterprise Linux"
+    },
+    {
+      "batch_id": "c2",
+      "cluster": "Linux Administration",
+      "cluster_id": 2,
+      "difficulty": "easy",
+      "skill": "SUSE Linux"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Windows"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Microsoft Office"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Active Directory"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Excel"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "SharePoint"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Photoshop"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "UML"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Android"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Exchange"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Visio"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "PowerPoint"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Word"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Outlook"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "iOS"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Mac"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Microsoft Excel"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Adobe Photoshop"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Dreamweaver"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "LDAP"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Illustrator"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Rational Rose"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Mac OS"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "MS Project"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Flash"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Microsoft Word"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Microsoft Project"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Object-Oriented Programming"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Microsoft Office Suite"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "MS Visio"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Microsoft Exchange"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "SMTP"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Microsoft Visio"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Mac OS X"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Group Policy"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Design Patterns"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "WSUS"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Adobe Dreamweaver"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Adobe"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Lotus Notes"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Adobe Illustrator"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "InDesign"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Adobe Creative Suite"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "MacOS"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Sketch"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "MS Word"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Mac OSX"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Graphic Design"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Adobe Flash"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "OOAD"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Exchange Server"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "AutoCAD"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Windows OS"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Microsoft SharePoint"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "WINS"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "RUP"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "MS Office Suite"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Blackberry"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Microsoft Outlook"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "XP"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Ionic"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Objective-C"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Microsoft"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "DOS"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "O365"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Microsoft PowerPoint"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Android SDK"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Windows Servers"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "Microsoft Active Directory"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "iPhone"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Power Point"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "iText"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Adobe Acrobat"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "MS Exchange"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "MS PowerPoint"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "After Effects"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "SVG"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Axure"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "OSX"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "medium",
+      "skill": "ActionScript"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "InVision"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Vista"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "Apple"
+    },
+    {
+      "batch_id": "c3",
+      "cluster": "Microsoft and Adobe Suites",
+      "cluster_id": 3,
+      "difficulty": "easy",
+      "skill": "MS Outlook"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "AWS"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "MongoDB"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Docker"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Azure"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Log4j"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Splunk"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "S3"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "EC2"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Kubernetes"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Hadoop"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Ansible"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Kafka"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Spark"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Redis"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Mongo DB"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Google Analytics"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Google Cloud Platform"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Hive"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "RDS"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "SEO"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "DevOps"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "NoSQL"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Heroku"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "SOA"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "CI/CD"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Terraform"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "HDFS"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "IAM"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Elastic Search"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Microservices"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Lambda"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "EBS"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "HBase"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "DynamoDB"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Amazon EC2"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Machine Learning"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Elasticsearch"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Sqoop"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "SaaS"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "AWS ec2"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "OpenStack"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "SAN"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "SQS"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "PySpark"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Apache Spark"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Amazon S3"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "MapReduce"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Firebase"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "SNS"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Amazon Web Services (AWS)"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "AWS S3"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Kibana"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "AWS Lambda"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Singleton"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "OAuth"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Mongoose"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Cloud Formation"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "ELB"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "TensorFlow"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Apache Cassandra"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Apache Kafka"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Flume"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "CloudWatch"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Oozie"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Multithreading"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Cloud Computing"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "SSO"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Dynamo DB"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Solr"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Open stack"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Snowflake"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "data structures"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Route53"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Amazon AWS"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Facebook"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "CloudFormation"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Deployment"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Pivotal Cloud Foundry"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Elastic Beanstalk"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Grafana"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Amazon SQS"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Micro Services"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Twitter"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "SAML"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Spark Streaming"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Google Maps API"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Clustering"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Multi-Threading"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "IaaS"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Logstash"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "PaaS"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "algorithms"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "OpenShift"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "AWS rds"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "hard",
+      "skill": "Cloudera"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Dynatrace"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Integration"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Google Adwords"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Cloud"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Spark SQL"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "ECS"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Social Media Marketing"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "CouchDB"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Map Reduce"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Digital Marketing"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "CloudFront"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Keras"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "SOSL"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Search Engine Optimization"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Data Center"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "medium",
+      "skill": "Cloud Foundry"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Cloud Front"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "Amazon RDS"
+    },
+    {
+      "batch_id": "c4",
+      "cluster": "Distributed Systems",
+      "cluster_id": 4,
+      "difficulty": "easy",
+      "skill": "JWT"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "HTML"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "JavaScript"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "CSS"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "jQuery"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "XML"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Bootstrap"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "AJAX"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "JSON"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Node.js"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "React"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "SOAP"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Angular"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "AngularJS"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "REST"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Dhtml"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "SASS"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "xHTML"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "TypeScript"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "XSLT"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "REST API"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "WSDL"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Web Services"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Angular JS"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Redux"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "DOM"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "NPM"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Gulp"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Front End"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Angular.js"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Java Script"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Jax-ws"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "JAXB"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Backbone.js"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Jax-RS"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Webpack"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "React JS"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Beautiful Soup"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "XSD"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "HTTP"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "UI"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "XSL"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "RESTful"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Vue.js"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "RESTful web services"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Bower"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "ES6"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "API"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "WCF"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Front-End"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "SAX"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "urllib2"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "XPath"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Apache CXF"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Express.js"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "UDDI"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "python-twitter"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "SCSS"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Swagger"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Web Design"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Backbone JS"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Web Development"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "jQuery UI"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Web API"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "JAXP"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "React Native"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Ext JS"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "ExtJS"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "requests"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Jax-rpc"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "DTD"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Twitter Bootstrap"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "GraphQL"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Apache Axis"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "User Interface"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "RxJS"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "html/css"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Yarn"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Responsive Web Design"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "CSV"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "PyQuery"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Responsive Design"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Require.js"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "UX"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "urllib"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "APIs"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "API Gateway"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Handlebars"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Angular CLI"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Web pack"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Express JS"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Http/Https"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Ext.js"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "REST Web Services"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "jQuery Mobile"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "ExpressJS"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "HTTPs"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "RESTful services"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "hard",
+      "skill": "MEAN stack"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Angular Material"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Kendo UI"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Ember.js"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "YAML"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Knockout.js"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "BackboneJS"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "JSX"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "XAML"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Apache Axis2"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "BeautifulSoup"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Cordova"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "Socket.io"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "PhoneGap"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "React-Router"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Css/Css3"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "medium",
+      "skill": "CXF"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "Html/Html5"
+    },
+    {
+      "batch_id": "c5",
+      "cluster": "Front-end Development",
+      "cluster_id": 5,
+      "difficulty": "easy",
+      "skill": "HTTPLib2"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "SQL"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "MySQL"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "hard",
+      "skill": "Oracle"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "SQL Server"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Pl/sql"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "PostgreSQL"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Hibernate"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "JDBC"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "DB2"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "T-SQL"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Tableau"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "SSIS"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "MS Access"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "Access"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "SSRS"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "SQLite"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "JPA"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Database"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "ETL"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "SQL Developer"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "RMAN"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Crystal Reports"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Sybase"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "MS Sql"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "hard",
+      "skill": "SAS"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Power BI"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Teradata"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "SQLAlchemy"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "hard",
+      "skill": "Oracle Database"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "Microsoft Access"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Data Analysis"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "iBatis"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Informatica"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Rdbms"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "SQL Server Management Studio"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "hard",
+      "skill": "DBA"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "SQL Alchemy"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Stored Procedures"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "My SQL"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "Explain Plan"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "SQL*Loader"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "Tkprof"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Cognos"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "SSAS"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "SQL*Plus"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Business Intelligence"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Data Modeling"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "hard",
+      "skill": "Sql Dba"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Databases"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "Spring JDBC"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "IBM Db2"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "Data Entry"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "hard",
+      "skill": "Database Administration"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "Statspack"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Spring Data"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Jasper Reports"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Database Management"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "Oracle SQL Developer"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "ODBC"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "PlSql"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "SQL Profiler"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Database design"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "Python-MySQL connector"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "HQL"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Business Analysis"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "hard",
+      "skill": "Oracle Dba"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Oracle SQL"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "SQL Loader"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Oracle Enterprise Manager"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "PostgresSQL"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "MySQL Workbench"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "hard",
+      "skill": "Performance Tuning"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Business Objects"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Data Warehousing"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Spring ORM"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "SOQL"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "hard",
+      "skill": "Big Data"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "hard",
+      "skill": "Oracle DB"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "hard",
+      "skill": "Oracle RAC"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "Sqlite3"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "Spring DAO"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Microsoft SQL"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "ADO"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "DBCA"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Django ORM"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "SSMS"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Sql Database"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "Datapump"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Informix"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Oracle PL/SQL"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "MyBatis"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "easy",
+      "skill": "SQL Trace"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "hard",
+      "skill": "Data Mining"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "Data Warehouse"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "TSQL"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "hard",
+      "skill": "Exadata"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "ORM"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "MariaDB"
+    },
+    {
+      "batch_id": "c6",
+      "cluster": "Database Management",
+      "cluster_id": 6,
+      "difficulty": "medium",
+      "skill": "PowerBI"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Agile"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Scrum"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Project Management"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "SDLC"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "ITIL"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "System Administrator"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "hard",
+      "skill": "SAP"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Salesforce"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Customer Service"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "ServiceNow"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "SCCM"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "System Admin"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Technical Support"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "PMP"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Network Administration"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Desktop Support"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Help Desk"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Service Now"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Agile Methodology"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Change Management"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Kanban"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "hard",
+      "skill": "Software Development"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Agile Scrum"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Information Technology"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Agile Methodologies"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "CRM"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Training"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Troubleshooting"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "SOX"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "hard",
+      "skill": "ERP"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Strategic Planning"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Scheduling"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Scrum Master"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Quickbooks"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "System Administration"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "hard",
+      "skill": "PeopleSoft"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Marketing"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Service Desk"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Vendor Management"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Agile/Scrum"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "EMR"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Tech Support"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Maintenance"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "budget"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "PM"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "hard",
+      "skill": "Program Management"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Sales"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "BMC Remedy"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "CSM"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Project Management Professional (PMP)"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Linux Administrator"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "SCOM"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Management"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Autosys"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Process Improvement"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Operations"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Cobit"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "hard",
+      "skill": "IT Management"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "ITSM"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Agile Development"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Project"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Computer Repair"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Salesforce.com"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "EDI"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "MailChimp"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Estimating"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Spiceworks"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Zendesk"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Six Sigma"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "MDM"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Cron"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "Visualforce"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Budgeting"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "easy",
+      "skill": "Crontab"
+    },
+    {
+      "batch_id": "c7",
+      "cluster": "Project Delivery Frameworks",
+      "cluster_id": 7,
+      "difficulty": "medium",
+      "skill": "SAFe"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "VMware"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "DNS"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Tcp/ip"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Cisco"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "DHCP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "VPN"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Networking"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Security"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Citrix"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Wireshark"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "VOIP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Firewalls"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "FTP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "LAN"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Hyper-V"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "CompTIA A+"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "SSH"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "CompTIA Security+"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "OSPF"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "hard",
+      "skill": "BGP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "NIST"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Hipaa"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "WAN"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Solarwinds"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Network Security"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "VPC"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Nagios"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Eigrp"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "SSL"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "SIEM"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Information Security"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "CCNA"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "SNMP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Disaster Recovery"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Tcp"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Security+"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Cisco Routers"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "hard",
+      "skill": "Cissp"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Cisco switches"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "hard",
+      "skill": "MPLS"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "VLAN"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Cyber Security"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Firewall"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Routers"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Fisma"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Risk Management"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Switches"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Virtualization"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "HP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "CompTIA Network+"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Nmap"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Dell"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "PCI"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Cisco ASA"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Data Guard"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Ethernet"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "IPsec"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Symantec"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "vSphere"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "NFS"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "OEM"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "VMware ESXi"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "NAS"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "WinSCP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Cisco IOS"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "SonicWall"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "UDP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "VLANs"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "VMware vSphere"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "NAT"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Veeam"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "SFTP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Vagrant"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "NetApp"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "ESXi"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Wireless"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Comptia"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "STP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Snort"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "McAfee"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "RSA"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Avaya"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "HSRP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Telnet"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "STS"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "It Security"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "WebEx"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "FIPS 199"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "VTP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "ISO 27001"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Fortinet"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Metasploit"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "vCenter"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "RDP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "hard",
+      "skill": "MCSE"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Qualys"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Backup Exec"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "PKI"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Encryption"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "IDS"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "NIST 800-53"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Switching"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "IPS"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "IPv6"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Cisco Meraki"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Network+"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Incident Response"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "VNC"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "EMC"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Skype for Business"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Servers"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "VirtualBox"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "hard",
+      "skill": "CCNP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Cybersecurity"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "iSCSI"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Remote Desktop"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Router"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "FedRAMP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "FileZilla"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "NetBackup"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "network"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Symantec Backup Exec"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Printers"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "hard",
+      "skill": "Penetration Testing"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "PCI DSS"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Symantec Endpoint Protection"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "TeamViewer"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Risk Assessment"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "VMware ESX"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "KVM"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "QoS"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "A+ Certified"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Routing"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "LogMeIn"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Frame Relay"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "ISO"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "SIP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Skype"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Vulnerability Management"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "NET"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "Cisco Call Manager"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "IPv4"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "IDS/IPS"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "tcpdump"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "Bomgar"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "CCNA Routing and Switching"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "easy",
+      "skill": "NTP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "VRRP"
+    },
+    {
+      "batch_id": "c8",
+      "cluster": "Network Administration",
+      "cluster_id": 8,
+      "difficulty": "medium",
+      "skill": "MCSA"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "Git"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "JIRA"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "Jenkins"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "SVN"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "GitHub"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "JUnit"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "CVS"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "Selenium"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Confluence"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "TDD"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Bitbucket"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Subversion"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "TFS"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Postman"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Mockito"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Bugzilla"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Firebug"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Soap UI"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "SoapUI"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "GitLab"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Perforce"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "VSS"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Clear Case"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "Protractor"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "TestNG"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "PyUnit"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "testing"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "PyTest"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "ClearCase"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Tortoise SVN"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Jest"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Slack"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "JMeter"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "Team Foundation Server"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "Azure DevOps"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Unit Testing"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "Test Driven Development"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Gerrit"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Documentation"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Quality Center"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Trello"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "HP Quality Center"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "SonarQube"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Safari"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Chrome"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Firefox"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Internet Explorer"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Visual Source Safe"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "NUnit"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "Quality Assurance"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "Replication"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "Continuous Integration"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "Selenium Web Driver"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "Selenium WebDriver"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "BDD"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "PVCS"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Source Tree"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Rspec"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Chrome Developer Tools"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Rational Clear Case"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Version control"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Git Hub"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "Test-Driven Development"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "medium",
+      "skill": "Robot Framework"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "SourceTree"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Artifactory"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Asana"
+    },
+    {
+      "batch_id": "c9",
+      "cluster": "DevOps and Testing Tools",
+      "cluster_id": 9,
+      "difficulty": "easy",
+      "skill": "Google Chrome"
+    }
+  ],
+  "reasoning_effort": "none",
+  "scope_note": "Each skill was rated next to the other skills of its cluster, so levels are most comparable within a cluster.",
+  "taxonomy_version": "sha256:5b2b257c1e66",
+  "temperature": 0.0,
+  "version": "sha256:e8a56c0083af"
+}

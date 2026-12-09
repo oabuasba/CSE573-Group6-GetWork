@@ -261,3 +261,24 @@ eval/plus/batches/*/judge-*_*.jsonl
 eval/plus/batches/*/requests.jsonl
 eval/plus/batches/*/embed_*.jsonl
 eval/plus/batches/*/probes-*_*.jsonl
+
+# Replication tree: artifacts_final holds the final build without the large document embeddings
+# and the large JSONL copies (the parquet copies are kept); see README.md for how to regenerate them.
+artifacts_final/documents/**/*.npy
+artifacts_final/documents/**/*.jsonl
+artifacts_final/canonical/resumes/resumes_canonical.jsonl
+artifacts_final/relabeled/resumes/resumes_relabeled.jsonl
+artifacts_final/skills/_embed_cache/
+artifacts_final/_old_grouped_headers/
+
+# Paper build outputs (the .tex, refs.bib, class file and figures are kept)
+docs/overleaf/*.pdf
+docs/overleaf/*.aux
+docs/overleaf/*.bbl
+docs/overleaf/*.blg
+docs/overleaf/*.fdb_latexmk
+docs/overleaf/*.fls
+
+# Lock files from the human labeling tool
+*.lock
+!uv.lock

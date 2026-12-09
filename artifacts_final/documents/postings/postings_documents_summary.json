@@ -1,0 +1,49 @@
+{
+  "alias_table_version": "sha256:7be7479cb183",
+  "b2_order": "record",
+  "examples": [
+    {
+      "id": "j-175485704",
+      "text_b2": "Title: Software Engineer\nLevel: Not specified\nSkills: PHP, Object-Oriented Programming, e-commerce platforms, HTML, CSS, JavaScript, MySQL, relational databases",
+      "text_full": "Title: Software Engineer\nLevel: Not specified\nSkills: PHP, Object-Oriented Programming, e-commerce platforms, HTML, CSS, JavaScript, MySQL, relational databases\nSkill areas: Front-end Development (3), Database Management (1), Microsoft and Adobe Suites (1), Server-Side Programming (1)"
+    },
+    {
+      "id": "j-266825034",
+      "text_b2": "Title: Software Support Specialist\nLevel: Entry level\nSkills: PHP, JavaScript, Web Development, Spanish, Portuguese",
+      "text_full": "Title: Software Support Specialist\nLevel: Entry level\nSkills: PHP, JavaScript, Web Development, Spanish, Portuguese\nSkill areas: Front-end Development (2), Server-Side Programming (1)"
+    },
+    {
+      "id": "j-2234533717",
+      "text_b2": "Title: Full Stack Engineer\nLevel: Associate\nSkills: JavaScript, TypeScript, React, Node.js, Python, Express.js, PostgreSQL, MongoDB, HTML, CSS, AWS, Azure, Google Cloud Platform, Version control, testing, CI/CD, Agile",
+      "text_full": "Title: Full Stack Engineer\nLevel: Associate\nSkills: JavaScript, TypeScript, React, Node.js, Python, Express.js, PostgreSQL, MongoDB, HTML, CSS, AWS, Azure, Google Cloud Platform, Version control, testing, CI/CD, Agile\nSkill areas: Front-end Development (7), Distributed Systems (5), DevOps and Testing Tools (2), Database Management (1), Project Delivery Frameworks (1), Server-Side Programming (1)"
+    }
+  ],
+  "level_bands": [
+    2.0,
+    5.0
+  ],
+  "level_counts": {
+    "Associate": 1001,
+    "Director": 88,
+    "Entry level": 1412,
+    "Executive": 23,
+    "Internship": 51,
+    "Mid-Senior level": 5099,
+    "Not specified": 742
+  },
+  "level_source_counts": {
+    "listed": 6041,
+    "missing": 742,
+    "years": 1633
+  },
+  "mean_skills": 13.779824144486692,
+  "n_documents": 8416,
+  "n_empty_skills": 70,
+  "other_share": 0.4860956618464961,
+  "relabel_backend": null,
+  "relabel_mode": "lookup_only",
+  "relabel_model": null,
+  "serialization_version": "ser_v1+summary",
+  "source": "postings",
+  "taxonomy_version": "sha256:5b2b257c1e66"
+}

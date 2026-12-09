@@ -1,0 +1,11 @@
+{
+  "alias_table_version": "sha256:7be7479cb183",
+  "distinct_after": 123955,
+  "distinct_before": 153247,
+  "n_records": 28779,
+  "n_records_changed": 26972,
+  "n_records_without_skills": 100,
+  "skills_after": 1166533,
+  "skills_before": 1214545,
+  "source": "resumes"
+}
